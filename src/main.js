@@ -11,7 +11,7 @@ import { formatRange, formatDate, formatTime, dateParts } from './lib/dates.js';
 import { esc, isSafeUrl } from './lib/util.js';
 import { sharedDefs } from './art/defs.js';
 import { monogramSVG } from './art/monogram.js';
-import { handsSVG } from './art/hands.js';
+import { handsMarkup } from './art/hands.js';
 import { leafStripSVG, sareeDrapeSVG } from './art/drapes.js';
 import { heroSceneSVG, blossomSVG, treeSVG, ornamentSVG, cloudSVG } from './art/hero.js';
 import { eventArt } from './art/scenes.js';
@@ -64,19 +64,25 @@ const clouds = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 const opening = `
 <div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Wedding invitation of ${esc(names[0])} and ${esc(names[1])}">
   <div class="sky" aria-hidden="true">${clouds}</div>
-  <div class="op-center">
-    <div class="op-mono">
-      <svg class="op-ring" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="143" fill="none" stroke="url(#g-gold)" stroke-width="3"/></svg>
-      ${monogramSVG()}
+  <div class="op-stage">
+    <div class="op-center">
+      <div class="op-mono">
+        <svg class="op-ring" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="143" fill="none" stroke="url(#g-gold)" stroke-width="3"/></svg>
+        ${monogramSVG()}
+      </div>
+      <p class="op-eyebrow">${esc(W.opening.eyebrow)}</p>
+      <button class="op-tap" id="open-invite" type="button">
+        <span>${esc(W.opening.tapText)}</span>
+        <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M20 1 C 23 5, 27 7, 20 15 C 13 7, 17 5, 20 1Z" fill="url(#g-gold)"/></svg>
+      </button>
     </div>
-    <p class="op-eyebrow">${esc(W.opening.eyebrow)}</p>
-    <button class="op-tap" id="open-invite" type="button">
-      <span>${esc(W.opening.tapText)}</span>
-      <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M20 1 C 23 5, 27 7, 20 15 C 13 7, 17 5, 20 1Z" fill="url(#g-gold)"/></svg>
-    </button>
+    <div class="op-hands">${handsMarkup({
+      groom: esc(W.opening.hands.groom),
+      bride: esc(W.opening.hands.bride),
+      alt: `${esc(names[1])}’s hand with a rudraksha bracelet and ${esc(names[0])}’s hand with bangles, reaching for each other`,
+    })}</div>
+    ${W.opening.sideFrames ? leafStripSVG() + sareeDrapeSVG() : ''}
   </div>
-  ${W.opening.sideFrames ? leafStripSVG() + sareeDrapeSVG() : ''}
-  <div class="op-hands">${handsSVG({ groomSkin: W.opening.groomHand })}</div>
 </div>`;
 
 /* ───────────── 3 · HERO ───────────── */

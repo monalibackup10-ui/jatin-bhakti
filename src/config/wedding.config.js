@@ -42,8 +42,11 @@ export const wedding = {
   opening: {
     eyebrow: 'Together with their families',
     tapText: 'Tap to open',
-    // 'blue' matches a Shiva-style hero artwork; use 'natural' for a warm skin tone.
-    groomHand: 'blue',
+    // The two hands that slide in and join (transparent images in public/images/).
+    hands: {
+      groom: './images/hand-groom.webp',
+      bride: './images/hand-bride.webp',
+    },
     // Banana leaves on the left edge and the red saree border on the right edge.
     sideFrames: true,
   },

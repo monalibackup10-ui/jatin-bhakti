@@ -90,7 +90,7 @@ a { color: inherit; }
 .opening .sky { transition: opacity 1.4s var(--ease) 0.2s; }
 .opening .cl { transition: translate 1.6s var(--ease), opacity 1.4s var(--ease); }
 .op-center { position: relative; z-index: 3; display: grid; justify-items: center; text-align: center; margin-top: -22vh; padding-inline: 1rem; }
-.opening .op-eyebrow { max-width: calc(100vw - 2 * clamp(70px, 19vw, 230px)); text-wrap: balance; line-height: 1.7; }
+.opening .op-eyebrow { max-width: calc(100vw - 2 * clamp(48px, 13vw, 230px)); text-wrap: balance; line-height: 1.7; }
 .opening .op-mono { width: clamp(170px, min(48vw, 34vh), 320px); }
 .op-mono { position: relative; width: clamp(180px, 50vw, 330px); aspect-ratio: 1; }
 .op-mono .monogram { position: absolute; inset: 0; opacity: 0; transform: scale(0.92); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); filter: drop-shadow(0 10px 24px rgba(21, 59, 110, 0.18)); }
@@ -103,13 +103,24 @@ a { color: inherit; }
 .op-tap:focus:not(:focus-visible) { outline: none; }
 .stage-3 .op-tap span { animation: breathe 2.4s ease-in-out infinite 1.4s; }
 @keyframes breathe { 50% { opacity: 0.45; } }
-.op-hands { --hw: min(175vw, 100vh, 1000px); position: absolute; left: 0; right: 0; top: calc(74% - 0.32 * var(--hw)); z-index: 2; display: flex; justify-content: center; pointer-events: none; }
+.op-hands { --hw: min(115vw, 90vh, 1000px); position: absolute; left: 0; right: 0; top: calc(72% - 0.3 * var(--hw)); z-index: 1; display: flex; justify-content: center; pointer-events: none; }
 .hands-art { flex-shrink: 0; width: var(--hw); max-width: none; overflow: visible; }
-.hands-art .hand { transition: transform 1.7s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 1s var(--ease); opacity: 0; }
-.hands-art .hand-him { transform: translateX(-420px); }
-.hands-art .hand-her { transform: translateX(420px); }
-
-.stage-1 .hands-art .hand { transform: none; opacity: 1; }
+.hands-art .hand { opacity: 0; }
+/* they glide in, pause a breath apart, then her fingers settle onto his */
+.stage-1 .hands-art .hand-him { animation: him-in 3s cubic-bezier(0.3, 0.7, 0.3, 1) forwards; }
+.stage-1 .hands-art .hand-her { animation: her-in 3s cubic-bezier(0.3, 0.7, 0.3, 1) forwards; }
+@keyframes him-in {
+  0% { transform: translate(-760px, -150px); opacity: 0; }
+  12% { opacity: 1; }
+  58%, 70% { transform: translate(-50px, 55px); opacity: 1; animation-timing-function: ease-in-out; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes her-in {
+  0% { transform: translate(760px, 60px); opacity: 0; }
+  12% { opacity: 1; }
+  58%, 70% { transform: translate(50px, -130px); opacity: 1; animation-timing-function: ease-in-out; }
+  100% { transform: none; opacity: 1; }
+}
 .stage-2 .op-ring circle { stroke-dashoffset: 0; }
 .stage-3 .op-mono .monogram { opacity: 1; transform: none; }
 .stage-3 .op-eyebrow, .stage-3 .op-tap { opacity: 1; transform: none; }
@@ -124,9 +135,9 @@ a { color: inherit; }
 @keyframes sink-out { to { opacity: 0; transform: translateY(60px); } }
 
 /* side frames: banana leaves (left) and the red saree border (right) */
-.op-side { position: absolute; top: 0; bottom: 0; height: 100%; z-index: 1; width: clamp(70px, 19vw, 230px); pointer-events: none; transition: transform 1.6s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 1.2s var(--ease); }
+.op-side { position: absolute; top: 0; bottom: 0; height: 100%; z-index: 2; width: clamp(48px, 13vw, 230px); pointer-events: none; transition: transform 1.6s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 1.2s var(--ease); }
 .op-side-l { left: 0; transform: translateX(-100%); transform-origin: bottom left; }
-.op-side-r { right: 0; transform: translateX(100%); width: clamp(48px, 12vw, 140px); }
+.op-side-r { right: 0; transform: translateX(100%); width: clamp(40px, 10vw, 140px); }
 .stage-0 .op-side { transform: none; }
 .stage-0 .op-side-l { animation: leaf-sway 9s ease-in-out infinite 1.6s; }
 @keyframes leaf-sway { 50% { transform: rotate(-1.2deg); } }
@@ -384,6 +395,7 @@ body.is-open .bl-right { animation-name: sway-r; transform-origin: top right; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   .reveal, .h-in { opacity: 1; transform: none; filter: none; }
   .hf-reveal { -webkit-mask-image: none; mask-image: none; }
+  .hands-art .hand { animation: none !important; opacity: 1; transform: none; }
   .hf-img { transform: none; filter: none; animation: none !important; }
   .hf-text .hero-names > span { clip-path: none !important; animation: none !important; }
 }

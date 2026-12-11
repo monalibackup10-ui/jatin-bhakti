@@ -15,8 +15,8 @@ export function initOpening({ music }) {
   const stage = (n, ms) => timers.push(setTimeout(() => el.classList.add(`stage-${n}`), calm ? 0 : ms));
   stage(0, 60); // side frames slide in from the edges
   stage(1, 450); // hands slide in
-  stage(2, 2100); // gold ring draws
-  stage(3, 3000); // monogram + tap prompt
+  stage(2, 3300); // gold ring draws
+  stage(3, 4200); // monogram + tap prompt
 
   let opened = false;
   const open = () => {

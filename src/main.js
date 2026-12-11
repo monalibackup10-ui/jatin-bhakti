@@ -1,4 +1,3 @@
-import '@fontsource/cormorant-garamond/300.css';
 import '@fontsource/cormorant-garamond/400.css';
 import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/400-italic.css';
@@ -12,23 +11,21 @@ import { formatRange, formatDate, formatTime, dateParts } from './lib/dates.js';
 import { esc, isSafeUrl } from './lib/util.js';
 import { sharedDefs } from './art/defs.js';
 import { monogramSVG } from './art/monogram.js';
-import { coupleSVG } from './art/couple.js';
-import { eventArt, sceneArt } from './art/scenes.js';
+import { handsSVG } from './art/hands.js';
+import { heroSceneSVG, blossomSVG, treeSVG, ornamentSVG, cloudSVG } from './art/hero.js';
+import { eventArt } from './art/scenes.js';
 
 import { initOpening } from './features/opening.js';
 import { initPetals } from './features/petals.js';
 import { initReveal } from './features/reveal.js';
-import { initCountdown } from './features/countdown.js';
+import { initCarousel } from './features/carousel.js';
 import { initScratch } from './features/scratch.js';
-import { initGallery } from './features/gallery.js';
+import { initFlipCountdown } from './features/countdown.js';
 import { initWishes } from './features/wishes.js';
 import { initMusic } from './features/music.js';
-import { initNav } from './features/nav.js';
 
 const W = wedding;
 const P = W.placeholders;
-const bride = W.couple.bride.firstName;
-const groom = W.couple.groom.firstName;
 const names = W.couple.displayOrder.map((k) => W.couple[k].firstName);
 const range = formatRange(W.celebration.startDate, W.celebration.endDate);
 
@@ -36,289 +33,239 @@ const range = formatRange(W.celebration.startDate, W.celebration.endDate);
 const field = (value, placeholder, cls = '') =>
   value
     ? `<span class="${cls}">${esc(value)}</span>`
-    : `<span class="${cls} tba" data-pending="true"><span class="tba-dot" aria-hidden="true"></span>${esc(placeholder)}</span>`;
+    : `<span class="${cls} tba" data-pending="true">${esc(placeholder)}</span>`;
 
-const divider = `<div class="divider" aria-hidden="true"><span></span><svg viewBox="0 0 40 16"><path d="M20 1 C 23 5, 27 7, 20 15 C 13 7, 17 5, 20 1Z" fill="url(#g-gold)"/></svg><span></span></div>`;
+const heading = (eyebrow, title, sub, light = false) => `
+  <header class="sec-head reveal ${light ? 'light' : ''}">
+    ${ornamentSVG()}
+    ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}
+    <h2 class="sec-title">${esc(title)}</h2>
+    ${sub ? `<p class="sec-sub">${esc(sub)}</p>` : ''}
+  </header>`;
 
-function mapsButton(url, label = 'Open in Google Maps') {
-  if (!isSafeUrl(url)) return `<p class="map-pending">${field(null, P.map)}</p>`;
-  return `<a class="btn btn-gold" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-}
+const photoOrPlaceholder = (src, alt, label = P.photo) =>
+  src
+    ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" draggable="false">`
+    : `<div class="ph" role="img" aria-label="${esc(label)}"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h8l3-5h10l3 5h8v22H8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="26" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>${esc(label)}</span></div>`;
 
-/* ───────────── SECTIONS ───────────── */
+const carouselNav = (label) => `
+  <div class="car-nav">
+    <button class="car-btn prev" type="button" aria-label="Previous ${label}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7M8 12h12"/></svg></button>
+    <span class="car-count" aria-live="polite"><b>01</b> / <i>01</i></span>
+    <button class="car-btn next" type="button" aria-label="Next ${label}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7M16 12H4"/></svg></button>
+  </div>`;
+
+/* ───────────── 1–2 · OPENING ───────────── */
+const clouds = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  .map((s, i) => `<div class="cl cl-${i + 1} ${i % 2 ? 'cl-r' : 'cl-l'}">${cloudSVG(s)}</div>`)
+  .join('');
 
 const opening = `
-<div class="opening" id="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title">
-  <div class="door door-left" aria-hidden="true"><div class="door-pattern"></div></div>
-  <div class="door door-right" aria-hidden="true"><div class="door-pattern"></div></div>
-  <div class="opening-card">
-    <p class="eyebrow">Shubh Vivah</p>
-    <div class="opening-monogram">${monogramSVG()}</div>
-    <div class="opening-couple">${coupleSVG({ variant: 'opening', background: false })}</div>
-    <h1 id="opening-title" class="script">${esc(names[0])} <span class="amp">&amp;</span> ${esc(names[1])}</h1>
-    <p class="opening-date">${esc(range.toUpperCase())}</p>
-    <p class="opening-sub">You are warmly invited</p>
-    <button class="btn btn-gold btn-open" id="open-invite" type="button">Open the Invitation</button>
-    <button class="link-btn" id="open-silent" type="button">Open without music</button>
+<div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Wedding invitation of ${esc(names[0])} and ${esc(names[1])}">
+  <div class="sky" aria-hidden="true">${clouds}</div>
+  <div class="op-center">
+    <div class="op-mono">
+      <svg class="op-ring" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="143" fill="none" stroke="url(#g-gold)" stroke-width="3"/></svg>
+      ${monogramSVG()}
+    </div>
+    <p class="op-eyebrow">${esc(W.opening.eyebrow)}</p>
+    <button class="op-tap" id="open-invite" type="button">
+      <span>${esc(W.opening.tapText)}</span>
+      <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M20 1 C 23 5, 27 7, 20 15 C 13 7, 17 5, 20 1Z" fill="url(#g-gold)"/></svg>
+    </button>
   </div>
+  <div class="op-hands">${handsSVG()}</div>
 </div>`;
 
-const nav = `
-<header class="topbar" id="topbar">
-  <a href="#home" class="topbar-mono" aria-label="Back to top">${monogramSVG({ date: false, className: 'monogram mini' })}</a>
-  <nav aria-label="Sections">
-    <ul>
-      <li><a href="#countdown">Countdown</a></li>
-      <li><a href="#events">Events</a></li>
-      <li><a href="#family">Family</a></li>
-      <li><a href="#venue">Venue</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#wishes">Wishes</a></li>
-    </ul>
-  </nav>
-</header>`;
-
+/* ───────────── 3 · HERO ───────────── */
 const hero = `
-<section class="hero" id="home" aria-label="Wedding invitation">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <div class="hero-text">
-      <div class="hero-monogram reveal">${monogramSVG()}</div>
-      <p class="eyebrow reveal">Together with their families</p>
-      <h1 class="hero-names reveal">
-        <span class="script">${esc(names[0])}</span>
-        <span class="amp">&amp;</span>
-        <span class="script">${esc(names[1])}</span>
-      </h1>
-      <p class="hero-date reveal">${esc(range.toUpperCase())}</p>
-      <p class="hero-place reveal">${esc(W.celebration.destination.toUpperCase())}</p>
-      <p class="hero-tagline reveal">“${esc(W.celebration.tagline)}”</p>
-      <p class="hero-days reveal">A two-day celebration · ${W.events.map((e) => esc(e.name)).join(' · ')}</p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-gold" href="#events">View the Celebrations</a>
-        <a class="btn btn-ghost" href="#wishes">Send Your Wishes</a>
-      </div>
-    </div>
-    <div class="hero-art reveal">${coupleSVG({ variant: 'hero' })}</div>
+<section class="hero" id="home" aria-label="Invitation">
+  <div class="sky sky-static" aria-hidden="true">${[2, 5, 8, 3].map((s, i) => `<div class="cl cl-h${i + 1}">${cloudSVG(s)}</div>`).join('')}</div>
+  ${blossomSVG({ className: 'blossom bl-left' })}
+  ${blossomSVG({ className: 'blossom bl-right', seed: 11 })}
+  <div class="hero-text">
+    <p class="eyebrow h-in" style="--i:0">${esc(W.hero.eyebrow)}</p>
+    <h1 class="hero-names">
+      <span class="h-in" style="--i:1">${esc(names[0])}</span>
+      <span class="amp h-in" style="--i:2">&amp;</span>
+      <span class="h-in" style="--i:3">${esc(names[1])}</span>
+    </h1>
+    <p class="hero-date h-in" style="--i:4">${esc(range.toUpperCase())}</p>
+    <p class="hero-place h-in" style="--i:5">${esc(W.celebration.destination.toUpperCase())}</p>
   </div>
-  <a class="scroll-cue" href="#story" aria-label="Scroll to continue"><span></span></a>
+  <div class="hero-art h-in" style="--i:3">
+    ${W.hero.image ? `<img src="${esc(W.hero.image)}" alt="${esc(names[0])} and ${esc(names[1])}">` : heroSceneSVG()}
+  </div>
+  <a class="scroll-cue" href="#moments"><span>Scroll</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>`;
 
-const [cityA, cityB] = W.celebration.inspiration;
-const story = `
-<section class="section story" id="story">
-  <div class="container narrow">
-    <p class="eyebrow reveal">Our Story</p>
-    <h2 class="title reveal">${esc(W.celebration.tagline)}</h2>
-    ${divider}
-    <div class="cities reveal">
-      <div class="city"><div class="city-art">${sceneArt.pune()}</div><p class="city-name">${esc(cityA)}</p></div>
-      <div class="city-join" aria-hidden="true"><span class="script">&amp;</span></div>
-      <div class="city"><div class="city-art">${sceneArt.mumbai()}</div><p class="city-name">${esc(cityB)}</p></div>
+/* ───────────── 4 · OUR MOMENTS ───────────── */
+const moments = `
+<section class="sec moments" id="moments">
+  ${heading('Moments to treasure', W.moments.title, W.moments.subtitle)}
+  <div class="carousel reveal" data-carousel aria-roledescription="carousel" aria-label="${esc(W.moments.title)}">
+    <div class="car-track" tabindex="0">
+      ${W.moments.photos
+        .map(
+          (m, i) => `
+        <figure class="polaroid slide" style="--tilt:${[-2, 1.5, -1, 2][i % 4]}deg" aria-label="Photo ${i + 1} of ${W.moments.photos.length}">
+          <div class="pol-img">${photoOrPlaceholder(m.image, m.caption)}</div>
+          <figcaption>${esc(m.caption)}</figcaption>
+        </figure>`,
+        )
+        .join('')}
     </div>
-    <p class="lead reveal">
-      Inspired by the spirit of ${esc(cityA)} and ${esc(cityB)}, two families come together in
-      <strong>${esc(W.celebration.destination)}</strong> to celebrate ${esc(bride)} and ${esc(groom)}
-      over two joyful days of ritual, music and love.
-    </p>
+    ${carouselNav('photo')}
   </div>
 </section>`;
 
-const scratch = `
-<section class="section scratch-section" id="save-the-date">
-  <div class="container narrow center">
-    <p class="eyebrow reveal">A little surprise</p>
-    <h2 class="title reveal">Scratch to Reveal</h2>
-    <p class="muted reveal">Gently scratch the golden foil to discover our date.</p>
-    <div class="scratch-card reveal" id="scratch-card">
-      <div class="scratch-reveal" aria-live="polite">
-        <div class="scratch-mono">${monogramSVG({ date: false })}</div>
-        <p class="eyebrow">Save the Date</p>
-        <p class="scratch-date">${esc(range)}</p>
-        <p class="scratch-place">${esc(W.celebration.destination)}</p>
-      </div>
-      <canvas class="scratch-canvas" aria-hidden="true"></canvas>
-    </div>
-    <button class="link-btn" id="scratch-reveal" type="button">Reveal without scratching</button>
-  </div>
-</section>`;
-
-const dayCards = Object.entries(W.celebration.dayLabels)
-  .map(([iso, label]) => {
-    const p = dateParts(iso);
-    return `<div class="day-chip"><span class="day-num">${p.day}</span><span class="day-month">${esc(p.month.toUpperCase())}</span><span class="day-label">${esc(label.toUpperCase())}</span></div>`;
-  })
-  .join('<span class="day-sep" aria-hidden="true">✦</span>');
-
-const countdown = `
-<section class="section countdown-section" id="countdown">
-  <div class="container center">
-    <p class="eyebrow reveal">Counting every moment</p>
-    <h2 class="title reveal">${esc(W.countdown.label)}</h2>
-    <div class="countdown reveal" id="countdown-timer" role="timer" aria-live="off">
-      ${['days', 'hours', 'minutes', 'seconds'].map((u) => `<div class="cd-unit"><span class="cd-num" data-unit="${u}">00</span><span class="cd-label">${u}</span></div>`).join('')}
-    </div>
-    <p class="cd-done hidden" id="countdown-done">The celebrations have begun. Thank you for being part of our forever.</p>
-    <p class="cd-target reveal" id="countdown-target"></p>
-    <div class="days reveal">${dayCards}</div>
-  </div>
-</section>`;
-
-const eventCards = W.events
-  .map((e, i) => {
-    const art = eventArt[e.id] ? eventArt[e.id]() : '';
-    const p = dateParts(e.date);
-    const time = formatTime(e.time);
-    return `
-    <article class="event-card theme-${esc(e.id)} reveal" style="--d:${i * 90}ms" id="event-${esc(e.id)}">
-      <div class="event-art">${art}</div>
-      <div class="event-body">
-        <p class="event-day">${esc(p.weekday)}</p>
-        <h3 class="event-name">${esc(e.name)}</h3>
-        <p class="event-date">${esc(formatDate(e.date).toUpperCase())}</p>
-        <p class="event-blurb">${esc(e.blurb)}</p>
-        <dl class="event-meta">
-          <div><dt>Time</dt><dd>${field(time, P.time)}</dd></div>
-          <div><dt>Venue</dt><dd>${field(e.venue.name, P.venue)}${e.venue.address ? `<br><span class="addr">${esc(e.venue.address)}</span>` : ''}</dd></div>
-          ${e.dressCode ? `<div><dt>Dress</dt><dd>${esc(e.dressCode)}</dd></div>` : ''}
-        </dl>
-        ${isSafeUrl(e.venue.mapsUrl) ? `<a class="event-map" href="${esc(e.venue.mapsUrl)}" target="_blank" rel="noopener noreferrer">Directions →</a>` : ''}
-      </div>
-    </article>`;
-  })
-  .join('');
-
-const events = `
-<section class="section events-section" id="events">
-  <div class="container">
-    <div class="center">
-      <p class="eyebrow reveal">${esc(range)}</p>
-      <h2 class="title reveal">The Celebrations</h2>
-      ${divider}
-    </div>
-    <div class="events-grid">${eventCards}</div>
-  </div>
-</section>`;
-
-const parent = (side) => {
+/* ───────────── 5 · BRIDE / GROOM ───────────── */
+const person = (side) => {
   const f = W.family[side];
+  const name = W.couple[side].firstName;
   return `
-  <div class="parent-card reveal">
-    <p class="eyebrow">${esc(f.label)}</p>
-    <p class="parent-names">${field(f.names, P.parents)}</p>
-    ${f.note ? `<p class="muted">${esc(f.note)}</p>` : ''}
+  <div class="person reveal">
+    ${f.photo ? `<div class="portrait">${photoOrPlaceholder(f.photo, name)}</div>` : ''}
+    <p class="person-role">${side === 'bride' ? 'The Bride' : 'The Groom'}</p>
+    <h3 class="person-name">${esc(name)}</h3>
+    <p class="person-rel">${esc(f.relation)}</p>
+    <p class="person-parents">${field(f.parents, P.parents)}</p>
   </div>`;
 };
-
 const family = `
-<section class="section family-section" id="family">
-  <div class="container">
-    <div class="center">
-      <p class="eyebrow reveal">Two Families · One Forever</p>
-      <h2 class="title reveal">${esc(W.family.heading)}</h2>
-      ${divider}
-    </div>
-    <div class="family-grid">
-      <div class="family-side">
-        <p class="family-who script reveal">${esc(bride)}</p>
-        ${parent('bride')}
-      </div>
-      <div class="family-art reveal">${coupleSVG({ variant: 'family' })}</div>
-      <div class="family-side">
-        <p class="family-who script reveal">${esc(groom)}</p>
-        ${parent('groom')}
-      </div>
-    </div>
+<section class="sec family" id="family">
+  ${heading('', W.family.inviteLine, W.family.inviteSub)}
+  <div class="family-grid">
+    ${person(W.couple.displayOrder[0])}
+    <div class="family-amp reveal" aria-hidden="true">&amp;</div>
+    ${person(W.couple.displayOrder[1])}
+  </div>
+  <div class="blessings reveal">
+    <p class="eyebrow">With the blessings of</p>
+    <p>${field(W.family.blessings, P.blessings)}</p>
+    <p class="muted">${esc(W.family.closingLine)}</p>
   </div>
 </section>`;
 
+/* ───────────── 6 · A DATE TO REMEMBER ───────────── */
+const C = W.countdown;
+const countdown = `
+<section class="sec date-sec" id="date">
+  ${heading('A little secret awaits', C.title, C.hint)}
+  <div class="scratch reveal" id="scratch-card">
+    <div class="scratch-under" aria-live="polite">
+      <p class="eyebrow">${esc(C.revealTitle)}</p>
+      <p class="scratch-date">${esc(formatDate(C.date))}</p>
+      <p class="scratch-line">${esc(C.revealLine)}</p>
+      <p class="scratch-place">${esc(W.celebration.destination)}</p>
+    </div>
+    <canvas aria-hidden="true" data-foil-text="${esc(C.foilText)}"></canvas>
+  </div>
+  <button class="link-btn" id="scratch-reveal" type="button">Reveal without scratching</button>
+  <div class="countdown-wrap" id="countdown-wrap" hidden>
+    ${ornamentSVG()}
+    <h3 class="sec-title small">${esc(C.timerTitle)}</h3>
+    <div class="flipclock" id="flipclock" role="timer" aria-label="Time until the wedding ceremony">
+      ${['days', 'hours', 'minutes', 'seconds']
+        .map((u) => `<div class="fc-unit" data-unit="${u}"><div class="fc-digits"></div><span class="fc-label">${u}</span></div>`)
+        .join('')}
+    </div>
+    <p class="fc-target" id="fc-target"></p>
+    <p class="fc-done" id="fc-done" hidden>The celebrations have begun. Thank you for being part of our forever.</p>
+  </div>
+</section>`;
+
+/* ───────────── 7 · THE CELEBRATIONS ───────────── */
+const eventCard = (e, i) => {
+  const p = dateParts(e.date);
+  const art = e.image ? `<img src="${esc(e.image)}" alt="${esc(e.name)}" loading="lazy" draggable="false">` : eventArt[e.id] ? eventArt[e.id]() : '';
+  return `
+  <article class="poster slide theme-${esc(e.id)}" aria-label="${esc(e.name)}, ${i + 1} of ${W.events.length}">
+    <div class="poster-art">${art}</div>
+    <div class="poster-body">
+      <p class="poster-day">${esc(p.weekday)}</p>
+      <h3 class="poster-name">${esc(e.name)}</h3>
+      <p class="poster-date">${esc(formatDate(e.date).toUpperCase())}</p>
+      <dl class="poster-meta">
+        <div><dt>Time</dt><dd>${field(formatTime(e.time), P.time)}</dd></div>
+        <div><dt>Venue</dt><dd>${field(e.venue.name, P.venue)}${e.venue.address ? `<br><small>${esc(e.venue.address)}</small>` : ''}</dd></div>
+        ${e.dressCode ? `<div><dt>Dress</dt><dd>${esc(e.dressCode)}</dd></div>` : ''}
+      </dl>
+      <p class="poster-blurb">${esc(e.blurb)}</p>
+      ${isSafeUrl(e.venue.mapsUrl) ? `<a class="poster-map" href="${esc(e.venue.mapsUrl)}" target="_blank" rel="noopener noreferrer">Directions →</a>` : ''}
+    </div>
+  </article>`;
+};
+const celebrations = `
+<section class="sec celebrations" id="celebrations">
+  ${heading(range, W.celebrationsTitle, W.celebrationsSub, true)}
+  <div class="carousel reveal" data-carousel aria-roledescription="carousel" aria-label="${esc(W.celebrationsTitle)}">
+    <div class="car-track" tabindex="0">${W.events.map(eventCard).join('')}</div>
+    ${carouselNav('event')}
+  </div>
+</section>`;
+
+/* ───────────── 8 · VENUE ───────────── */
+const V = W.venue;
 const venue = `
-<section class="section venue-section" id="venue">
-  <div class="container">
-    <div class="venue-card reveal">
-      <div class="venue-art">${sceneArt.sambhajinagar()}</div>
-      <div class="venue-body">
-        <p class="eyebrow">The Destination</p>
-        <h2 class="venue-city">${esc(W.venue.city.toUpperCase())}</h2>
-        <p class="venue-msg">“${esc(W.venue.message)}”</p>
-        ${divider}
-        <dl class="venue-meta">
-          <div><dt>Venue</dt><dd>${field(W.venue.name, P.venue)}</dd></div>
-          <div><dt>Address</dt><dd>${field(W.venue.address, P.address)}</dd></div>
-        </dl>
-        ${mapsButton(W.venue.mapsUrl)}
-      </div>
-    </div>
+<section class="sec venue" id="venue">
+  <div class="venue-card reveal">
+    ${ornamentSVG()}
+    <p class="eyebrow">${esc(V.city)}</p>
+    <h2 class="sec-title">${esc(V.title)}</h2>
+    <p class="venue-name">${field(V.name, P.venue)}</p>
+    <p class="venue-addr">${field(V.address, P.address)}</p>
+    <p class="venue-msg">“${esc(V.message)}”</p>
+    ${
+      isSafeUrl(V.mapsUrl)
+        ? `<a class="btn btn-blue" href="${esc(V.mapsUrl)}" target="_blank" rel="noopener noreferrer">${esc(V.buttonText)} <span aria-hidden="true">→</span></a>`
+        : `<button class="btn btn-blue" type="button" disabled>${esc(P.map)}</button>`
+    }
   </div>
 </section>`;
 
-const slides = W.gallery
-  .map((g, i) => {
-    let media;
-    if (g.image) media = `<img src="${esc(g.image)}" alt="${esc(g.caption)}" loading="lazy" draggable="false">`;
-    else if (g.art === 'couple') media = coupleSVG({ variant: 'hero' });
-    else if (g.art === 'monogram') media = `<div class="slide-mono">${monogramSVG()}</div>`;
-    else media = sceneArt[g.art] ? sceneArt[g.art]() : '';
-    return `<figure class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${W.gallery.length}: ${esc(g.caption)}">
-      <div class="slide-media ${g.art === 'couple' || g.art === 'monogram' ? 'tall' : ''}">${media}</div>
-      <figcaption>${esc(g.caption)}</figcaption>
-    </figure>`;
-  })
-  .join('');
-
-const gallery = `
-<section class="section gallery-section" id="gallery">
-  <div class="container center">
-    <p class="eyebrow reveal">Moments &amp; Inspirations</p>
-    <h2 class="title reveal">Gallery</h2>
-    <p class="muted reveal">Swipe or drag to explore</p>
-  </div>
-  <div class="gallery reveal" aria-roledescription="carousel" aria-label="Gallery">
-    <button class="gal-btn prev" type="button" aria-label="Previous slide">‹</button>
-    <div class="gallery-track" id="gallery-track" tabindex="0">${slides}</div>
-    <button class="gal-btn next" type="button" aria-label="Next slide">›</button>
-    <div class="gal-dots" role="tablist" aria-label="Choose slide"></div>
-  </div>
+/* ───────────── 9 · TWO FAMILIES ───────────── */
+const beginning = `
+<section class="sec beginning" id="beginning">
+  <div class="tree reveal">${treeSVG()}</div>
+  <h2 class="sec-title reveal">${esc(W.beginning.title)}</h2>
+  <p class="sec-sub reveal">${esc(W.beginning.line)}</p>
 </section>`;
 
+/* ───────────── 10 · WISHES ───────────── */
 const wishes = `
-<section class="section wishes-section" id="wishes">
-  <div class="container narrow">
-    <div class="center">
-      <p class="eyebrow reveal">Blessings &amp; Love</p>
-      <h2 class="title reveal">Guest Wishes</h2>
-      <p class="muted reveal">Leave a note for ${esc(bride)} &amp; ${esc(groom)}.</p>
-    </div>
-    <form class="wish-form reveal" id="wish-form" novalidate>
-      <label><span>Your name</span><input name="name" type="text" maxlength="60" autocomplete="name" required placeholder="Your name"></label>
-      <label><span>Your wish</span><textarea name="message" rows="4" maxlength="${W.wishes.maxLength}" required placeholder="Write your blessings…"></textarea></label>
-      <div class="wish-row">
-        <span class="wish-count" id="wish-count">0 / ${W.wishes.maxLength}</span>
-        <button class="btn btn-gold" type="submit">Send Wishes</button>
-      </div>
-      <p class="wish-status" id="wish-status" role="status"></p>
-    </form>
-    <ul class="wish-list" id="wish-list" aria-live="polite"></ul>
+<section class="sec wishes" id="wishes">
+  ${heading('Blessings & love', W.wishes.title, W.wishes.subtitle, true)}
+  <form class="wish-form reveal" id="wish-form" novalidate>
+    <label><span>Your name</span><input name="name" type="text" maxlength="60" autocomplete="name" required placeholder="Your name"></label>
+    <label><span>Your wish</span><textarea name="message" rows="4" maxlength="${W.wishes.maxLength}" required placeholder="Write your blessings…"></textarea></label>
+    <div class="wish-row"><span class="wish-count" id="wish-count">0 / ${W.wishes.maxLength}</span><button class="btn btn-gold" type="submit">Send your wish ✦</button></div>
+    <p class="wish-status" id="wish-status" role="status"></p>
+  </form>
+  <div class="carousel wish-carousel reveal" id="wish-carousel" aria-roledescription="carousel" aria-label="Guest wishes">
+    <div class="car-track" id="wish-track" tabindex="0"></div>
+    ${carouselNav('wish')}
   </div>
 </section>`;
 
-const closing = `
-<section class="section closing" id="closing">
-  <div class="container center">
-    <div class="closing-art reveal">${coupleSVG({ variant: 'closing' })}</div>
-    <div class="closing-mono reveal">${monogramSVG()}</div>
-    <p class="closing-tagline reveal">${esc(W.celebration.tagline)}</p>
-    <p class="closing-names script reveal">${esc(names[0])} &amp; ${esc(names[1])}</p>
-    <p class="closing-meta reveal"><span>${esc(range.toUpperCase())}</span><br><span>${esc(W.celebration.destination.toUpperCase())}</span></p>
-    <p class="muted reveal">We can’t wait to celebrate with you.</p>
-  </div>
-</section>
-<footer class="footer"><p>With love · ${esc(names[0])} &amp; ${esc(names[1])} · ${dateParts(W.celebration.endDate).year}</p></footer>`;
+/* ───────────── THANK YOU ───────────── */
+const T = W.thanks;
+const thanks = `
+<footer class="thanks" id="thanks">
+  ${ornamentSVG()}
+  <p class="eyebrow">${esc(T.eyebrow)}</p>
+  <h2 class="thanks-title">${esc(T.title)}</h2>
+  <p class="thanks-line">${esc(T.line)}</p>
+  <p class="eyebrow">${esc(T.signoff)}</p>
+  <p class="thanks-fam">${field(W.family.bride.familyName, P.brideFamily)} <span class="amp">&amp;</span> ${field(W.family.groom.familyName, P.groomFamily)}</p>
+  <div class="thanks-mono">${monogramSVG()}</div>
+  <p class="thanks-meta">${esc(names[0])} &amp; ${esc(names[1])} · ${esc(range)}</p>
+</footer>`;
 
-const music = `
-<button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="Play background music">
-  <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <span class="music-label">Music</span>
+const musicBtn = `
+<button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="Mute music">
+  <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+  <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="w" d="M16 9l5 6M21 9l-5 6"/></svg>
 </button>`;
 
 /* ───────────── MOUNT ───────────── */
@@ -326,25 +273,19 @@ document.body.insertAdjacentHTML('afterbegin', sharedDefs);
 document.getElementById('app').innerHTML = `
   ${opening}
   <canvas class="petals" id="petals" aria-hidden="true"></canvas>
-  ${nav}
-  <main id="main">
-    ${hero}${story}${scratch}${countdown}${events}${family}${venue}${gallery}${wishes}${closing}
-  </main>
-  ${music}
-`;
+  <main id="main">${hero}${moments}${family}${countdown}${celebrations}${venue}${beginning}${wishes}</main>
+  ${thanks}
+  ${musicBtn}`;
 
-const musicCtl = initMusic(W.music);
-initOpening({ onOpen: (withMusic) => withMusic && musicCtl.play() });
+const music = initMusic(W.music);
+initOpening({ music });
 initPetals();
 initReveal();
-initNav();
-initCountdown(W);
-initScratch();
-initGallery();
+document.querySelectorAll('[data-carousel]').forEach((el) => initCarousel(el));
+initScratch({ onReveal: () => initFlipCountdown(W) });
 initWishes(W.wishes);
 
-// Help editors spot details that are still pending.
-const pending = document.querySelectorAll('[data-pending]').length;
-if (pending && import.meta.env.DEV) {
-  console.info(`[wedding] ${pending} detail(s) are still "to be announced". Edit src/config/wedding.config.js to fill them in.`);
+if (import.meta.env.DEV) {
+  const pending = document.querySelectorAll('[data-pending], .ph').length;
+  if (pending) console.info(`[wedding] ${pending} placeholder(s) left. Edit src/config/wedding.config.js.`);
 }

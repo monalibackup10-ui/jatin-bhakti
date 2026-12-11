@@ -1,31 +1,44 @@
-// Cinematic invitation opening: two ivory doors part to reveal the site.
+// Opening: clouds → the two hands slide in and join → the gold ring draws
+// itself → monogram + "Tap to open". A tap parts the clouds and reveals the hero.
 import { reducedMotion } from '../lib/util.js';
 
-export function initOpening({ onOpen }) {
+export function initOpening({ music }) {
   const el = document.getElementById('opening');
   if (!el) return;
   const main = document.getElementById('main');
-  document.documentElement.classList.add('is-locked');
+  const html = document.documentElement;
+  html.classList.add('is-locked');
   main?.setAttribute('inert', '');
 
-  const open = (withMusic) => {
-    if (el.classList.contains('is-open')) return;
-    el.classList.add('is-open');
-    document.documentElement.classList.remove('is-locked');
+  const calm = reducedMotion();
+  const timers = [];
+  const stage = (n, ms) => timers.push(setTimeout(() => el.classList.add(`stage-${n}`), calm ? 0 : ms));
+  stage(1, 350); // hands slide in
+  stage(2, 2100); // gold ring draws
+  stage(3, 3000); // monogram + tap prompt
+
+  let opened = false;
+  const open = () => {
+    if (opened) return;
+    opened = true;
+    timers.forEach(clearTimeout);
+    el.classList.add('stage-1', 'stage-2', 'stage-3', 'is-leaving');
+    music?.start();
+    html.classList.remove('is-locked');
     main?.removeAttribute('inert');
-    onOpen?.(withMusic);
-    const done = () => {
-      el.remove();
-      document.body.classList.add('is-ready');
-    };
-    if (reducedMotion()) done();
-    else setTimeout(done, 1700);
+    document.body.classList.add('is-open');
+    window.scrollTo(0, 0);
+    setTimeout(() => el.remove(), calm ? 0 : 1600);
   };
 
-  document.getElementById('open-invite')?.addEventListener('click', () => open(true));
-  document.getElementById('open-silent')?.addEventListener('click', () => open(false));
-  el.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') open(false);
+  el.addEventListener('click', (e) => {
+    if (e.target.closest('.music-btn')) return;
+    open();
   });
-  requestAnimationFrame(() => document.getElementById('open-invite')?.focus({ preventScroll: true }));
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+      e.preventDefault();
+      open();
+    }
+  });
 }

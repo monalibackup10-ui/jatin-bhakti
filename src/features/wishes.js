@@ -1,5 +1,6 @@
 // Guest wishes: saved locally, optionally posted to a configured form backend.
 import { esc } from '../lib/util.js';
+import { initCarousel } from './carousel.js';
 
 const KEY = 'snehal-rohan-wishes';
 
@@ -21,8 +22,10 @@ const save = (list) => {
 
 export function initWishes(cfg) {
   const form = document.getElementById('wish-form');
-  const list = document.getElementById('wish-list');
+  const list = document.getElementById('wish-track');
+  const carRoot = document.getElementById('wish-carousel');
   if (!form || !list) return;
+  const car = initCarousel(carRoot);
   const status = document.getElementById('wish-status');
   const count = document.getElementById('wish-count');
   const msg = form.elements.message;
@@ -37,15 +40,19 @@ export function initWishes(cfg) {
     }
   };
   const render = () => {
-    if (!wishes.length) {
-      list.innerHTML = `<li class="wish-empty">Be the first to send your blessings ✦</li>`;
-      return;
-    }
-    list.innerHTML = wishes
-      .map(
-        (w) => `<li class="wish"><p class="wish-msg">“${esc(w.message)}”</p><p class="wish-by">— ${esc(w.name)}<span>${esc(when(w.createdAt))}</span></p></li>`,
-      )
-      .join('');
+    list.innerHTML = wishes.length
+      ? wishes
+          .map(
+            (w, i) => `<figure class="wish-card slide" aria-label="Wish ${i + 1} of ${wishes.length}">
+              <svg class="wish-orn" viewBox="0 0 40 16" aria-hidden="true"><path d="M20 1 C 23 5, 27 7, 20 15 C 13 7, 17 5, 20 1Z" fill="url(#g-gold)"/></svg>
+              <blockquote>${esc(w.message)}</blockquote>
+              <figcaption>${esc(w.name)}<span>${esc(when(w.createdAt))}</span></figcaption>
+            </figure>`,
+          )
+          .join('')
+      : `<figure class="wish-card slide is-empty"><blockquote>Be the first to bless the couple ✦</blockquote><figcaption>Your wish will appear here</figcaption></figure>`;
+    car.refresh();
+    car.go?.(0);
   };
 
   msg.addEventListener('input', () => (count.textContent = `${msg.value.length} / ${cfg.maxLength}`));

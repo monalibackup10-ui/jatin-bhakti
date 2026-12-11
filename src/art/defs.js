@@ -22,6 +22,7 @@ export const sharedDefs = /* svg */ `
       <feComposite in="gc" in2="SourceGraphic" operator="in" result="gi"/>
       <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge>
     </filter>
+    <filter id="cloud-blur" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="4" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>

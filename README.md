@@ -1,140 +1,112 @@
-# Snehal & Rohan — Wedding Invitation Website
+# Snehal & Rohan · Wedding Invitation Website
 
 **23–24 February 2027 · Sambhaji Nagar**
-*"Two Cities. Two Families. One Forever."*
 
-A premium, mobile-first wedding invitation in ivory, champagne gold, antique gold, sage and dusty rose. The style is modern luxury with traditional Maharashtrian details. There are no photographs: everything is drawn as watercolour-style illustration, so the site needs no image files.
+A mobile-first wedding invitation in sky blue, white, royal blue and antique gold. It's built as a template: names, dates and the destination are set, and every photo and pending detail has a clearly labelled placeholder until you add it.
 
-## What's on the site
+## The flow
 
-| Section | Contents |
-| --- | --- |
-| Opening | Two ivory doors that part to reveal the site, with the S&R crest and the illustrated couple. Guests choose **Open the Invitation** (music on) or **Open without music**. |
-| Hero | Snehal & Rohan · 23–24 FEBRUARY 2027 · SAMBHAJI NAGAR · tagline · couple illustration |
-| Our Story | Pune & Mumbai as creative inspiration, celebrating in Sambhaji Nagar |
-| Scratch card | Gold foil that guests scratch to reveal the date (works with touch, mouse and pen; there's also a "reveal" link) |
-| Countdown | Live countdown to the Wedding Ceremony, 24 Feb 2027, in Asia/Kolkata time. Date chips: *23 Feb – Celebrations Begin*, *24 Feb – The Wedding Day* |
-| Events | Four illustrated cards: Haldi, Sangeet (23 Feb), Phere, Wedding Ceremony (24 Feb), each with time and venue fields you can edit |
-| Family | Bride's and groom's parents, shown as clearly labelled "Names to be announced" until filled in |
-| Venue | SAMBHAJI NAGAR, the venue message, venue name, address and map link (each pending until filled in) |
-| Gallery | Swipeable carousel: touch swipe, mouse drag, arrows, dots and keyboard |
-| Guest Wishes | Form with validation; wishes are saved on the guest's device, or sent to a server you configure |
-| Closing | The couple, the crest, the tagline and the dates |
-| Throughout | Floating flower petals, cinematic scroll reveals, a music on/off button, a section bar at the top |
+| # | Section | What guests see |
+|---|---|---|
+| 1 | **Sky opening** | Drifting watercolour clouds. Background music starts on the first tap; a mute button stays in the top-right corner. |
+| 2 | **Joined hands** | His hand (rudraksha mala, ivory sherwani cuff, sacred thread) and her hand (green and gold bangles, mehndi, red saree border) slide in and join. A gold ring draws itself, the floral S&R monogram appears, then **"Tap to open"**. |
+| 3 | **Hero** | The clouds part onto a watercolour scene: a stone temple with a saffron flag, deepmal lamp towers, blossom branches and the illustrated couple, with their names, dates and Sambhaji Nagar. |
+| 4 | **Our Moments** | Swipeable polaroid gallery with captions and an `01 / 08` counter. |
+| 5 | **Bride / Groom** | "We joyfully invite you…", each side's name and parents, and a blessings line for grandparents. |
+| 6 | **A date to remember** | A blue-and-gold scratch card reveals the date, then a **flip-clock countdown** appears, counting to 24 Feb 2027 in India time. |
+| 7 | **The Celebrations** | One illustrated poster per event (Haldi, Sangeet, Phere, Wedding Ceremony), each showing its date, time and venue, in a swipeable carousel. |
+| 8 | **Venue** | Venue name, address and an "Explore Venue" Google Maps button. |
+| 9 | **Two Families, One Beautiful Beginning** | A gold family tree with two intertwined trunks. |
+| 10 | **Wishes** | Guests write a blessing; wishes appear as cards in a swipeable carousel. |
+| — | **Thank you** | "For being a part of our story", signed by both families. |
 
-The **custom floral S&R crest** is used in the opening, hero, scratch card, top bar, gallery and closing.
-The **illustrated couple** is a single drawing (`src/art/couple.js`), reused in the opening, hero, family section, gallery and closing, so it always looks the same.
-
-## Editing wedding details: one file
+## Adding your photos and details: one file
 
 Everything is in **`src/config/wedding.config.js`**.
 
-* Leave anything unconfirmed as `null`. It then shows as a labelled placeholder such as *"Time to be announced"*, never a blank or a made-up value.
-* Dates are `YYYY-MM-DD`; times are 24-hour `HH:MM`, in the `timezone` set in the file (`Asia/Kolkata`).
-
-Common updates:
+### Photos
+1. Copy your images into **`public/photos/`** (create the folder). JPG, PNG and WebP all work.
+2. Reference them with a relative path such as `'./photos/first-date.jpg'`:
 
 ```js
-// Event time and venue
-{ id: 'haldi', date: '2027-02-23', time: '10:00',
-  venue: { name: 'Venue name', address: 'Street, Area, Sambhaji Nagar',
-           mapsUrl: 'https://maps.app.goo.gl/…' } }
-
-// Countdown to the exact ceremony time (otherwise it counts to the start of 24 Feb)
-countdown: { date: '2027-02-24', time: '11:30', … }
-
-// Main venue
-venue: { city: 'Sambhaji Nagar', name: '…', address: '…', mapsUrl: 'https://maps.app.goo.gl/…' }
-
-// Parents
-family: { bride: { label: "Bride's Parents", names: 'Mr. & Mrs. …' },
-          groom: { label: "Groom's Parents", names: 'Mr. & Mrs. …' } }
+moments: {
+  photos: [
+    { image: './photos/first-date.jpg', caption: 'Where it all began' },
+    { image: './photos/proposal.jpg',   caption: 'A promise to keep' },
+    // add or remove as many as you like
+  ],
+},
 ```
 
-A map button only appears once a real Google Maps link is set. The site never makes up a map destination.
+Other places that take an image:
+- `family.bride.photo` and `family.groom.photo`: round portraits in the Bride / Groom section.
+- `events[i].image`: replace an event's illustration with your own poster artwork.
+- `hero.image`: replace the temple scene with your own artwork.
 
-Optional extras:
-* **Music file:** put an MP3 in `public/music/` and set `music.src: './music/your-track.mp3'`. Without one, a gentle santoor-and-tanpura style melody is generated in the browser.
-* **Real photos later:** put images in `public/photos/` and set `image: './photos/name.jpg'` on any gallery item.
-* **Shared guest wishes:** set `wishes.endpoint` to a form backend that accepts a JSON POST of `{ name, message, createdAt }`, for example Formspree or a Google Apps Script web app. Without it, each guest's wishes are stored in their own browser.
+Recommended sizes: gallery photos are portrait (4:5), for example 1200×1500. Compress large phone photos first (for example with squoosh.app) so the site loads quickly.
 
-After editing, run the check:
+### Pending details
+Leave anything unconfirmed as `null`. It then shows as a labelled placeholder ("Time to be announced", "Names to be announced", and so on), never a blank.
 
+```js
+family: {
+  bride: { parents: 'Mr. & Mrs. …', familyName: 'The … Family' },
+  groom: { parents: 'Mr. & Mrs. …', familyName: 'The … Family' },
+  blessings: 'Smt. & Shri …',
+},
+events: [{ id: 'haldi', date: '2027-02-23', time: '10:00',
+           venue: { name: '…', address: '…', mapsUrl: 'https://maps.app.goo.gl/…' } }, …],
+venue: { name: '…', address: '…', mapsUrl: 'https://maps.app.goo.gl/…' },
+countdown: { date: '2027-02-24', time: '11:30' },   // exact ceremony time (optional)
+```
+
+The **Explore Venue** button stays disabled ("Map link coming soon") until `venue.mapsUrl` is set to a real Google Maps link.
+
+### Music
+By default, a gentle santoor-and-tanpura style melody is generated in the browser. To use your own song, put an MP3 in `public/music/` and set `music: { src: './music/song.mp3' }`. Browsers only allow sound after a guest's first tap, so music begins on that first touch. The mute button turns it off and on.
+
+### Wishes
+By default, each guest's wishes are saved only in their own browser. To collect everyone's wishes in one place, set `wishes.endpoint` to a form backend that accepts a JSON POST of `{ name, message, createdAt }` and returns a JSON list on GET, for example a Google Apps Script web app or Formspree.
+
+### Check your edits
 ```bash
 npm test
 ```
-
-It confirms the dates are valid, the countdown date matches the Wedding Ceremony date, every event falls within 23–24 Feb, and any map links are real Google Maps links. It also lists which details are still pending.
+This validates the dates, the countdown date, the map links and the photo paths, and lists what's still pending.
 
 ## Run locally
-
 ```bash
 npm install
 ```
-
 ```bash
 npm run dev
 ```
 
-Open the address it prints, usually http://localhost:5173.
-
-## Build
-
+## Build and deploy
 ```bash
 npm run build
 ```
+This creates the static site in **`dist/`**. Asset paths are relative, so it works on any static host:
 
-This creates a static site in `dist/`. Asset paths are relative, so the folder works on any static host, including in a sub-folder. To preview the built site:
+- **Netlify:** drag `dist/` onto https://app.netlify.com/drop, or connect the repo (build `npm run build`, publish `dist`).
+- **Vercel / Cloudflare Pages:** import the repo; framework preset "Vite", output `dist`.
+- **Hostinger / cPanel:** upload the *contents* of `dist/` into `public_html`.
+- **GitHub Pages:** `npx gh-pages -d dist`.
 
-```bash
-npm run preview
-```
-
-## Deploy
-
-Any static host works. Settings: **build command** `npm run build`, **output folder** `dist`, Node 18 or newer.
-
-**Netlify**: either drag the `dist/` folder onto https://app.netlify.com/drop, or connect the Git repository with the settings above.
-
-**Vercel**: import the repository; Vercel detects Vite automatically. Or use the command line:
-
-```bash
-npx vercel --prod
-```
-
-**GitHub Pages**: build, then publish `dist/`, for example:
-
-```bash
-npx gh-pages -d dist
-```
-
-**Hostinger / cPanel / any web hosting**: run `npm run build`, then upload the *contents* of `dist/` into `public_html` (or the domain's folder) using File Manager or FTP.
-
-**Cloudflare Pages**: framework preset "Vite", build command `npm run build`, output `dist`.
-
-After each edit to `wedding.config.js`, rebuild and redeploy.
+Rebuild and redeploy after each change to the config or the photos.
 
 ## Project structure
-
 ```
-src/
-  config/wedding.config.js   ← all wedding details (edit here)
-  art/monogram.js            custom floral S&R crest
-  art/couple.js              illustrated Maharashtrian bride & groom (one drawing, reused)
-  art/scenes.js              Haldi, Sangeet, Phere and Wedding illustrations + gallery scenes
-  art/defs.js                shared watercolour filters and gold gradients
-  features/                  opening, countdown, scratch card, gallery, wishes, music, petals, reveals, nav
-  lib/dates.js               timezone-aware date and countdown maths
-  styles/main.css            design system and responsive layouts
-scripts/check-config.mjs     config validator (npm test)
+src/config/wedding.config.js   ← all text, dates, photos (edit here)
+src/art/hands.js               joined hands (opening)
+src/art/hero.js                temple scene, blossoms, family tree, ornaments, clouds
+src/art/couple.js              illustrated Maharashtrian bride & groom
+src/art/monogram.js            floral S&R crest
+src/art/scenes.js              Haldi / Sangeet / Phere / Wedding illustrations
+src/features/                  opening, music, carousel, scratch card, flip clock, wishes, petals
+src/styles/main.css            design system and responsive layout
+scripts/check-config.mjs       config validator (npm test)
+public/photos/                 your photos (create this folder)
 ```
 
-Fonts (Cormorant Garamond, Cinzel, Great Vibes) are bundled with the site, so it makes no calls to outside font services.
-
-## Accessibility & performance
-
-* Mobile-first layouts, tested at 320px, 390px and 1440px widths with no sideways scrolling.
-* Respects the "reduce motion" setting (petals and animations are turned off).
-* Keyboard-friendly: gallery arrow keys, visible focus outlines, a no-scratch reveal link, and labelled music controls.
-* Guest wishes are escaped before display, so they can't inject code into the page.
-* About 24 kB of gzipped JavaScript; no external runtime libraries.
+The previous ivory-and-gold version is saved in git under the tag `v1-ivory`.

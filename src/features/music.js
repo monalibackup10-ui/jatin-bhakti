@@ -4,54 +4,75 @@
 
 export function initMusic(cfg) {
   const btn = document.getElementById('music-btn');
+  let muted = false; // music is meant to be on; guests can mute it
   let playing = false;
   let engine = null;
 
   const setUI = () => {
     if (!btn) return;
     btn.setAttribute('aria-pressed', String(playing));
-    btn.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
+    btn.setAttribute('aria-label', playing ? 'Mute music' : 'Play music');
+    btn.classList.toggle('is-muted', muted);
     btn.classList.toggle('is-playing', playing);
   };
-
   const getEngine = () => (engine ||= cfg.src ? fileEngine(cfg) : synthEngine(cfg));
 
-  const api = {
-    async play() {
-      try {
-        await getEngine().play();
-        playing = true;
-      } catch {
-        playing = false;
-      }
-      setUI();
-    },
-    pause() {
-      engine?.pause();
-      playing = false;
-      setUI();
-    },
-    toggle() {
-      return playing ? api.pause() : api.play();
-    },
-    get playing() {
-      return playing;
-    },
-  };
+  async function start() {
+    if (muted || playing) return;
+    try {
+      await getEngine().play();
+      playing = true;
+    } catch {
+      playing = false; // blocked until the next tap
+    }
+    setUI();
+  }
+  function stop() {
+    engine?.pause();
+    playing = false;
+    setUI();
+  }
 
-  btn?.addEventListener('click', () => api.toggle());
+  btn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    // Silent (muted, or not yet allowed to play) -> turn on. Playing -> mute.
+    if (playing) {
+      muted = true;
+      stop();
+    } else {
+      muted = false;
+      start();
+    }
+  });
+
+  // Browsers only allow sound after a guest interacts: start on the first touch/click/key.
+  const firstGesture = (e) => {
+    if (btn && btn.contains(e.target)) return;
+    start();
+    if (playing) ['pointerdown', 'keydown', 'touchend'].forEach((t) => window.removeEventListener(t, firstGesture, true));
+  };
+  ['pointerdown', 'keydown', 'touchend'].forEach((t) => window.addEventListener(t, firstGesture, true));
+
   let resumeOnShow = false;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && playing) {
       resumeOnShow = true;
       engine?.pause();
-    } else if (!document.hidden && resumeOnShow) {
+    } else if (!document.hidden && resumeOnShow && !muted) {
       resumeOnShow = false;
       engine?.play();
     }
   });
   setUI();
-  return api;
+  return {
+    start,
+    get playing() {
+      return playing;
+    },
+    get muted() {
+      return muted;
+    },
+  };
 }
 
 function fileEngine(cfg) {

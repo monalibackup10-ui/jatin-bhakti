@@ -1,7 +1,7 @@
 // Floating flower petals (rose + marigold + jasmine) on a fixed canvas.
 import { reducedMotion } from '../lib/util.js';
 
-const COLORS = ['#e8b7b5', '#d99a9c', '#f2cfc8', '#f6c453', '#f0a83a', '#fff6ea', '#c9d4b8'];
+const COLORS = ['#f7c3cf', '#f2a7b8', '#fbe1e7', '#ffffff', '#fff6dc', '#f1dca0', '#e98aa3'];
 
 export function initPetals() {
   const canvas = document.getElementById('petals');
@@ -36,7 +36,7 @@ export function initPetals() {
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const target = calm ? 0 : w < 640 ? 16 : 28;
+    const target = calm ? 0 : w < 640 ? 12 : 22;
     while (petals.filter((p) => !p.burst).length < target) petals.push(make());
   }
 

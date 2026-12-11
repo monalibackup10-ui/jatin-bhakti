@@ -31,7 +31,16 @@ check(mapsOk(W.venue.mapsUrl), 'venue.mapsUrl must be null or a real Google Maps
 if (!W.venue.name) warn.push('main venue name pending');
 if (!W.venue.address) warn.push('main venue address pending');
 if (!W.venue.mapsUrl) warn.push('main venue Google Maps link pending');
-for (const s of ['bride', 'groom']) if (!W.family[s].names) warn.push(`${s}'s parents' names pending`);
+for (const s of ['bride', 'groom']) {
+  if (!W.family[s].parents) warn.push(`${s}'s parents' names pending`);
+  if (!W.family[s].familyName) warn.push(`${s}'s family name (thank-you sign-off) pending`);
+}
+if (!W.family.blessings) warn.push('blessings (grandparents) pending');
+const noPhotos = W.moments.photos.filter((p) => !p.image).length;
+if (noPhotos) warn.push(`${noPhotos} of ${W.moments.photos.length} "Our Moments" photos not added yet`);
+const imgOk = (u) => u === null || (typeof u === 'string' && !/^\//.test(u));
+for (const [k, u] of [['hero.image', W.hero.image], ...W.moments.photos.map((p, i) => [`moments.photos[${i}].image`, p.image]), ...W.events.map((e) => [`${e.id}.image`, e.image])])
+  check(imgOk(u), `${k}: use a relative path like './photos/name.jpg' (not starting with '/')`);
 
 const target = zonedToUtc(W.countdown.date, W.countdown.time, W.timezone);
 console.log(`Celebration: ${formatRange(W.celebration.startDate, W.celebration.endDate)} · ${W.celebration.destination}`);

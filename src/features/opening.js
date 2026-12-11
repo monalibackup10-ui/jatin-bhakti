@@ -13,7 +13,8 @@ export function initOpening({ music }) {
   const calm = reducedMotion();
   const timers = [];
   const stage = (n, ms) => timers.push(setTimeout(() => el.classList.add(`stage-${n}`), calm ? 0 : ms));
-  stage(1, 350); // hands slide in
+  stage(0, 60); // side frames slide in from the edges
+  stage(1, 450); // hands slide in
   stage(2, 2100); // gold ring draws
   stage(3, 3000); // monogram + tap prompt
 
@@ -22,7 +23,7 @@ export function initOpening({ music }) {
     if (opened) return;
     opened = true;
     timers.forEach(clearTimeout);
-    el.classList.add('stage-1', 'stage-2', 'stage-3', 'is-leaving');
+    el.classList.add('stage-0', 'stage-1', 'stage-2', 'stage-3', 'is-leaving');
     music?.start();
     html.classList.remove('is-locked');
     main?.removeAttribute('inert');

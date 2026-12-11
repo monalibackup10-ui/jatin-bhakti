@@ -12,6 +12,7 @@ import { esc, isSafeUrl } from './lib/util.js';
 import { sharedDefs } from './art/defs.js';
 import { monogramSVG } from './art/monogram.js';
 import { handsSVG } from './art/hands.js';
+import { leafStripSVG, sareeDrapeSVG } from './art/drapes.js';
 import { heroSceneSVG, blossomSVG, treeSVG, ornamentSVG, cloudSVG } from './art/hero.js';
 import { eventArt } from './art/scenes.js';
 
@@ -74,30 +75,57 @@ const opening = `
       <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M20 1 C 23 5, 27 7, 20 15 C 13 7, 17 5, 20 1Z" fill="url(#g-gold)"/></svg>
     </button>
   </div>
-  <div class="op-hands">${handsSVG()}</div>
+  ${W.opening.sideFrames ? leafStripSVG() + sareeDrapeSVG() : ''}
+  <div class="op-hands">${handsSVG({ groomSkin: W.opening.groomHand })}</div>
 </div>`;
 
 /* ───────────── 3 · HERO ───────────── */
-const hero = `
-<section class="hero" id="home" aria-label="Invitation">
-  <div class="sky sky-static" aria-hidden="true">${[2, 5, 8, 3].map((s, i) => `<div class="cl cl-h${i + 1}">${cloudSVG(s)}</div>`).join('')}</div>
-  ${blossomSVG({ className: 'blossom bl-left' })}
-  ${blossomSVG({ className: 'blossom bl-right', seed: 11 })}
-  <div class="hero-text">
+const heroNames = `
     <p class="eyebrow h-in" style="--i:0">${esc(W.hero.eyebrow)}</p>
     <h1 class="hero-names">
       <span class="h-in" style="--i:1">${esc(names[0])}</span>
       <span class="amp h-in" style="--i:2">&amp;</span>
       <span class="h-in" style="--i:3">${esc(names[1])}</span>
-    </h1>
+    </h1>`;
+const scrollCue = `<a class="scroll-cue" href="#moments"><span>Scroll</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>`;
+
+// A portrait artwork, revealed with a watercolour bleed, names written over it.
+function heroFrame(H) {
+  const [iw, ih] = H.imageSize || [736, 1308];
+  const t = H.textArea || {};
+  return `
+<section class="hero hero-frame" id="home" aria-label="Invitation" style="--ar:${iw} / ${ih}; --arn:${(iw / ih).toFixed(4)}">
+  <div class="hf-backdrop" aria-hidden="true" style="background-image:url('${esc(H.image)}')"></div>
+  <div class="sky sky-static hf-sky" aria-hidden="true">${[2, 5, 8, 3].map((s, i) => `<div class="cl cl-h${i + 1}">${cloudSVG(s)}</div>`).join('')}</div>
+  <div class="hf">
+    <div class="hf-reveal"><img class="hf-img" src="${esc(H.image)}" width="${iw}" height="${ih}" alt="${esc(H.imageAlt || '')}" decoding="async" fetchpriority="high"></div>
+    <div class="hf-text" style="--t:${esc(t.top || '15%')}; --l:${esc(t.left || '20%')}; --w:${esc(t.width || '52%')}">
+      ${heroNames}
+      ${ornamentSVG('hf-orn h-in')}
+      <p class="hero-date h-in" style="--i:5">${esc(range.toUpperCase())}</p>
+      <p class="hero-place h-in" style="--i:6">${esc(W.celebration.destination.toUpperCase())}</p>
+    </div>
+  </div>
+  ${scrollCue}
+</section>`;
+}
+
+// Fallback when no artwork is set: the illustrated temple scene.
+const heroScene = () => `
+<section class="hero" id="home" aria-label="Invitation">
+  <div class="sky sky-static" aria-hidden="true">${[2, 5, 8, 3].map((s, i) => `<div class="cl cl-h${i + 1}">${cloudSVG(s)}</div>`).join('')}</div>
+  ${blossomSVG({ className: 'blossom bl-left' })}
+  ${blossomSVG({ className: 'blossom bl-right', seed: 11 })}
+  <div class="hero-text">
+    ${heroNames}
     <p class="hero-date h-in" style="--i:4">${esc(range.toUpperCase())}</p>
     <p class="hero-place h-in" style="--i:5">${esc(W.celebration.destination.toUpperCase())}</p>
   </div>
-  <div class="hero-art h-in" style="--i:3">
-    ${W.hero.image ? `<img src="${esc(W.hero.image)}" alt="${esc(names[0])} and ${esc(names[1])}">` : heroSceneSVG()}
-  </div>
-  <a class="scroll-cue" href="#moments"><span>Scroll</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  <div class="hero-art h-in" style="--i:3">${heroSceneSVG()}</div>
+  ${scrollCue}
 </section>`;
+
+const hero = W.hero.image ? heroFrame(W.hero) : heroScene();
 
 /* ───────────── 4 · OUR MOMENTS ───────────── */
 const moments = `

@@ -42,12 +42,25 @@ export const wedding = {
   opening: {
     eyebrow: 'Together with their families',
     tapText: 'Tap to open',
+    // 'blue' matches a Shiva-style hero artwork; use 'natural' for a warm skin tone.
+    groomHand: 'blue',
+    // Banana leaves on the left edge and the red saree border on the right edge.
+    sideFrames: true,
   },
 
   /* 3 · HERO (temple scene). Set `image` to replace the illustration with your own artwork/photo. */
   hero: {
     eyebrow: 'The wedding of',
-    image: null,
+    // The first page of the invitation: a portrait artwork shown full-screen,
+    // revealed with a watercolour bleed, with the names and date written over it.
+    // Put the file in public/images/ and reference it relatively.
+    // Set image to null to use the built-in illustrated temple scene instead.
+    image: './images/invite-frame.jpg',
+    imageAlt: 'Illustration of the couple seated together, framed by banana leaves, temple bells and lotus flowers',
+    imageSize: [736, 1308], // width, height in pixels (keeps the layout exact)
+    // The empty area of the artwork where the names and date are written,
+    // as percentages of the image. Adjust if you change the artwork.
+    textArea: { top: '13%', left: '23%', width: '52%' },
   },
 
   /* 4 · OUR MOMENTS (swipeable photo gallery). Add as many as you like. */

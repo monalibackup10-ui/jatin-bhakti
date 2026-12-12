@@ -95,6 +95,8 @@ a { color: inherit; }
 @property --w { syntax: '<percentage>'; inherits: false; initial-value: -15%; }
 @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .op-mono4 { position: relative; width: min(86cqw, 48vh, 460px); }
+/* phones: a little smaller, centred over the joined hands (the column's middle) */
+@container (max-width: 460px) { .op-mono4 { width: min(72cqw, 46vh); } }
 .op-mono4 > img, .mg4-shine { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
 .mg4-ring { opacity: 0; will-change: opacity;
   -webkit-mask-image: conic-gradient(from 30deg at var(--rx) var(--ry), #000 calc(var(--ang) - 8deg), transparent var(--ang));
@@ -163,7 +165,7 @@ a { color: inherit; }
 .op-tap:focus:not(:focus-visible) { outline: none; }
 @keyframes breathe { 50% { opacity: 0.45; } }
 .op-stage { position: relative; z-index: 1; width: min(100%, 100vh * 0.5625, 100svh * 0.5625); height: 100%; display: grid; place-items: center; overflow: visible; container-type: inline-size; }
-.op-stage .op-center { max-width: 76%; }
+.op-stage .op-center { max-width: 100%; padding-inline: 0; }
 .op-hands { position: absolute; left: -40cqw; right: -40cqw; top: 47%; z-index: 1; pointer-events: none;
   /* room around the scene for the sleeves; the outer edges fade into the clouds */
   margin-top: -40cqw; padding: 40cqw 40cqw 0;

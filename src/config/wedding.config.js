@@ -40,8 +40,7 @@ export const wedding = {
 
   /* 1–2 · OPENING (sky, joined hands, monogram) */
   opening: {
-    eyebrow: 'Together with their families',
-    tapText: 'Tap to open',
+    tapText: 'Tap to begin', // typed out letter by letter
     // Full-screen background of the opening (blue sky with white clouds).
     background: './images/sky-clouds.webp',
     // The two hands that slide in and join (transparent images in public/images/).

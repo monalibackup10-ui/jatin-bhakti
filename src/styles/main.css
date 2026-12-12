@@ -90,8 +90,15 @@ a { color: inherit; }
 .sky-photo { background-color: #cfe3f5; background-position: center; background-size: cover; background-repeat: no-repeat; animation: sky-drift 40s ease-in-out infinite alternate; transform-origin: 50% 40%; }
 @keyframes sky-drift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.1) translate(-1.5%, -1%); } }
 .op-center { position: relative; z-index: 3; display: grid; justify-items: center; text-align: center; margin-top: -22vh; padding-inline: 1rem; }
-.opening .op-eyebrow { text-wrap: balance; line-height: 1.7; color: #6b4a14; text-shadow: 0 0 10px #fff, 0 0 3px #fff; }
-.opening .op-tap span { text-shadow: 0 0 12px #fff, 0 0 4px #fff, 0 0 2px #fff; }
+.op-tap { margin-top: 1.4rem; }
+.op-tap .op-type { font-family: var(--f-caps); font-weight: 700; font-size: clamp(1.05rem, 4.6cqw, 1.45rem); letter-spacing: 0.22em; text-transform: uppercase; color: #12305e; min-height: 1.3em; white-space: pre; text-shadow: 0 0 14px #fff, 0 0 5px #fff, 0 0 2px #fff; }
+.op-type::after { content: ''; display: inline-block; width: 2px; height: 1.05em; margin-left: 0.12em; vertical-align: -0.12em; background: #b8862c; animation: caret 0.9s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.ini-panel { opacity: 0; transition: opacity 1.6s var(--ease) 0.4s; }
+.ini-mandala { opacity: 0; transition: opacity 2s var(--ease) 0.8s; transform-box: view-box; transform-origin: 200px 226px; }
+.stage-2 .ini-panel { opacity: 0.94; }
+.stage-2 .ini-mandala { opacity: 0.35; animation: mandala-turn 90s linear infinite; }
+@keyframes mandala-turn { to { transform: rotate(360deg); } }
 .op-stage .op-center::before { content: ''; position: absolute; z-index: -1; inset: -6% -18% -4%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3) 60%, rgba(255, 255, 255, 0)); pointer-events: none; }
 /* gold initials: the arch draws, letters are traced, filled, then shine */
 .op-initials { width: min(72cqw, 42vh, 380px); }
@@ -118,7 +125,6 @@ a { color: inherit; }
 .op-tap span { font-family: var(--f-caps); font-size: clamp(0.95rem, 3vw, 1.35rem); letter-spacing: 0.36em; text-transform: uppercase; color: var(--navy); }
 .op-tap svg { width: 30px; }
 .op-tap:focus:not(:focus-visible) { outline: none; }
-.stage-3 .op-tap span { animation: breathe 2.4s ease-in-out infinite 1.4s; }
 @keyframes breathe { 50% { opacity: 0.45; } }
 .op-stage { position: relative; z-index: 1; width: min(100%, 100vh * 0.5625, 100svh * 0.5625); height: 100%; display: grid; place-items: center; overflow: hidden; container-type: inline-size; }
 .op-stage .op-center { max-width: 76%; }
@@ -142,7 +148,7 @@ a { color: inherit; }
   100% { transform: none; opacity: 1; }
 }
 
-.stage-3 .op-eyebrow, .stage-3 .op-tap { opacity: 1; transform: none; }
+.stage-3 .op-tap { opacity: 1; transform: none; transition-delay: 0s; }
 
 .opening.is-leaving { pointer-events: none; }
 /* exit: the whole screen dissolves in spreading watercolour blots.

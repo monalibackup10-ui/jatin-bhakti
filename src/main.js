@@ -3,6 +3,7 @@ import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/400-italic.css';
 import '@fontsource/cinzel/400.css';
 import '@fontsource/cinzel/500.css';
+import '@fontsource/cinzel/700.css';
 import '@fontsource/great-vibes/400.css';
 import '@fontsource/cinzel-decorative/700.css';
 import './styles/main.css';
@@ -70,9 +71,8 @@ const opening = `
         second: esc(W.couple.monogram.second),
         title: `${esc(names[0])} and ${esc(names[1])}, ${esc(range)}`,
       })}</div>
-      <p class="op-eyebrow">${esc(W.opening.eyebrow)}</p>
-      <button class="op-tap" id="open-invite" type="button">
-        <span>${esc(W.opening.tapText)}</span>
+      <button class="op-tap" id="open-invite" type="button" aria-label="${esc(W.opening.tapText)}">
+        <span class="op-type" data-text="${esc(W.opening.tapText)}" aria-hidden="true"></span>
         <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M20 1 C 23 5, 27 7, 20 15 C 13 7, 17 5, 20 1Z" fill="url(#g-gold)"/></svg>
       </button>
     </div>

@@ -28,6 +28,17 @@ export function initOpening({ music }) {
   stage(1, 450); // hands slide in
   stage(2, 3300); // arch + initials are traced in gold
   stage(3, 5300); // gold fill, shine, tap prompt
+  // typewriter: the tap prompt is typed out letter by letter
+  const type = el.querySelector('.op-type');
+  if (type) {
+    const text = type.dataset.text || '';
+    if (calm) type.textContent = text;
+    else timers.push(setTimeout(() => {
+      let i = 0;
+      const tick = () => { type.textContent = text.slice(0, ++i); if (i < text.length) timers.push(setTimeout(tick, 95)); };
+      tick();
+    }, 5500));
+  }
 
   // prepare the watercolour dissolve while the guest watches the opening
   if (!calm) {

@@ -80,6 +80,9 @@ export const wedding = {
     // The empty area of the artwork where the names and date are written,
     // as percentages of the image. Adjust if you change the artwork.
     textArea: { top: '4.5%', left: '12%', width: '76%' },
+    // Date written under the names on this page (null = the celebration dates below).
+    dateText: '3rd February 2027',
+    showPlace: false, // the place line under the date
     // Optional transparent image placed over the artwork (here Shiv and Parvati
     // walking hand in hand towards the palace). Position in % of the artwork.
     overlay: {

@@ -1,11 +1,13 @@
 // Tap splash: watercolour paint bursts out from where the guest tapped.
 // A big soft blot blooms first, smaller blots open around it and drops fly
 // outwards leaving tapered trails, all in the invitation's colours.
-// Drawn on a full-screen canvas blended with "multiply", so it looks like
-// wet pigment on the page. The whole splash lasts about 2.2 s, then fades.
+// White and sky-blue paint, drawn on a full-screen canvas over everything.
+// The whole splash lasts about 2.6 s, then fades.
 
-const COLOURS = ['#e9a3b7', '#f1b46a', '#d9b25c', '#9fc4e8', '#c9a7de', '#f3c7a1'];
-const DUR = 2200;
+// white and sky blues, the colours of the cloud background
+const COLOURS = ['#ffffff', '#eef6ff', '#d4e7fb', '#b4d4f5', '#93c0ee', '#ffffff'];
+const RIM = '#6fa3d8';
+const DUR = 2600;
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -32,14 +34,14 @@ function drawBlot(ctx, b, r, alpha) {
   ctx.closePath();
   // watercolour: paler middle, pigment pooling at the edge
   const g = ctx.createRadialGradient(b.x, b.y, r * 0.1, b.x, b.y, r * 1.1);
-  g.addColorStop(0, hexA(b.c, 0.28 * alpha));
-  g.addColorStop(0.75, hexA(b.c, 0.45 * alpha));
-  g.addColorStop(1, hexA(b.c, 0.7 * alpha));
+  g.addColorStop(0, hexA(b.c, 0.42 * alpha));
+  g.addColorStop(0.7, hexA(b.c, 0.62 * alpha));
+  g.addColorStop(1, hexA(b.c, 0.92 * alpha));
   ctx.fillStyle = g;
   ctx.fill();
-  // a soft wet rim instead of a hard outline
-  ctx.lineWidth = Math.max(2, r * 0.06);
-  ctx.strokeStyle = hexA(b.c, 0.16 * alpha);
+  // a soft blue wet rim so white paint reads against white clouds
+  ctx.lineWidth = Math.max(1.5, r * 0.035);
+  ctx.strokeStyle = hexA(RIM, 0.32 * alpha);
   ctx.stroke();
 }
 
@@ -62,16 +64,16 @@ export function playSplash(x, y) {
   ctx.scale(dpr, dpr);
 
   const diag = Math.hypot(W, H);
-  const main = COLOURS[Math.floor(rand(0, COLOURS.length))];
-  const blots = [{ x, y, R: diag * 0.2, c: main, t0: 0, d: 900, shape: blotShape() }];
-  for (let i = 0; i < 7; i++) {
-    const a = rand(0, Math.PI * 2), dist = diag * rand(0.12, 0.42);
-    blots.push({ x: x + Math.cos(a) * dist, y: y + Math.sin(a) * dist, R: diag * rand(0.05, 0.13), c: COLOURS[i % COLOURS.length], t0: rand(120, 520), d: rand(600, 900), shape: blotShape(40) });
+  const main = '#ffffff';
+  const blots = [{ x, y, R: diag * 0.36, c: main, t0: 0, d: 1000, shape: blotShape() }];
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2 + rand(-0.3, 0.3), dist = diag * rand(0.22, 0.5);
+    blots.push({ x: x + Math.cos(a) * dist, y: y + Math.sin(a) * dist, R: diag * rand(0.08, 0.18), c: COLOURS[i % COLOURS.length], t0: rand(100, 450), d: rand(650, 950), shape: blotShape(40) });
   }
   // splatter: drops thrown outwards, each followed by a few smaller specks
-  const drops = Array.from({ length: 26 }, (_, i) => {
-    const a = rand(0, Math.PI * 2), dist = diag * rand(0.14, 0.48);
-    const size = rand(4, 13);
+  const drops = Array.from({ length: 34 }, (_, i) => {
+    const a = rand(0, Math.PI * 2), dist = diag * rand(0.25, 0.62);
+    const size = rand(6, 18);
     const specks = Array.from({ length: 3 }, (_, k) => ({ f: 0.55 + k * 0.14 + rand(-0.04, 0.04), s: size * rand(0.25, 0.5), off: rand(-1, 1) * size * 0.6 }));
     return { a, dist, size, specks, shape: blotShape(18), c: COLOURS[i % COLOURS.length], t0: rand(0, 200), d: rand(450, 750) };
   });
@@ -81,7 +83,7 @@ export function playSplash(x, y) {
     const t = now - start;
     ctx.clearRect(0, 0, W, H);
     // everything fades together in the last second
-    const fade = t < 1200 ? 1 : Math.max(0, 1 - (t - 1200) / 1000);
+    const fade = t < 1400 ? 1 : Math.max(0, 1 - (t - 1400) / 1200);
     for (const b of blots) {
       const k = Math.min(1, Math.max(0, (t - b.t0) / b.d));
       if (k > 0) drawBlot(ctx, b, b.R * easeOut(k), fade);
@@ -94,7 +96,7 @@ export function playSplash(x, y) {
       // smaller specks trail behind the drop along its path
       for (const sp of p.specks) {
         const dd = p.dist * e * sp.f;
-        ctx.fillStyle = hexA(p.c, 0.55 * fade);
+        ctx.fillStyle = hexA(p.c, 0.85 * fade);
         ctx.beginPath(); ctx.arc(x + cos * dd - sin * sp.off, y + sin * dd + cos * sp.off, sp.s, 0, Math.PI * 2); ctx.fill();
       }
       // the drop itself: a small irregular blot, slightly stretched along its flight

@@ -123,8 +123,8 @@ function heroFrame(H) {
     <div class="hf-text" style="--t:${esc(t.top || '15%')}; --l:${esc(t.left || '20%')}; --w:${esc(t.width || '52%')}">
       ${heroNames}
       ${ornamentSVG('hf-orn h-in')}
-      <p class="hero-date h-in" style="--i:5">${esc(range.toUpperCase())}</p>
-      <p class="hero-place h-in" style="--i:6">${esc(W.celebration.destination.toUpperCase())}</p>
+      <p class="hero-date h-in" style="--i:5">${esc((H.dateText || range).toUpperCase())}</p>
+      ${H.showPlace === false ? '' : `<p class="hero-place h-in" style="--i:6">${esc(W.celebration.destination.toUpperCase())}</p>`}
     </div>
   </div>
   ${scrollCue}

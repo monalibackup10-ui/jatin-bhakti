@@ -29,22 +29,17 @@ export function initOpening({ music }) {
     stage(0, 0); // side frames slide in from the edges
     stage(1, 80); // 0–2 s: the hands glide in from both sides until they almost touch
     stage(2, 1600); // while the hands settle: the gold ring draws, the JB is written in, the scene blooms, a shimmer
-    stage(3, 4000); // tap prompt typed out, then the lotus divider
-    // typewriter: the tap prompt is typed out letter by letter
+    stage(3, 4000); // tap prompt: gold letters drift in, then the lotus divider
+    // the tap prompt: one span per letter, each drifting into place (CSS), then a gentle float
     const type = el.querySelector('.op-type');
     if (!type) return;
     const text = type.dataset.text || '';
+    type.innerHTML = [...text]
+      .map((ch, i) => `<span class="dl" style="--i:${i}">${ch === ' ' ? '&nbsp;' : ch.replace(/[<&>]/g, '')}</span>`)
+      .join('');
     const done = () => type.closest('.op-tap')?.classList.add('is-typed');
-    if (calm) { type.textContent = text; done(); return; }
-    timers.push(setTimeout(() => {
-      let i = 0;
-      const tick = () => {
-        type.textContent = text.slice(0, ++i);
-        if (i < text.length) timers.push(setTimeout(tick, 85));
-        else done();
-      };
-      tick();
-    }, 4100));
+    if (calm) { done(); return; }
+    timers.push(setTimeout(done, 4000 + text.length * 60 + 900));
   };
   // start only once the hands and monogram are decoded, so nothing pops in half-drawn
   // (never wait longer than 1.5 s)

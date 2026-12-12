@@ -77,8 +77,9 @@ export const wedding = {
     layout: 'plate',
     image: './images/beach-temple.webp',
     imageAlt: 'Shiv and Parvati walking hand in hand on a beach towards a temple, under palms and hanging brass lamps',
-    // Full-screen background behind the artwork. null = a soft blur of the artwork itself.
-    background: null,
+    // Full-screen background behind the artwork (same clouds as the opening; the
+    // artwork's sky is transparent so they show through). null = a soft blur of the artwork.
+    background: './images/sky-clouds.webp',
     imageSize: [814, 1362], // width, height in pixels (keeps the layout exact)
     // The empty area of the artwork where the names and date are written,
     // as percentages of the image. Adjust if you change the artwork.

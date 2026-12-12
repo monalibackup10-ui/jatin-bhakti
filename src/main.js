@@ -5,7 +5,6 @@ import '@fontsource/cinzel/400.css';
 import '@fontsource/cinzel/500.css';
 import '@fontsource/cinzel/700.css';
 import '@fontsource/great-vibes/400.css';
-import '@fontsource/mr-dafoe/400.css';
 import './styles/main.css';
 
 import { wedding } from './config/wedding.config.js';
@@ -69,9 +68,7 @@ const opening = `
     <div class="op-center">
       ${W.opening.monogramStyle === 'wreath'
         ? monogramWreath({
-          image: esc(W.opening.monogram),
-          first: esc(W.couple.monogram.first),
-          second: esc(W.couple.monogram.second),
+          art: Object.fromEntries(Object.entries(W.opening.monogramArt).map(([k, v]) => [k, esc(v)])),
           title: `${esc(W.couple.monogram.first)} & ${esc(W.couple.monogram.second)} monogram`,
         })
         : monogramGold({

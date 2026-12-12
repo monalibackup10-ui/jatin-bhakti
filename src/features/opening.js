@@ -4,13 +4,13 @@
 import { reducedMotion } from '../lib/util.js';
 import { buildWatercolorMask } from './watercolor.js';
 
-const WC_FRAMES = 28;
-const WC_MS = 1900;
+const WC_FRAMES = 60; // ~25 frames a second: a smooth wash
+const WC_MS = 2400;
 
 // mask frames follow the screen's shape so the blots stay round
 function maskSize() {
   const ar = Math.min(Math.max(innerWidth / Math.max(innerHeight, 1), 0.4), 2.4);
-  return ar < 1 ? { w: 170, h: Math.round(170 / ar) } : { w: Math.round(240 * ar), h: 240 };
+  return ar < 1 ? { w: 150, h: Math.round(150 / ar) } : { w: Math.round(200 * ar), h: 200 };
 }
 
 export function initOpening({ music }) {

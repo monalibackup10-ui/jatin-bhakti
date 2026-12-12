@@ -26,7 +26,7 @@ export const wedding = {
     groom: { firstName: 'Rohan' },
     // Order the names appear in ("Snehal & Rohan").
     displayOrder: ['bride', 'groom'],
-    monogram: { first: 'A', second: 'M' },
+    monogram: { first: 'J', second: 'B' },
   },
 
   timezone: 'Asia/Kolkata',
@@ -42,10 +42,18 @@ export const wedding = {
   opening: {
     tapText: 'Tap to begin', // typed out letter by letter
     // Monogram shown after the handshake:
-    // 'gold'   a gold circle with flourishes, a floral laurel, the initials and a watercolour skyline;
-    // 'wreath' the floral wreath artwork below, with the initials written inside in ink.
-    monogramStyle: 'gold',
-    monogram: './images/monogram-wreath.webp',
+    // 'wreath' the J&B floral wreath below: the wreath blooms, then J, B and & are written in turn;
+    // 'gold'   a gold circle with flourishes, a floral laurel, couple.monogram initials and a watercolour skyline.
+    monogramStyle: 'wreath',
+    // Transparent layers of the same size, cut from the J&B monogram animation.
+    // `letters` (all letters together) is used for the gold shimmer.
+    monogramArt: {
+      wreath: './images/jb-wreath.webp',
+      first: './images/jb-first.webp',
+      amp: './images/jb-amp.webp',
+      second: './images/jb-second.webp',
+      letters: './images/jb-letters.webp',
+    },
     // Full-screen background of the opening (blue sky with white clouds).
     background: './images/sky-clouds.webp',
     // The two hands that slide in and join (transparent images in public/images/).

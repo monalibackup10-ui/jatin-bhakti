@@ -41,11 +41,11 @@ export function buildWatercolorMask({ frames = 28, w = 160, h = 284, cx = 0.5, c
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
   const img = ctx.createImageData(w, h * frames);
-  const edge = 0.035;
+  const edge = 0.075; // wide, soft wet edge: frame-to-frame changes blend
   for (let f = 0; f < frames; f++) {
-    // ease-in: slow first blooms, then the wash spreads faster
+    // gentle start and finish, steady spread in between
     const k = f / (frames - 1);
-    const t = lo - edge + (hi - lo + 2 * edge) * (k * k * (3 - 2 * k) * 0.7 + k * 0.3);
+    const t = lo - edge + (hi - lo + 2 * edge) * (k * k * (3 - 2 * k) * 0.6 + k * 0.4);
     const base = f * w * h * 4;
     for (let i = 0; i < w * h; i++) {
       const e = (field[i] - (t - edge)) / (2 * edge);

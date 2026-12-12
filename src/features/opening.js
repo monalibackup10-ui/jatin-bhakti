@@ -1,5 +1,5 @@
-// Opening: cloud sky → the two hands slide in and join → the gold initials
-// draw themselves → "Tap to open". A tap dissolves the screen like wet
+// Opening: cloud sky → the two hands slide in and join → the gold monogram
+// draws itself → "Tap to begin" is typed out. A tap dissolves the screen like wet
 // watercolour and reveals the first page.
 import { reducedMotion } from '../lib/util.js';
 import { buildWatercolorMask } from './watercolor.js';
@@ -25,19 +25,24 @@ export function initOpening({ music }) {
   const timers = [];
   const stage = (n, ms) => timers.push(setTimeout(() => el.classList.add(`stage-${n}`), calm ? 0 : ms));
   stage(0, 60); // side frames slide in from the edges
-  stage(1, 450); // hands slide in
-  stage(2, 3500); // wreath blooms, then J & B are written in ink
-  stage(3, 7000); // tap prompt, once J & B are written
+  stage(1, 120); // 0–2 s: hands slide in and clasp, sleeves fade in
+  stage(2, 2000); // 2–5.5 s: the monogram draws itself, then the initials appear
+  stage(3, 5500); // 5.5–7 s: tap prompt typed out, then the lotus divider
   // typewriter: the tap prompt is typed out letter by letter
   const type = el.querySelector('.op-type');
   if (type) {
     const text = type.dataset.text || '';
-    if (calm) type.textContent = text;
+    const done = () => type.closest('.op-tap')?.classList.add('is-typed');
+    if (calm) { type.textContent = text; done(); }
     else timers.push(setTimeout(() => {
       let i = 0;
-      const tick = () => { type.textContent = text.slice(0, ++i); if (i < text.length) timers.push(setTimeout(tick, 95)); };
+      const tick = () => {
+        type.textContent = text.slice(0, ++i);
+        if (i < text.length) timers.push(setTimeout(tick, 95));
+        else done();
+      };
       tick();
-    }, 7200));
+    }, 5650));
   }
 
   // prepare the watercolour dissolve while the guest watches the opening

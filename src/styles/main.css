@@ -115,17 +115,62 @@ a { color: inherit; }
 .op-tap { display: grid; justify-items: center; gap: 0.3rem; background: none; border: 0; cursor: pointer; padding: 0.6rem 1.2rem; opacity: 0; transform: translateY(8px); transition: opacity 1s var(--ease) 0.6s, transform 1s var(--ease) 0.6s; }
 .op-tap span { font-family: var(--f-caps); font-size: clamp(0.95rem, 3vw, 1.35rem); letter-spacing: 0.36em; text-transform: uppercase; color: var(--navy); }
 .op-tap svg { width: 30px; }
+.op-tap .op-lotus { width: clamp(96px, 30cqw, 130px); opacity: 0; transform: scale(0.6); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.op-tap.is-typed .op-lotus { opacity: 1; transform: none; }
+
+/* gold circle monogram (2–5.5 s): the circle draws, flourishes and laurel bloom, then the initials and the city */
+.op-mono3 { width: min(84cqw, 46vh, 420px); aspect-ratio: 1; }
+.op-mono3 svg { width: 100%; height: 100%; overflow: visible; }
+.mg-draw { fill: none; stroke: url(#mg-gold); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.mg-ring { stroke-width: 2.4; }
+.mg-ring2 { stroke-width: 0.9; opacity: 0.8; }
+.mg-scroll { stroke-width: 2.1; }
+.mg-stem { stroke-width: 1.4; }
+.mg-disc { opacity: 0; transform-origin: 200px 200px; transform: scale(0.96); }
+.mg-gem, .mg-leaf, .mg-flower { opacity: 0; transform-box: fill-box; transform-origin: 0 50%; }
+.mg-gem { transform-origin: 50% 50%; }
+.mg-leaf, .mg-flower { scale: 0; }
+.mg-flower { transform-origin: 50% 50%; }
+.mg-l { opacity: 0; }
+.mg-letters text { font-family: var(--f-caps); font-weight: 500; font-size: 92px; letter-spacing: 0; }
+.mg-city { opacity: 0; }
+.stage-2 .mg-ring { animation: mg-draw 0.95s cubic-bezier(0.5, 0, 0.3, 1) forwards; }
+.stage-2 .mg-ring2 { animation: mg-draw 0.9s cubic-bezier(0.5, 0, 0.3, 1) 0.3s forwards; }
+.stage-2 .mg-disc { animation: mg-fade 1s var(--ease) 0.35s forwards; }
+.stage-2 .mg-scroll { animation: mg-draw 1s ease-out 0.75s forwards; }
+.stage-2 .mg-gem { animation: mg-pop 0.6s var(--ease) 1.4s forwards; }
+.stage-2 .mg-stem { animation: mg-draw 0.9s ease-out 0.85s forwards; }
+.stage-2 .mg-leaf { animation: mg-leaf 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.95s + var(--i) * 0.055s) forwards; }
+.stage-2 .mg-flower { animation: mg-leaf 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(1.2s + var(--i) * 0.06s) forwards; }
+.stage-2 .mg-l1 { animation: mg-letter 1s var(--ease) 2.05s forwards; }
+.stage-2 .mg-dot { animation: mg-letter 0.7s var(--ease) 2.45s forwards; }
+.stage-2 .mg-l2 { animation: mg-letter 1s var(--ease) 2.35s forwards; }
+.stage-2 .mg-city { animation: mg-wash 1.2s ease-out 2.4s forwards; }
+@keyframes mg-draw { to { stroke-dashoffset: 0; } }
+@keyframes mg-fade { to { opacity: 1; transform: none; } }
+@keyframes mg-pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
+@keyframes mg-leaf { from { opacity: 0; scale: 0; } to { opacity: 1; scale: 1; } }
+@keyframes mg-letter { from { opacity: 0; filter: blur(6px); transform: translateY(6px); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes mg-wash { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
 .op-tap:focus:not(:focus-visible) { outline: none; }
 @keyframes breathe { 50% { opacity: 0.45; } }
-.op-stage { position: relative; z-index: 1; width: min(100%, 100vh * 0.5625, 100svh * 0.5625); height: 100%; display: grid; place-items: center; overflow: hidden; container-type: inline-size; }
+.op-stage { position: relative; z-index: 1; width: min(100%, 100vh * 0.5625, 100svh * 0.5625); height: 100%; display: grid; place-items: center; overflow: visible; container-type: inline-size; }
 .op-stage .op-center { max-width: 76%; }
-.op-hands { position: absolute; left: 0; right: 0; top: 47%; z-index: 1; pointer-events: none; }
-.hands-stage { position: relative; width: 100%; container-type: inline-size; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 86%, transparent 100%); }
-.hands-stage .hand { position: absolute; height: auto; max-width: none; opacity: 0; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 6px 10px rgba(21, 59, 110, 0.12)); }
+.op-hands { position: absolute; left: -40cqw; right: -40cqw; top: 47%; z-index: 1; pointer-events: none;
+  /* room around the scene for the sleeves; the outer edges fade into the clouds */
+  margin-top: -40cqw; padding: 40cqw 40cqw 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 2%, #000 20%, #000 80%, transparent 98%); mask-image: linear-gradient(90deg, transparent 2%, #000 20%, #000 80%, transparent 98%); }
+.hands-stage { position: relative; width: 100%; container-type: inline-size; }
+.hands-stage .hand { position: absolute; opacity: 0; transform-origin: 0 0; filter: drop-shadow(0 6px 10px rgba(21, 59, 110, 0.12)); }
+.hands-stage .hand img { user-select: none; -webkit-user-drag: none; max-width: none; }
+.hands-stage .hand-img { display: block; width: 100%; height: auto; }
+.hands-stage .sleeve { position: absolute; height: auto; opacity: 0; }
 .hands-stage .hand-her { z-index: 1; }
-/* as in the reference: they glide in, pause a breath apart, then her fingers settle onto his */
-.stage-1 .hands-stage .hand-him { animation: him-in 3s cubic-bezier(0.3, 0.7, 0.3, 1) forwards; }
-.stage-1 .hands-stage .hand-her { animation: her-in 3s cubic-bezier(0.3, 0.7, 0.3, 1) forwards; }
+/* 0–2 s: they glide in, pause a breath apart, then her fingers settle onto his; the sleeves fade in */
+.stage-1 .hands-stage .hand-him { animation: him-in 2.3s cubic-bezier(0.3, 0.7, 0.3, 1) forwards; }
+.stage-1 .hands-stage .hand-her { animation: her-in 2.3s cubic-bezier(0.3, 0.7, 0.3, 1) forwards; }
+.stage-1 .hands-stage .sleeve { animation: sleeve-in 1.1s ease-out 0.6s forwards; }
+@keyframes sleeve-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes him-in {
   0% { transform: translate(-70cqw, 6cqw); opacity: 0; }
   12% { opacity: 1; }
@@ -420,6 +465,8 @@ body.is-open .bl-right { animation-name: sway-r; transform-origin: top right; }
   .hands-stage .hand { animation: none !important; opacity: 1; transform: none; }
   .mono-wreath { animation: none !important; opacity: 1; transform: none; -webkit-mask-image: none; mask-image: none; }
   .ml { animation: none !important; opacity: 1; clip-path: none; }
+  .hands-stage .sleeve, .mg-disc, .mg-gem, .mg-leaf, .mg-flower, .mg-l, .mg-city, .op-tap .op-lotus { animation: none !important; opacity: 1; transform: none; scale: 1; filter: none; }
+  .mg-draw { animation: none !important; stroke-dashoffset: 0; }
   .hands-stage .hand-him { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); }
   .hf-img { transform: none; filter: none; animation: none !important; }
   .hf-text .hero-names > span { clip-path: none !important; animation: none !important; }

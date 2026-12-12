@@ -15,6 +15,7 @@ import { sharedDefs } from './art/defs.js';
 import { monogramSVG } from './art/monogram.js';
 import { handsMarkup } from './art/hands.js';
 import { monogramWreath } from './art/monogram-wreath.js';
+import { monogramGold } from './art/monogram-gold.js';
 import { leafStripSVG, sareeDrapeSVG } from './art/drapes.js';
 import { heroSceneSVG, blossomSVG, treeSVG, ornamentSVG, cloudSVG } from './art/hero.js';
 import { eventArt } from './art/scenes.js';
@@ -66,20 +67,34 @@ const opening = `
   <div class="sky sky-photo" aria-hidden="true" style="background-image:url('${esc(W.opening.background)}')"></div>
   <div class="op-stage">
     <div class="op-center">
-      ${monogramWreath({
-        image: esc(W.opening.monogram),
-        first: esc(W.couple.monogram.first),
-        second: esc(W.couple.monogram.second),
-        title: `${esc(W.couple.monogram.first)} & ${esc(W.couple.monogram.second)} monogram`,
-      })}
+      ${W.opening.monogramStyle === 'wreath'
+        ? monogramWreath({
+          image: esc(W.opening.monogram),
+          first: esc(W.couple.monogram.first),
+          second: esc(W.couple.monogram.second),
+          title: `${esc(W.couple.monogram.first)} & ${esc(W.couple.monogram.second)} monogram`,
+        })
+        : monogramGold({
+          first: esc(W.couple.monogram.first),
+          second: esc(W.couple.monogram.second),
+          title: `${esc(W.couple.monogram.first)} & ${esc(W.couple.monogram.second)} monogram`,
+        })}
       <button class="op-tap" id="open-invite" type="button" aria-label="${esc(W.opening.tapText)}">
         <span class="op-type" data-text="${esc(W.opening.tapText)}" aria-hidden="true"></span>
-        <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M20 1 C 23 5, 27 7, 20 15 C 13 7, 17 5, 20 1Z" fill="url(#g-gold)"/></svg>
+        <svg class="op-lotus" viewBox="0 0 120 24" aria-hidden="true">
+          <path d="M4 15 H 40 M80 15 H 116" stroke="url(#g-gold)" stroke-width="1" fill="none"/>
+          <circle cx="40" cy="15" r="1.6" fill="url(#g-gold)"/><circle cx="80" cy="15" r="1.6" fill="url(#g-gold)"/>
+          <path d="M60 2 C 66 8, 66 14, 60 19 C 54 14, 54 8, 60 2Z" fill="url(#g-gold)"/>
+          <path d="M60 19 C 52 16, 47 10, 46 6 C 52 7, 58 12, 60 19Z M60 19 C 68 16, 73 10, 74 6 C 68 7, 62 12, 60 19Z" fill="url(#g-gold)" opacity=".85"/>
+          <path d="M60 20 C 50 20, 43 16, 40 12 C 48 12, 55 15, 60 20Z M60 20 C 70 20, 77 16, 80 12 C 72 12, 65 15, 60 20Z" fill="url(#g-gold)" opacity=".65"/>
+        </svg>
       </button>
     </div>
     <div class="op-hands">${handsMarkup({
       groom: esc(W.opening.hands.groom),
       bride: esc(W.opening.hands.bride),
+      groomSleeve: esc(W.opening.hands.groomSleeve || ''),
+      brideSleeve: esc(W.opening.hands.brideSleeve || ''),
       alt: `${esc(names[1])}’s hand with a rudraksha bracelet and ${esc(names[0])}’s hand with bangles, reaching for each other`,
     })}</div>
     ${W.opening.sideFrames ? leafStripSVG() + sareeDrapeSVG() : ''}

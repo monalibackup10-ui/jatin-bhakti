@@ -21,13 +21,24 @@ const HER_APART = { tx: 34.58, ty: -76.22, deg: 14.3 };
 const pct = (n, of) => `${((n / of) * 100).toFixed(3)}%`;
 const cq = (n) => `${((n / SCENE_W) * 100).toFixed(3)}cqw`; // scene px → container units
 
-export function handsMarkup({ groom, bride, alt }) {
+// Sleeve overlays (sleeve-groom.webp, sleeve-bride.webp) are larger than the
+// hands: their offset and width are fractions of the hand image they belong to.
+const SLEEVE = {
+  groom: { l: -0.48327, t: -0.57895, w: 1.48327 },
+  bride: { l: 0, t: -0.14925, w: 1.54054 },
+};
+const sleeveImg = (src, g, cls) =>
+  src ? `<img class="sleeve ${cls}" src="${src}" alt="" decoding="async" draggable="false" style="left:${(g.l * 100).toFixed(3)}%;top:${(g.t * 100).toFixed(3)}%;width:${(g.w * 100).toFixed(3)}%">` : '';
+
+export function handsMarkup({ groom, bride, groomSleeve, brideSleeve, alt }) {
   const place = (h) => `left:${pct(h.x, SCENE_W)};top:${pct(h.y - SCENE_TOP, SCENE_H)};width:${pct(h.w, SCENE_W)}`;
   return `
 <div class="hands-stage" style="aspect-ratio:${SCENE_W} / ${SCENE_H}" role="img" aria-label="${alt}">
-  <img class="hand hand-him" src="${groom}" alt="" decoding="async" draggable="false"
-       style="${place(HIM)};--fx:${cq(HIM_FINAL.tx)};--fy:${cq(HIM_FINAL.ty)};--fr:${HIM_FINAL.deg}deg">
-  <img class="hand hand-her" src="${bride}" alt="" decoding="async" draggable="false"
-       style="${place(HER)};--ax:${cq(HER_APART.tx)};--ay:${cq(HER_APART.ty)};--ar:${HER_APART.deg}deg">
+  <div class="hand hand-him" style="${place(HIM)};--fx:${cq(HIM_FINAL.tx)};--fy:${cq(HIM_FINAL.ty)};--fr:${HIM_FINAL.deg}deg">
+    <img class="hand-img" src="${groom}" alt="" decoding="async" draggable="false">${sleeveImg(groomSleeve, SLEEVE.groom, 'sleeve-him')}
+  </div>
+  <div class="hand hand-her" style="${place(HER)};--ax:${cq(HER_APART.tx)};--ay:${cq(HER_APART.ty)};--ar:${HER_APART.deg}deg">
+    <img class="hand-img" src="${bride}" alt="" decoding="async" draggable="false">${sleeveImg(brideSleeve, SLEEVE.bride, 'sleeve-her')}
+  </div>
 </div>`;
 }

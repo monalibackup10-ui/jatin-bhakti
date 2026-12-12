@@ -72,26 +72,25 @@ export const wedding = {
     // revealed with a watercolour bleed, with the names and date written over it.
     // Put the file in public/images/ and reference it relatively.
     // Set image to null to use the built-in illustrated temple scene instead.
-    image: './images/palace-layer.webp', // transparent around the painting, so the clouds show through
-    imageAlt: 'Watercolour palace (Bhavya Bhavan) by a lotus pond',
-    // Full-screen background behind the artwork (same clouds as the opening). null for none.
-    background: './images/sky-clouds.webp',
-    imageSize: [736, 1308], // width, height in pixels (keeps the layout exact)
+    // layout 'plate': monogram, names on one line, tagline and flower divider
+    // above the date (leave it out for the stacked script names).
+    layout: 'plate',
+    image: './images/beach-temple.webp',
+    imageAlt: 'Shiv and Parvati walking hand in hand on a beach towards a temple, under palms and hanging brass lamps',
+    // Full-screen background behind the artwork. null = a soft blur of the artwork itself.
+    background: null,
+    imageSize: [814, 1362], // width, height in pixels (keeps the layout exact)
     // The empty area of the artwork where the names and date are written,
     // as percentages of the image. Adjust if you change the artwork.
-    textArea: { top: '4.5%', left: '12%', width: '76%' },
+    textArea: { top: '9.5%', left: '9%', width: '82%' },
+    monogram: './images/jb-letters.webp', // small gold initials above the names (null for none)
+    tagline: 'As they begin their forever',
+    divider: './images/rose-divider.webp', // flower separator between the names and the date
     // Date written under the names on this page (null = the celebration dates below).
     dateText: '3rd February 2027',
     showPlace: false, // the place line under the date
-    // Optional transparent image placed over the artwork (here Shiv and Parvati
-    // walking hand in hand towards the palace). Position in % of the artwork.
-    overlay: {
-      image: './images/couple-walking.webp',
-      alt: 'Shiv and Parvati walking hand in hand towards the palace',
-      left: '21.9%',
-      width: '61.7%',
-      bottom: '0',
-    },
+    overlay: null, // optional transparent image placed over the artwork: { image, alt, left, width, bottom }
+    dream: false, // pastel dreamy wash over the page
   },
 
   /* 4 · OUR MOMENTS (swipeable photo gallery). Add as many as you like. */

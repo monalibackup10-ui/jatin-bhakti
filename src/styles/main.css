@@ -312,6 +312,20 @@ body.is-open .hf-text::before { animation: h-in 2s var(--ease) 1.7s forwards; tr
 .hf-text .hero-place { font-size: 1.4cqh; letter-spacing: 0.34em; color: #8a5a2b; white-space: nowrap; }
 .hero-frame .scroll-cue { bottom: max(0.8rem, env(safe-area-inset-bottom)); }
 
+/* "plate" layout (beach temple page): small gold monogram, names on one line in spaced gold capitals,
+   an italic tagline and a rose divider above the bold gold date */
+.hf-plate .hf-text::before { inset: -4% -8% -6%; background: radial-gradient(closest-side, rgba(250, 240, 218, 0.55), rgba(250, 240, 218, 0)); }
+.hfp-mono { width: 30%; height: auto; margin: 0 0 1.2cqh; filter: drop-shadow(0 1px 1px rgba(120, 80, 20, 0.35)); }
+.hf-plate .hero-names { flex-direction: row; align-items: baseline; justify-content: center; gap: 0.35em; white-space: nowrap; }
+.hf-plate .hf-text .hero-names > span:not(.amp) { font-family: var(--f-caps); font-weight: 500; font-size: 4.3cqh; letter-spacing: 0.13em; text-shadow: none;
+  background: linear-gradient(180deg, #e2bd63 0%, #b8862c 55%, #8f6319 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(255, 248, 230, 0.9)); }
+.hf-plate .hf-text .hero-names .amp { font-size: 4.2cqh; margin: 0 0.05em; color: #a8772a; }
+.hfp-tag { font-family: var(--f-serif); font-style: italic; font-size: 2.4cqh; color: #3f5a6e; margin: 1.3cqh 0 0.4cqh; letter-spacing: 0.02em; text-shadow: 0 0 10px rgba(255, 248, 230, 0.95); }
+.hfp-div { width: 92%; height: auto; margin: 0.2cqh 0 0.4cqh; }
+.hf-plate .hf-text .hero-date { font-size: 2.2cqh; margin-top: 0.2cqh; }
+body.is-open .hf-text .hfp-div { transform-origin: center; animation-name: orn-in; }
+
 /* wider screens: the artwork sits in a soft watercolour wash of itself */
 @media (max-aspect-ratio: 3/5) { .hf { min-width: 100%; } }
 @media (min-aspect-ratio: 3/5) {

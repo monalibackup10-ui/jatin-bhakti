@@ -107,12 +107,25 @@ const heroNames = `
     </h1>`;
 const scrollCue = `<a class="scroll-cue" href="#moments"><span>Scroll</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>`;
 
+// "plate" layout: monogram, names on one line, a tagline and a flower divider
+// above the date, written into the cream sky of a full painting.
+const plateText = (H) => `
+      ${H.monogram ? `<img class="hfp-mono h-in" style="--i:0" src="${esc(H.monogram)}" alt="" aria-hidden="true" decoding="async">` : ''}
+      <h1 class="hero-names">
+        <span class="h-in" style="--i:1">${esc(names[0])}</span>
+        <span class="amp h-in" style="--i:2">&amp;</span>
+        <span class="h-in" style="--i:3">${esc(names[1])}</span>
+      </h1>
+      ${H.tagline ? `<p class="hfp-tag h-in" style="--i:3.6">${esc(H.tagline)}</p>` : ''}
+      ${H.divider ? `<img class="hfp-div h-in" style="--i:4.3" src="${esc(H.divider)}" alt="" aria-hidden="true" decoding="async">` : ornamentSVG('hf-orn h-in')}`;
+
 // A portrait artwork, revealed with a watercolour bleed, names written over it.
 function heroFrame(H) {
   const [iw, ih] = H.imageSize || [736, 1308];
   const t = H.textArea || {};
+  const plate = H.layout === 'plate';
   return `
-<section class="hero hero-frame" id="home" aria-label="Invitation" style="--ar:${iw} / ${ih}; --arn:${(iw / ih).toFixed(4)}">
+<section class="hero hero-frame${plate ? ' hf-plate' : ''}" id="home" aria-label="Invitation" style="--ar:${iw} / ${ih}; --arn:${(iw / ih).toFixed(4)}">
   ${H.background
     ? `<div class="hf-backdrop hf-sky-photo" aria-hidden="true" style="background-image:url('${esc(H.background)}')"></div>`
     : `<div class="hf-backdrop" aria-hidden="true" style="background-image:url('${esc(H.image)}')"></div>`}
@@ -121,13 +134,13 @@ function heroFrame(H) {
     <div class="hf-reveal"><img class="hf-img" src="${esc(H.image)}" width="${iw}" height="${ih}" alt="${esc(H.imageAlt || '')}" decoding="async" fetchpriority="high"></div>
     ${H.overlay ? `<img class="hf-overlay" src="${esc(H.overlay.image)}" alt="${esc(H.overlay.alt || '')}" decoding="async" style="left:${esc(H.overlay.left)};width:${esc(H.overlay.width)};bottom:${esc(H.overlay.bottom || '0')}">` : ''}
     <div class="hf-text" style="--t:${esc(t.top || '15%')}; --l:${esc(t.left || '20%')}; --w:${esc(t.width || '52%')}">
-      ${heroNames}
-      ${ornamentSVG('hf-orn h-in')}
+      ${plate ? plateText(H) : `${heroNames}
+      ${ornamentSVG('hf-orn h-in')}`}
       <p class="hero-date h-in" style="--i:5">${esc((H.dateText || range).toUpperCase())}</p>
       ${H.showPlace === false ? '' : `<p class="hero-place h-in" style="--i:6">${esc(W.celebration.destination.toUpperCase())}</p>`}
     </div>
   </div>
-  <div class="hf-dream" aria-hidden="true"><i></i><i></i><i></i></div>
+  ${H.dream === false ? '' : '<div class="hf-dream" aria-hidden="true"><i></i><i></i><i></i></div>'}
   ${scrollCue}
 </section>`;
 }

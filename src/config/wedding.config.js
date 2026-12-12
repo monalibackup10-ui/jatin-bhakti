@@ -26,7 +26,7 @@ export const wedding = {
     groom: { firstName: 'Rohan' },
     // Order the names appear in ("Snehal & Rohan").
     displayOrder: ['bride', 'groom'],
-    monogram: { first: 'S', second: 'R' },
+    monogram: { first: 'J', second: 'B' },
   },
 
   timezone: 'Asia/Kolkata',
@@ -50,7 +50,7 @@ export const wedding = {
       bride: './images/hand-bride.webp',
     },
     // Banana leaves on the left edge and the red saree border on the right edge.
-    sideFrames: true,
+    sideFrames: false,
   },
 
   /* 3 · HERO (temple scene). Set `image` to replace the illustration with your own artwork/photo. */

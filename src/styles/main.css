@@ -121,10 +121,9 @@ a { color: inherit; }
 .stage-3 .op-tap span { animation: breathe 2.4s ease-in-out infinite 1.4s; }
 @keyframes breathe { 50% { opacity: 0.45; } }
 .op-stage { position: relative; z-index: 1; width: min(100%, 100vh * 0.5625, 100svh * 0.5625); height: 100%; display: grid; place-items: center; overflow: hidden; container-type: inline-size; }
-@media (min-aspect-ratio: 3/5) { .op-stage { box-shadow: 0 0 80px rgba(21, 59, 110, 0.12); } }
 .op-stage .op-center { max-width: 76%; }
 .op-hands { position: absolute; left: 0; right: 0; top: 47%; z-index: 1; pointer-events: none; }
-.hands-stage { position: relative; width: 100%; container-type: inline-size; }
+.hands-stage { position: relative; width: 100%; container-type: inline-size; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 86%, transparent 100%); }
 .hands-stage .hand { position: absolute; height: auto; max-width: none; opacity: 0; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 6px 10px rgba(21, 59, 110, 0.12)); }
 .hands-stage .hand-her { z-index: 1; }
 /* as in the reference: they glide in, pause a breath apart, then her fingers settle onto his */

@@ -68,7 +68,6 @@ const opening = `
       <div class="op-initials">${initialsSVG({
         first: esc(W.couple.monogram.first),
         second: esc(W.couple.monogram.second),
-        date: esc(range.toUpperCase()),
         title: `${esc(names[0])} and ${esc(names[1])}, ${esc(range)}`,
       })}</div>
       <p class="op-eyebrow">${esc(W.opening.eyebrow)}</p>

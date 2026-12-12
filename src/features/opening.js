@@ -24,26 +24,34 @@ export function initOpening({ music }) {
   const calm = reducedMotion();
   const timers = [];
   const stage = (n, ms) => timers.push(setTimeout(() => el.classList.add(`stage-${n}`), calm ? 0 : ms));
-  stage(0, 60); // side frames slide in from the edges
-  stage(1, 120); // 0–2 s: hands slide in and clasp, sleeves fade in
-  stage(2, 2000); // 2–5.5 s: the monogram draws itself, then the initials appear
-  stage(3, 5500); // 5.5–7 s: tap prompt typed out, then the lotus divider
-  // typewriter: the tap prompt is typed out letter by letter
-  const type = el.querySelector('.op-type');
-  if (type) {
+  const begin = () => {
+    stage(0, 0); // side frames slide in from the edges
+    stage(1, 80); // 0–2 s: hands glide in and clasp, sleeves fade in
+    stage(2, 1600); // the monogram blooms while the hands settle; J, B, & and the gold shimmer follow
+    stage(3, 4300); // tap prompt typed out, then the lotus divider
+    // typewriter: the tap prompt is typed out letter by letter
+    const type = el.querySelector('.op-type');
+    if (!type) return;
     const text = type.dataset.text || '';
     const done = () => type.closest('.op-tap')?.classList.add('is-typed');
-    if (calm) { type.textContent = text; done(); }
-    else timers.push(setTimeout(() => {
+    if (calm) { type.textContent = text; done(); return; }
+    timers.push(setTimeout(() => {
       let i = 0;
       const tick = () => {
         type.textContent = text.slice(0, ++i);
-        if (i < text.length) timers.push(setTimeout(tick, 95));
+        if (i < text.length) timers.push(setTimeout(tick, 85));
         else done();
       };
       tick();
-    }, 5650));
-  }
+    }, 4400));
+  };
+  // start only once the hands and monogram are decoded, so nothing pops in half-drawn
+  // (never wait longer than 1.5 s)
+  const imgs = [...el.querySelectorAll('img')];
+  let started = false;
+  const go = () => { if (!started) { started = true; requestAnimationFrame(() => requestAnimationFrame(begin)); } };
+  Promise.all(imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()))).then(go);
+  timers.push(setTimeout(go, 1500));
 
   // prepare the watercolour dissolve while the guest watches the opening
   if (!calm) {

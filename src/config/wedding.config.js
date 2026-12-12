@@ -42,17 +42,15 @@ export const wedding = {
   opening: {
     tapText: 'Tap to begin', // typed out letter by letter
     // Monogram shown after the handshake:
-    // 'wreath' the J&B floral wreath below: the wreath blooms, then J, B and & are written in turn;
-    // 'gold'   a gold circle with flourishes, a floral laurel, couple.monogram initials and a watercolour skyline.
-    monogramStyle: 'wreath',
-    // Transparent layers of the same size, cut from the J&B monogram animation.
-    // `letters` (all letters together) is used for the gold shimmer.
+    // 'layers' the gold J&B monogram below: the gold ring draws itself, the JB is written in
+    //          with a gold shimmer, then the peacocks, elephant, domes and leaves bloom in;
+    // 'gold'   a drawn gold circle with a laurel, couple.monogram initials and a watercolour skyline.
+    monogramStyle: 'layers',
+    // Transparent layers of the same size, cut from the gold J&B monogram animation.
     monogramArt: {
-      wreath: './images/jb-wreath.webp',
-      first: './images/jb-first.webp',
-      amp: './images/jb-amp.webp',
-      second: './images/jb-second.webp',
-      letters: './images/jb-letters.webp',
+      ring: './images/jb-gold-ring.webp',
+      letters: './images/jb-gold-letters.webp',
+      scene: './images/jb-gold-scene.webp',
     },
     // Full-screen background of the opening (blue sky with white clouds).
     background: './images/sky-clouds.webp',

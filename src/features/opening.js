@@ -27,8 +27,8 @@ export function initOpening({ music }) {
   const begin = () => {
     stage(0, 0); // side frames slide in from the edges
     stage(1, 80); // 0–2 s: hands glide in and clasp, sleeves fade in
-    stage(2, 1600); // the monogram blooms while the hands settle; J, B, & and the gold shimmer follow
-    stage(3, 4300); // tap prompt typed out, then the lotus divider
+    stage(2, 1600); // while the hands settle: the gold ring draws, the JB is written in, the scene blooms, a shimmer
+    stage(3, 4000); // tap prompt typed out, then the lotus divider
     // typewriter: the tap prompt is typed out letter by letter
     const type = el.querySelector('.op-type');
     if (!type) return;
@@ -43,7 +43,7 @@ export function initOpening({ music }) {
         else done();
       };
       tick();
-    }, 4400));
+    }, 4100));
   };
   // start only once the hands and monogram are decoded, so nothing pops in half-drawn
   // (never wait longer than 1.5 s)

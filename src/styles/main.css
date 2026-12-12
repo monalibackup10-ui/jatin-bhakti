@@ -195,22 +195,25 @@ a { color: inherit; }
 .stage-3 .op-tap { opacity: 1; transform: none; transition-delay: 0s; }
 
 .opening.is-leaving { pointer-events: none; }
-/* tap splash (features/splash.js): wet watercolour pigment over the whole screen */
-.tap-splash { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 120; pointer-events: none; }
-/* exit: the whole screen dissolves in spreading watercolour blots.
-   --wc-mask is a sprite of dissolve frames generated in opening.js. */
+/* exit, after the tap:
+   1. the hands, monogram and text melt away (soft blur and fade);
+   2. the clouds brighten into a pale wash and dissolve in soft watercolour blots
+      (--wc-mask is a sprite of dissolve frames generated in opening.js),
+   revealing the pastel second page underneath. */
 .opening.is-leaving.has-wc {
   -webkit-mask-image: var(--wc-mask); mask-image: var(--wc-mask);
   -webkit-mask-size: 100% calc(var(--wc-frames) * 100%); mask-size: 100% calc(var(--wc-frames) * 100%);
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  animation: wc-dissolve var(--wc-dur) steps(var(--wc-steps), end) forwards, wc-tail var(--wc-dur) ease-in forwards;
+  animation: wc-dissolve var(--wc-dur) steps(var(--wc-steps), end) 0.45s both, wc-tail var(--wc-dur) ease-in 0.45s both;
 }
-@keyframes wc-tail { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes wc-tail { 0%, 50% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes wc-dissolve { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: 0 100%; mask-position: 0 100%; } }
-.opening.is-leaving:not(.has-wc) { animation: fade-out 1.2s var(--ease) forwards; }
+.opening.is-leaving:not(.has-wc) { animation: fade-out 1.6s var(--ease) 0.3s forwards; }
 @keyframes fade-out { to { opacity: 0; } }
-.is-leaving .op-stage { animation: lift 2.4s var(--ease) forwards; }
-@keyframes lift { to { transform: scale(1.05); } }
+.is-leaving .op-stage { animation: melt 0.9s cubic-bezier(0.4, 0, 0.6, 1) forwards; }
+@keyframes melt { to { opacity: 0; filter: blur(10px); transform: scale(1.04); } }
+.is-leaving .sky-photo { animation: wash 2.6s ease-out forwards; }
+@keyframes wash { to { filter: brightness(1.18) saturate(0.75) blur(4px); transform: scale(1.12); } }
 @keyframes rise-out { to { opacity: 0; transform: translateY(-40px) scale(1.12); } }
 @keyframes sink-out { to { opacity: 0; transform: translateY(60px); } }
 
@@ -277,6 +280,19 @@ a { color: inherit; }
   mask-image: radial-gradient(ellipse 70% 60% at 50% 78%, #000 calc(var(--bleed) - 14%), transparent var(--bleed));
 }
 .hf-img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.14); filter: blur(6px) saturate(0.6); transform-origin: 50% 80%; }
+/* pastel dreamy wash over the second page: soft pink, lilac and peach light, a feathered glowing frame and slow drifting light */
+.hf-dream { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; overflow: hidden; }
+.hf-dream::before { content: ''; position: absolute; inset: 0; mix-blend-mode: soft-light;
+  background: radial-gradient(60% 38% at 12% 18%, rgba(255, 186, 214, 0.75), transparent 70%), radial-gradient(55% 40% at 90% 30%, rgba(206, 184, 255, 0.7), transparent 70%), radial-gradient(75% 45% at 50% 105%, rgba(255, 210, 186, 0.7), transparent 70%), radial-gradient(50% 35% at 80% 80%, rgba(176, 214, 255, 0.6), transparent 70%); }
+.hf-dream::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 70px 26px rgba(255, 246, 252, 0.8), inset 0 0 160px 40px rgba(236, 222, 255, 0.35); }
+.hf-dream i { position: absolute; border-radius: 50%; filter: blur(26px); mix-blend-mode: screen; opacity: 0.55; animation: orb 14s ease-in-out infinite alternate; }
+.hf-dream i:nth-child(1) { width: 38vmin; height: 38vmin; left: -8vmin; bottom: 18%; background: #ffd0e2; }
+.hf-dream i:nth-child(2) { width: 30vmin; height: 30vmin; right: -6vmin; top: 42%; background: #dcd0ff; animation-duration: 17s; animation-delay: -5s; }
+.hf-dream i:nth-child(3) { width: 26vmin; height: 26vmin; left: 40%; bottom: -8vmin; background: #ffe3cc; animation-duration: 12s; animation-delay: -3s; }
+@keyframes orb { to { transform: translate3d(6vmin, -5vmin, 0) scale(1.15); } }
+body.is-open .hf-dream { animation: fade-in-dream 2.4s ease-out 0.5s forwards; }
+@keyframes fade-in-dream { to { opacity: 1; } }
+
 /* figures placed over the artwork: they walk into view once the painting has bled in */
 .hf-overlay { position: absolute; z-index: 1; height: auto; opacity: 0; transform: translate3d(0, 6%, 0) scale(1.04); transform-origin: 50% 100%; filter: blur(4px); will-change: transform, opacity; }
 body.is-open .hf-overlay { animation: hf-walk 2.4s cubic-bezier(0.25, 0.6, 0.3, 1) 1.1s forwards; }
@@ -486,6 +502,7 @@ body.is-open .bl-right { animation-name: sway-r; transform-origin: top right; }
   .mg4-shine { display: none; }
   .mg-disc, .mg-gem, .mg-leaf, .mg-flower, .mg-l, .mg-city, .op-tap .op-lotus { animation: none !important; opacity: 1; transform: none; scale: 1; filter: none; }
   .mg-draw { animation: none !important; stroke-dashoffset: 0; }
+  .hf-dream { opacity: 1; } .hf-dream i { animation: none !important; }
   .op-type .dl { animation: none !important; opacity: 1; transform: none; filter: none; }
   .hf-img, .hf-overlay { transform: none; filter: none; opacity: 1; animation: none !important; }
   .hf-text .hero-names > span { clip-path: none !important; animation: none !important; }

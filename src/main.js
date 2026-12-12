@@ -127,6 +127,7 @@ function heroFrame(H) {
       ${H.showPlace === false ? '' : `<p class="hero-place h-in" style="--i:6">${esc(W.celebration.destination.toUpperCase())}</p>`}
     </div>
   </div>
+  <div class="hf-dream" aria-hidden="true"><i></i><i></i><i></i></div>
   ${scrollCue}
 </section>`;
 }

@@ -3,7 +3,6 @@
 // watercolour and reveals the first page.
 import { reducedMotion } from '../lib/util.js';
 import { buildWatercolorMask } from './watercolor.js';
-import { playSplash } from './splash.js';
 
 const WC_FRAMES = 60; // ~25 frames a second: a smooth wash
 const WC_MS = 2400;
@@ -64,10 +63,9 @@ export function initOpening({ music }) {
   }
 
   let opened = false;
-  const open = (x = innerWidth / 2, y = innerHeight / 2) => {
+  const open = () => {
     if (opened) return;
     opened = true;
-    if (!calm) { try { playSplash(x, y); } catch { /* the dissolve still runs */ } }
     timers.forEach(clearTimeout);
     el.classList.add('stage-0', 'stage-1', 'stage-2', 'stage-3', 'is-leaving');
     music?.start();
@@ -75,14 +73,12 @@ export function initOpening({ music }) {
     main?.removeAttribute('inert');
     document.body.classList.add('is-open');
     window.scrollTo(0, 0);
-    setTimeout(() => el.remove(), calm ? 0 : WC_MS + 150);
+    setTimeout(() => el.remove(), calm ? 0 : WC_MS + 600); // + the 0.45 s melt before the clouds dissolve
   };
 
   el.addEventListener('click', (e) => {
     if (e.target.closest('.music-btn')) return;
-    // a keyboard "click" has no position: splash from the middle
-    const kb = e.detail === 0 && !e.clientX && !e.clientY;
-    open(kb ? undefined : e.clientX, kb ? undefined : e.clientY);
+    open();
   });
   el.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {

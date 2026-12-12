@@ -26,8 +26,8 @@ export function initOpening({ music }) {
   const stage = (n, ms) => timers.push(setTimeout(() => el.classList.add(`stage-${n}`), calm ? 0 : ms));
   stage(0, 60); // side frames slide in from the edges
   stage(1, 450); // hands slide in
-  stage(2, 3300); // arch + initials are traced in gold
-  stage(3, 5300); // gold fill, shine, tap prompt
+  stage(2, 3500); // wreath blooms, then J & B are written in ink
+  stage(3, 7000); // tap prompt, once J & B are written
   // typewriter: the tap prompt is typed out letter by letter
   const type = el.querySelector('.op-type');
   if (type) {
@@ -37,7 +37,7 @@ export function initOpening({ music }) {
       let i = 0;
       const tick = () => { type.textContent = text.slice(0, ++i); if (i < text.length) timers.push(setTimeout(tick, 95)); };
       tick();
-    }, 5500));
+    }, 7200));
   }
 
   // prepare the watercolour dissolve while the guest watches the opening

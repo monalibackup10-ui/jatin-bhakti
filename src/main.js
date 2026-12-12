@@ -5,7 +5,7 @@ import '@fontsource/cinzel/400.css';
 import '@fontsource/cinzel/500.css';
 import '@fontsource/cinzel/700.css';
 import '@fontsource/great-vibes/400.css';
-import '@fontsource/cinzel-decorative/700.css';
+import '@fontsource/mr-dafoe/400.css';
 import './styles/main.css';
 
 import { wedding } from './config/wedding.config.js';
@@ -14,7 +14,7 @@ import { esc, isSafeUrl } from './lib/util.js';
 import { sharedDefs } from './art/defs.js';
 import { monogramSVG } from './art/monogram.js';
 import { handsMarkup } from './art/hands.js';
-import { initialsSVG } from './art/initials.js';
+import { monogramWreath } from './art/monogram-wreath.js';
 import { leafStripSVG, sareeDrapeSVG } from './art/drapes.js';
 import { heroSceneSVG, blossomSVG, treeSVG, ornamentSVG, cloudSVG } from './art/hero.js';
 import { eventArt } from './art/scenes.js';
@@ -66,11 +66,12 @@ const opening = `
   <div class="sky sky-photo" aria-hidden="true" style="background-image:url('${esc(W.opening.background)}')"></div>
   <div class="op-stage">
     <div class="op-center">
-      <div class="op-initials">${initialsSVG({
+      ${monogramWreath({
+        image: esc(W.opening.monogram),
         first: esc(W.couple.monogram.first),
         second: esc(W.couple.monogram.second),
-        title: `${esc(names[0])} and ${esc(names[1])}, ${esc(range)}`,
-      })}</div>
+        title: `${esc(W.couple.monogram.first)} & ${esc(W.couple.monogram.second)} monogram`,
+      })}
       <button class="op-tap" id="open-invite" type="button" aria-label="${esc(W.opening.tapText)}">
         <span class="op-type" data-text="${esc(W.opening.tapText)}" aria-hidden="true"></span>
         <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M20 1 C 23 5, 27 7, 20 15 C 13 7, 17 5, 20 1Z" fill="url(#g-gold)"/></svg>

@@ -41,6 +41,8 @@ export const wedding = {
   /* 1–2 · OPENING (sky, joined hands, monogram) */
   opening: {
     tapText: 'Tap to begin', // typed out letter by letter
+    // Floral wreath shown after the handshake; the initials are written inside it.
+    monogram: './images/monogram-wreath.webp',
     // Full-screen background of the opening (blue sky with white clouds).
     background: './images/sky-clouds.webp',
     // The two hands that slide in and join (transparent images in public/images/).

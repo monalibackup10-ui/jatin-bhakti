@@ -90,36 +90,27 @@ a { color: inherit; }
 .sky-photo { background-color: #cfe3f5; background-position: center; background-size: cover; background-repeat: no-repeat; animation: sky-drift 40s ease-in-out infinite alternate; transform-origin: 50% 40%; }
 @keyframes sky-drift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.1) translate(-1.5%, -1%); } }
 .op-center { position: relative; z-index: 3; display: grid; justify-items: center; text-align: center; margin-top: -22vh; padding-inline: 1rem; }
+/* wreath monogram: blooms open from the bottom after the handshake, then J & B are written in ink */
+@property --bloom { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.op-mono2 { position: relative; width: min(88cqw, 50vh, 470px); }
+.mono-wreath { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(0.94);
+  -webkit-mask-image: radial-gradient(ellipse 75% 90% at 50% 100%, #000 calc(var(--bloom) - 18%), transparent var(--bloom));
+  mask-image: radial-gradient(ellipse 75% 90% at 50% 100%, #000 calc(var(--bloom) - 18%), transparent var(--bloom));
+  filter: drop-shadow(0 8px 16px rgba(30, 60, 50, 0.18)); }
+.mono-letters { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mono-ink text { font-family: 'Mr Dafoe', var(--f-script), cursive; }
+.ml { clip-path: inset(-30% 100% -30% -20%); opacity: 0; }
+.stage-2 .mono-wreath { animation: bloom 2s cubic-bezier(0.3, 0.6, 0.2, 1) forwards; }
+@keyframes bloom { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 1; transform: none; --bloom: 200%; } }
+.stage-2 .ml { animation: ink-write 1.3s cubic-bezier(0.55, 0, 0.3, 1) forwards; }
+.stage-2 .ml1 { animation-delay: 1.1s; }
+.stage-2 .ml2 { animation-delay: 1.9s; animation-duration: 0.8s; }
+.stage-2 .ml3 { animation-delay: 2.4s; }
+@keyframes ink-write { 0% { opacity: 1; clip-path: inset(-30% 100% -30% -20%); } 100% { opacity: 1; clip-path: inset(-30% -20% -30% -20%); } }
 .op-tap { margin-top: 1.4rem; }
 .op-tap .op-type { font-family: var(--f-caps); font-weight: 700; font-size: clamp(1.05rem, 4.6cqw, 1.45rem); letter-spacing: 0.22em; text-transform: uppercase; color: #12305e; min-height: 1.3em; white-space: pre; text-shadow: 0 0 14px #fff, 0 0 5px #fff, 0 0 2px #fff; }
 .op-type::after { content: ''; display: inline-block; width: 2px; height: 1.05em; margin-left: 0.12em; vertical-align: -0.12em; background: #b8862c; animation: caret 0.9s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
-.ini-panel { opacity: 0; transition: opacity 1.6s var(--ease) 0.4s; }
-.ini-mandala { opacity: 0; transition: opacity 2s var(--ease) 0.8s; transform-box: view-box; transform-origin: 200px 226px; }
-.stage-2 .ini-panel { opacity: 0.94; }
-.stage-2 .ini-mandala { opacity: 0.35; animation: mandala-turn 90s linear infinite; }
-@keyframes mandala-turn { to { transform: rotate(360deg); } }
-.op-stage .op-center::before { content: ''; position: absolute; z-index: -1; inset: -6% -18% -4%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3) 60%, rgba(255, 255, 255, 0)); pointer-events: none; }
-/* gold initials: the arch draws, letters are traced, filled, then shine */
-.op-initials { width: min(72cqw, 42vh, 380px); }
-.initials { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 14px rgba(120, 80, 20, 0.22)); }
-.ini-glyph { font-family: 'Cinzel Decorative', var(--f-caps), serif; font-weight: 700; }
-.ini-amp { font-family: var(--f-serif, 'Cormorant Garamond'), serif; font-style: italic; }
-.ini-arch path:not(.ini-finial) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2s cubic-bezier(0.45, 0, 0.2, 1); }
-.ini-finial, .ini-crown, .ini-date { opacity: 0; transition: opacity 1.2s var(--ease); }
-.ini-letters text { fill: url(#g-metal); fill-opacity: 0; stroke: #b8862c; stroke-width: 1.2; stroke-dasharray: 700; stroke-dashoffset: 700; transition: stroke-dashoffset 2.2s cubic-bezier(0.45, 0, 0.25, 1), fill-opacity 1.2s var(--ease), stroke-opacity 1.2s var(--ease); }
-.ini-l2 { transition-delay: 0.45s, 0.2s, 0.2s !important; }
-.ini-l3 { transition-delay: 0.8s, 0.4s, 0.4s !important; }
-.ini-date { font-family: var(--f-caps); font-size: 15px; letter-spacing: 0.3em; fill: #6b4a14; paint-order: stroke; stroke: rgba(255, 255, 255, 0.85); stroke-width: 3px; }
-.ini-shine { opacity: 0; }
-.stage-2 .ini-arch path:not(.ini-finial) { stroke-dashoffset: 0; }
-.stage-2 .ini-letters text { stroke-dashoffset: 0; }
-.stage-3 .ini-letters text { fill-opacity: 1; stroke-opacity: 0.35; }
-.stage-3 .ini-finial, .stage-3 .ini-crown, .stage-3 .ini-date { opacity: 1; }
-.stage-3 .ini-crown { animation: crown-glow 3.2s ease-in-out infinite 1.2s; }
-@keyframes crown-glow { 50% { opacity: 0.75; } }
-.stage-3 .ini-shine { animation: shine 5s ease-in-out 0.9s infinite; }
-@keyframes shine { 0% { opacity: 1; transform: skewX(-18deg) translateX(0); } 35%, 100% { opacity: 1; transform: skewX(-18deg) translateX(560px); } }
 .op-eyebrow { font-family: var(--f-caps); font-size: clamp(0.68rem, 1.8vw, 0.9rem); letter-spacing: 0.32em; text-transform: uppercase; color: var(--antique); margin: 1rem 0 0.2rem; opacity: 0; transition: opacity 1s var(--ease) 0.3s; }
 .op-tap { display: grid; justify-items: center; gap: 0.3rem; background: none; border: 0; cursor: pointer; padding: 0.6rem 1.2rem; opacity: 0; transform: translateY(8px); transition: opacity 1s var(--ease) 0.6s, transform 1s var(--ease) 0.6s; }
 .op-tap span { font-family: var(--f-caps); font-size: clamp(0.95rem, 3vw, 1.35rem); letter-spacing: 0.36em; text-transform: uppercase; color: var(--navy); }
@@ -427,6 +418,8 @@ body.is-open .bl-right { animation-name: sway-r; transform-origin: top right; }
   .reveal, .h-in { opacity: 1; transform: none; filter: none; }
   .hf-reveal { -webkit-mask-image: none; mask-image: none; }
   .hands-stage .hand { animation: none !important; opacity: 1; transform: none; }
+  .mono-wreath { animation: none !important; opacity: 1; transform: none; -webkit-mask-image: none; mask-image: none; }
+  .ml { animation: none !important; opacity: 1; clip-path: none; }
   .hands-stage .hand-him { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); }
   .hf-img { transform: none; filter: none; animation: none !important; }
   .hf-text .hero-names > span { clip-path: none !important; animation: none !important; }

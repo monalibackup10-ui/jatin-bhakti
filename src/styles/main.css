@@ -87,15 +87,32 @@ a { color: inherit; }
 
 /* ───────────── 1–2 · Opening ───────────── */
 .opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; cursor: pointer; }
-.opening .sky { transition: opacity 1.4s var(--ease) 0.2s; }
-.opening .cl { transition: translate 1.6s var(--ease), opacity 1.4s var(--ease); }
+.sky-photo { background-color: #cfe3f5; background-position: center; background-size: cover; background-repeat: no-repeat; animation: sky-drift 40s ease-in-out infinite alternate; transform-origin: 50% 40%; }
+@keyframes sky-drift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.1) translate(-1.5%, -1%); } }
 .op-center { position: relative; z-index: 3; display: grid; justify-items: center; text-align: center; margin-top: -22vh; padding-inline: 1rem; }
-.opening .op-eyebrow { text-wrap: balance; line-height: 1.7; }
-.opening .op-mono { width: min(52cqw, 34vh, 320px); }
-.op-mono { position: relative; width: clamp(180px, 50vw, 330px); aspect-ratio: 1; }
-.op-mono .monogram { position: absolute; inset: 0; opacity: 0; transform: scale(0.92); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); filter: drop-shadow(0 10px 24px rgba(21, 59, 110, 0.18)); }
-.op-ring { position: absolute; inset: 0; transform: rotate(-90deg); }
-.op-ring circle { stroke-dasharray: 900; stroke-dashoffset: 900; transition: stroke-dashoffset 1.6s var(--ease); }
+.opening .op-eyebrow { text-wrap: balance; line-height: 1.7; color: #6b4a14; text-shadow: 0 0 10px #fff, 0 0 3px #fff; }
+.opening .op-tap span { text-shadow: 0 0 12px #fff, 0 0 4px #fff, 0 0 2px #fff; }
+.op-stage .op-center::before { content: ''; position: absolute; z-index: -1; inset: -6% -18% -4%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3) 60%, rgba(255, 255, 255, 0)); pointer-events: none; }
+/* gold initials: the arch draws, letters are traced, filled, then shine */
+.op-initials { width: min(72cqw, 42vh, 380px); }
+.initials { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 14px rgba(120, 80, 20, 0.22)); }
+.ini-glyph { font-family: 'Cinzel Decorative', var(--f-caps), serif; font-weight: 700; }
+.ini-amp { font-family: var(--f-serif, 'Cormorant Garamond'), serif; font-style: italic; }
+.ini-arch path:not(.ini-finial) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2s cubic-bezier(0.45, 0, 0.2, 1); }
+.ini-finial, .ini-crown, .ini-date { opacity: 0; transition: opacity 1.2s var(--ease); }
+.ini-letters text { fill: url(#g-metal); fill-opacity: 0; stroke: #b8862c; stroke-width: 1.2; stroke-dasharray: 700; stroke-dashoffset: 700; transition: stroke-dashoffset 2.2s cubic-bezier(0.45, 0, 0.25, 1), fill-opacity 1.2s var(--ease), stroke-opacity 1.2s var(--ease); }
+.ini-l2 { transition-delay: 0.45s, 0.2s, 0.2s !important; }
+.ini-l3 { transition-delay: 0.8s, 0.4s, 0.4s !important; }
+.ini-date { font-family: var(--f-caps); font-size: 15px; letter-spacing: 0.3em; fill: #6b4a14; paint-order: stroke; stroke: rgba(255, 255, 255, 0.85); stroke-width: 3px; }
+.ini-shine { opacity: 0; }
+.stage-2 .ini-arch path:not(.ini-finial) { stroke-dashoffset: 0; }
+.stage-2 .ini-letters text { stroke-dashoffset: 0; }
+.stage-3 .ini-letters text { fill-opacity: 1; stroke-opacity: 0.35; }
+.stage-3 .ini-finial, .stage-3 .ini-crown, .stage-3 .ini-date { opacity: 1; }
+.stage-3 .ini-crown { animation: crown-glow 3.2s ease-in-out infinite 1.2s; }
+@keyframes crown-glow { 50% { opacity: 0.75; } }
+.stage-3 .ini-shine { animation: shine 5s ease-in-out 0.9s infinite; }
+@keyframes shine { 0% { opacity: 1; transform: skewX(-18deg) translateX(0); } 35%, 100% { opacity: 1; transform: skewX(-18deg) translateX(560px); } }
 .op-eyebrow { font-family: var(--f-caps); font-size: clamp(0.68rem, 1.8vw, 0.9rem); letter-spacing: 0.32em; text-transform: uppercase; color: var(--antique); margin: 1rem 0 0.2rem; opacity: 0; transition: opacity 1s var(--ease) 0.3s; }
 .op-tap { display: grid; justify-items: center; gap: 0.3rem; background: none; border: 0; cursor: pointer; padding: 0.6rem 1.2rem; opacity: 0; transform: translateY(8px); transition: opacity 1s var(--ease) 0.6s, transform 1s var(--ease) 0.6s; }
 .op-tap span { font-family: var(--f-caps); font-size: clamp(0.95rem, 3vw, 1.35rem); letter-spacing: 0.36em; text-transform: uppercase; color: var(--navy); }
@@ -126,16 +143,22 @@ a { color: inherit; }
   100% { transform: none; opacity: 1; }
 }
 
-.stage-2 .op-ring circle { stroke-dashoffset: 0; }
-.stage-3 .op-mono .monogram { opacity: 1; transform: none; }
 .stage-3 .op-eyebrow, .stage-3 .op-tap { opacity: 1; transform: none; }
 
 .opening.is-leaving { pointer-events: none; }
-.is-leaving .sky { opacity: 0; }
-.is-leaving .cl-l { translate: -70vw 0; opacity: 0; }
-.is-leaving .cl-r { translate: 70vw 0; opacity: 0; }
-.is-leaving .op-center { animation: rise-out 1.3s var(--ease) forwards; }
-.is-leaving .op-hands { animation: sink-out 1.3s var(--ease) forwards; }
+/* exit: the whole screen dissolves in spreading watercolour blots.
+   --wc-mask is a sprite of dissolve frames generated in opening.js. */
+.opening.is-leaving.has-wc {
+  -webkit-mask-image: var(--wc-mask); mask-image: var(--wc-mask);
+  -webkit-mask-size: 100% calc(var(--wc-frames) * 100%); mask-size: 100% calc(var(--wc-frames) * 100%);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: wc-dissolve var(--wc-dur) steps(var(--wc-steps), end) forwards;
+}
+@keyframes wc-dissolve { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: 0 100%; mask-position: 0 100%; } }
+.opening.is-leaving:not(.has-wc) { animation: fade-out 1.2s var(--ease) forwards; }
+@keyframes fade-out { to { opacity: 0; } }
+.is-leaving .op-stage { animation: lift 1.9s var(--ease) forwards; }
+@keyframes lift { to { transform: scale(1.05); } }
 @keyframes rise-out { to { opacity: 0; transform: translateY(-40px) scale(1.12); } }
 @keyframes sink-out { to { opacity: 0; transform: translateY(60px); } }
 
@@ -146,8 +169,6 @@ a { color: inherit; }
 .stage-0 .op-side { transform: none; }
 .stage-0 .op-side-l { animation: leaf-sway 9s ease-in-out infinite 1.6s; }
 @keyframes leaf-sway { 50% { transform: rotate(-1.2deg); } }
-.is-leaving .op-side-l { animation: none; transform: translateX(-110%); transition-duration: 1.3s; }
-.is-leaving .op-side-r { transform: translateX(110%); transition-duration: 1.3s; }
 
 /* ───────────── Petals ───────────── */
 .petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }

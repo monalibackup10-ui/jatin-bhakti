@@ -4,6 +4,7 @@ import '@fontsource/cormorant-garamond/400-italic.css';
 import '@fontsource/cinzel/400.css';
 import '@fontsource/cinzel/500.css';
 import '@fontsource/great-vibes/400.css';
+import '@fontsource/cinzel-decorative/700.css';
 import './styles/main.css';
 
 import { wedding } from './config/wedding.config.js';
@@ -12,6 +13,7 @@ import { esc, isSafeUrl } from './lib/util.js';
 import { sharedDefs } from './art/defs.js';
 import { monogramSVG } from './art/monogram.js';
 import { handsMarkup } from './art/hands.js';
+import { initialsSVG } from './art/initials.js';
 import { leafStripSVG, sareeDrapeSVG } from './art/drapes.js';
 import { heroSceneSVG, blossomSVG, treeSVG, ornamentSVG, cloudSVG } from './art/hero.js';
 import { eventArt } from './art/scenes.js';
@@ -57,19 +59,18 @@ const carouselNav = (label) => `
   </div>`;
 
 /* ───────────── 1–2 · OPENING ───────────── */
-const clouds = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-  .map((s, i) => `<div class="cl cl-${i + 1} ${i % 2 ? 'cl-r' : 'cl-l'}">${cloudSVG(s)}</div>`)
-  .join('');
 
 const opening = `
 <div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Wedding invitation of ${esc(names[0])} and ${esc(names[1])}">
-  <div class="sky" aria-hidden="true">${clouds}</div>
+  <div class="sky sky-photo" aria-hidden="true" style="background-image:url('${esc(W.opening.background)}')"></div>
   <div class="op-stage">
     <div class="op-center">
-      <div class="op-mono">
-        <svg class="op-ring" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="143" fill="none" stroke="url(#g-gold)" stroke-width="3"/></svg>
-        ${monogramSVG()}
-      </div>
+      <div class="op-initials">${initialsSVG({
+        first: esc(W.couple.monogram.first),
+        second: esc(W.couple.monogram.second),
+        date: esc(range.toUpperCase()),
+        title: `${esc(names[0])} and ${esc(names[1])}, ${esc(range)}`,
+      })}</div>
       <p class="op-eyebrow">${esc(W.opening.eyebrow)}</p>
       <button class="op-tap" id="open-invite" type="button">
         <span>${esc(W.opening.tapText)}</span>

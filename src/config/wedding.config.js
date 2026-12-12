@@ -42,6 +42,8 @@ export const wedding = {
   opening: {
     eyebrow: 'Together with their families',
     tapText: 'Tap to open',
+    // Full-screen background of the opening (blue sky with white clouds).
+    background: './images/sky-clouds.webp',
     // The two hands that slide in and join (transparent images in public/images/).
     hands: {
       groom: './images/hand-groom.webp',

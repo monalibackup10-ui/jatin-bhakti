@@ -1,6 +1,17 @@
-// Opening: clouds → the two hands slide in and join → the gold ring draws
-// itself → monogram + "Tap to open". A tap parts the clouds and reveals the hero.
+// Opening: cloud sky → the two hands slide in and join → the gold initials
+// draw themselves → "Tap to open". A tap dissolves the screen like wet
+// watercolour and reveals the first page.
 import { reducedMotion } from '../lib/util.js';
+import { buildWatercolorMask } from './watercolor.js';
+
+const WC_FRAMES = 28;
+const WC_MS = 1900;
+
+// mask frames follow the screen's shape so the blots stay round
+function maskSize() {
+  const ar = Math.min(Math.max(innerWidth / Math.max(innerHeight, 1), 0.4), 2.4);
+  return ar < 1 ? { w: 170, h: Math.round(170 / ar) } : { w: Math.round(240 * ar), h: 240 };
+}
 
 export function initOpening({ music }) {
   const el = document.getElementById('opening');
@@ -15,8 +26,22 @@ export function initOpening({ music }) {
   const stage = (n, ms) => timers.push(setTimeout(() => el.classList.add(`stage-${n}`), calm ? 0 : ms));
   stage(0, 60); // side frames slide in from the edges
   stage(1, 450); // hands slide in
-  stage(2, 3300); // gold ring draws
-  stage(3, 4200); // monogram + tap prompt
+  stage(2, 3300); // arch + initials are traced in gold
+  stage(3, 5300); // gold fill, shine, tap prompt
+
+  // prepare the watercolour dissolve while the guest watches the opening
+  if (!calm) {
+    const prep = () =>
+      buildWatercolorMask({ frames: WC_FRAMES, ...maskSize() })?.then((url) => {
+        if (!url || !el.isConnected) return;
+        el.style.setProperty('--wc-mask', `url("${url}")`);
+        el.style.setProperty('--wc-frames', WC_FRAMES);
+        el.style.setProperty('--wc-steps', WC_FRAMES - 1);
+        el.style.setProperty('--wc-dur', `${WC_MS}ms`);
+        el.classList.add('has-wc');
+      });
+    (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(() => { try { prep(); } catch { /* falls back to a fade */ } });
+  }
 
   let opened = false;
   const open = () => {
@@ -29,7 +54,7 @@ export function initOpening({ music }) {
     main?.removeAttribute('inert');
     document.body.classList.add('is-open');
     window.scrollTo(0, 0);
-    setTimeout(() => el.remove(), calm ? 0 : 1600);
+    setTimeout(() => el.remove(), calm ? 0 : WC_MS + 150);
   };
 
   el.addEventListener('click', (e) => {

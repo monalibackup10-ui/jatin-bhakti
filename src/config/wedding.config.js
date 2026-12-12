@@ -53,7 +53,7 @@ export const wedding = {
       scene: './images/jb-gold-scene.webp',
     },
     // Full-screen background of the opening (blue sky with white clouds).
-    background: './images/sky-clouds.webp',
+    background: './images/sky-blue.webp',
     // The two hands that slide in and join (transparent images in public/images/).
     // Transparent layers of the same size (736 × 640), cut from the reaching-hands artwork.
     hands: {
@@ -79,7 +79,7 @@ export const wedding = {
     imageAlt: 'Shiv and Parvati walking hand in hand on a beach towards a temple, under palms and hanging brass lamps',
     // Full-screen background behind the artwork (same clouds as the opening; the
     // artwork's sky is transparent so they show through). null = a soft blur of the artwork.
-    background: './images/sky-clouds.webp',
+    background: './images/sky-blue.webp',
     imageSize: [814, 1362], // width, height in pixels (keeps the layout exact)
     // The empty area of the artwork where the names and date are written,
     // as percentages of the image. Adjust if you change the artwork.

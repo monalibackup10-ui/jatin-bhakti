@@ -134,6 +134,25 @@ a { color: inherit; }
 .op-tap svg { width: 30px; }
 .op-tap .op-lotus { width: clamp(96px, 30cqw, 130px); opacity: 0; transform: scale(0.6); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
 .op-tap.is-typed .op-lotus { opacity: 1; transform: none; }
+/* tapping hint: a finger taps just under the prompt, sending out soft rings */
+.op-hint { position: relative; display: block; width: 42px; height: 42px; margin-top: 0.2rem; opacity: 0; transition: opacity 0.8s var(--ease) 0.3s; pointer-events: none; }
+.op-tap.is-typed .op-hint { opacity: 1; }
+.op-hint svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; stroke: rgba(70, 110, 150, 0.85); stroke-width: 0.9; stroke-linejoin: round; filter: drop-shadow(0 2px 4px rgba(30, 60, 100, 0.35)); transform-origin: 46% 30%; animation: hint-tap 1.8s cubic-bezier(0.4, 0, 0.3, 1) infinite; }
+.op-hint-ring { position: absolute; left: 47.5%; top: 23%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.95); box-shadow: 0 0 10px rgba(140, 195, 240, 0.8), inset 0 0 8px rgba(140, 195, 240, 0.6); opacity: 0; transform: scale(0.2); animation: hint-ring 1.8s ease-out infinite; }
+.op-hint-ring + .op-hint-ring { animation-delay: 0.22s; }
+@keyframes hint-tap { 0%, 22% { transform: translate(6px, 10px) rotate(-8deg); } 38% { transform: translate(0, 0) scale(0.9); } 50%, 100% { transform: translate(6px, 10px) rotate(-8deg); } }
+@keyframes hint-ring { 0%, 36% { opacity: 0; transform: scale(0.2); } 40% { opacity: 1; } 80%, 100% { opacity: 0; transform: scale(1.9); } }
+.is-leaving .op-hint { display: none; }
+
+/* the single splash where the guest taps */
+.tap-splash { position: fixed; z-index: 1000; width: 0; height: 0; pointer-events: none; }
+.tap-splash i { position: absolute; left: 0; top: 0; border-radius: 50%; }
+.ts-blot { width: 220px; height: 220px; margin: -110px 0 0 -110px; background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(225, 242, 255, 0.85) 30%, rgba(160, 208, 245, 0.55) 55%, rgba(160, 208, 245, 0) 70%); filter: blur(2px); transform: scale(0.1); opacity: 0; animation: ts-blot 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.ts-ring { width: 240px; height: 240px; margin: -120px 0 0 -120px; border: 3px solid rgba(255, 255, 255, 0.95); box-shadow: 0 0 16px rgba(150, 205, 245, 0.9), inset 0 0 14px rgba(150, 205, 245, 0.7); transform: scale(0.05); animation: ts-ring 0.9s cubic-bezier(0.15, 0.6, 0.3, 1) forwards; }
+.ts-drop { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: radial-gradient(circle at 35% 35%, #fff, #cfe8fb 55%, #9fcdf1); box-shadow: 0 0 6px rgba(150, 205, 245, 0.8); transform: rotate(var(--a)) translateX(10px) scale(0.4); animation: ts-drop 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+@keyframes ts-blot { 25% { opacity: 1; } to { transform: scale(1); opacity: 0; } }
+@keyframes ts-ring { 0% { opacity: 1; } to { transform: scale(1); opacity: 0; border-width: 1px; } }
+@keyframes ts-drop { 0% { opacity: 1; } 70% { opacity: 0.9; } to { transform: rotate(var(--a)) translateX(calc(130px * var(--d))) scale(calc(0.5 + var(--d) * 0.4)); opacity: 0; } }
 
 /* gold circle monogram (2–5.5 s): the circle draws, flourishes and laurel bloom, then the initials and the city */
 .op-mono3 { width: min(84cqw, 46vh, 420px); aspect-ratio: 1; }
@@ -509,6 +528,7 @@ body.is-open .bl-right { animation-name: sway-r; transform-origin: top right; }
 .thanks-meta { font-family: var(--f-caps); font-size: 0.66rem; letter-spacing: 0.24em; color: rgba(255, 255, 255, 0.7); margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
+  .op-hint svg { animation: none !important; } .op-hint-ring { display: none; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   .reveal, .h-in { opacity: 1; transform: none; filter: none; }
   .hf-reveal { -webkit-mask-image: none; mask-image: none; }

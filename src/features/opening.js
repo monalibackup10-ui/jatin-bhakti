@@ -1,5 +1,5 @@
 // Opening: cloud sky → the two hands slide in and join → the gold monogram
-// draws itself → "Tap to begin" is typed out. A tap dissolves the screen like wet
+// draws itself → "Tap to begin" drifts in, with a tapping-finger hint. A tap makes one soft splash and dissolves the screen like wet
 // watercolour and reveals the first page.
 import { reducedMotion } from '../lib/util.js';
 import { buildWatercolorMask } from './watercolor.js';
@@ -62,6 +62,20 @@ export function initOpening({ music }) {
     (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(() => { try { prep(); } catch { /* falls back to a fade */ } });
   }
 
+  // one soft white-and-sky-blue splash where the guest taps (centre of the prompt for keys)
+  const splash = (x, y) => {
+    if (calm) return;
+    const s = document.createElement('div');
+    s.className = 'tap-splash';
+    s.setAttribute('aria-hidden', 'true');
+    s.style.left = `${x}px`;
+    s.style.top = `${y}px`;
+    s.innerHTML = '<i class="ts-blot"></i><i class="ts-ring"></i>' +
+      Array.from({ length: 9 }, (_, i) => `<i class="ts-drop" style="--a:${i * 40 + Math.round(Math.random() * 18)}deg;--d:${(0.75 + Math.random() * 0.5).toFixed(2)}"></i>`).join('');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1400);
+  };
+
   let opened = false;
   const open = () => {
     if (opened) return;
@@ -78,11 +92,18 @@ export function initOpening({ music }) {
 
   el.addEventListener('click', (e) => {
     if (e.target.closest('.music-btn')) return;
+    if (!opened) {
+      const r = el.querySelector('.op-type')?.getBoundingClientRect();
+      const kb = !e.clientX && !e.clientY;
+      splash(kb && r ? r.left + r.width / 2 : e.clientX, kb && r ? r.top + r.height / 2 : e.clientY);
+    }
     open();
   });
   el.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
       e.preventDefault();
+      const r = el.querySelector('.op-type')?.getBoundingClientRect();
+      if (!opened && r) splash(r.left + r.width / 2, r.top + r.height / 2);
       open();
     }
   });

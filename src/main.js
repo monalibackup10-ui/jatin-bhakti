@@ -113,7 +113,9 @@ function heroFrame(H) {
   const t = H.textArea || {};
   return `
 <section class="hero hero-frame" id="home" aria-label="Invitation" style="--ar:${iw} / ${ih}; --arn:${(iw / ih).toFixed(4)}">
-  <div class="hf-backdrop" aria-hidden="true" style="background-image:url('${esc(H.image)}')"></div>
+  ${H.background
+    ? `<div class="hf-backdrop hf-sky-photo" aria-hidden="true" style="background-image:url('${esc(H.background)}')"></div>`
+    : `<div class="hf-backdrop" aria-hidden="true" style="background-image:url('${esc(H.image)}')"></div>`}
   <div class="sky sky-static hf-sky" aria-hidden="true">${[2, 5, 8, 3].map((s, i) => `<div class="cl cl-h${i + 1}">${cloudSVG(s)}</div>`).join('')}</div>
   <div class="hf">
     <div class="hf-reveal"><img class="hf-img" src="${esc(H.image)}" width="${iw}" height="${ih}" alt="${esc(H.imageAlt || '')}" decoding="async" fetchpriority="high"></div>

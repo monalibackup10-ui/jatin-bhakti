@@ -72,8 +72,10 @@ export const wedding = {
     // revealed with a watercolour bleed, with the names and date written over it.
     // Put the file in public/images/ and reference it relatively.
     // Set image to null to use the built-in illustrated temple scene instead.
-    image: './images/palace-page.jpg',
+    image: './images/palace-layer.webp', // transparent around the painting, so the clouds show through
     imageAlt: 'Watercolour palace (Bhavya Bhavan) by a lotus pond',
+    // Full-screen background behind the artwork (same clouds as the opening). null for none.
+    background: './images/sky-clouds.webp',
     imageSize: [736, 1308], // width, height in pixels (keeps the layout exact)
     // The empty area of the artwork where the names and date are written,
     // as percentages of the image. Adjust if you change the artwork.

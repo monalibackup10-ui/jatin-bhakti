@@ -3,6 +3,7 @@
 // watercolour and reveals the first page.
 import { reducedMotion } from '../lib/util.js';
 import { buildWatercolorMask } from './watercolor.js';
+import { playSplash } from './splash.js';
 
 const WC_FRAMES = 60; // ~25 frames a second: a smooth wash
 const WC_MS = 2400;
@@ -68,9 +69,10 @@ export function initOpening({ music }) {
   }
 
   let opened = false;
-  const open = () => {
+  const open = (x = innerWidth / 2, y = innerHeight / 2) => {
     if (opened) return;
     opened = true;
+    if (!calm) { try { playSplash(x, y); } catch { /* the dissolve still runs */ } }
     timers.forEach(clearTimeout);
     el.classList.add('stage-0', 'stage-1', 'stage-2', 'stage-3', 'is-leaving');
     music?.start();
@@ -83,7 +85,9 @@ export function initOpening({ music }) {
 
   el.addEventListener('click', (e) => {
     if (e.target.closest('.music-btn')) return;
-    open();
+    // a keyboard "click" has no position: splash from the middle
+    const kb = e.detail === 0 && !e.clientX && !e.clientY;
+    open(kb ? undefined : e.clientX, kb ? undefined : e.clientY);
   });
   el.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {

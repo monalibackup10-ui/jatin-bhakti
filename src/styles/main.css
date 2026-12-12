@@ -188,6 +188,8 @@ a { color: inherit; }
 .stage-3 .op-tap { opacity: 1; transform: none; transition-delay: 0s; }
 
 .opening.is-leaving { pointer-events: none; }
+/* tap splash (features/splash.js): wet watercolour pigment over the whole screen */
+.tap-splash { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 120; pointer-events: none; mix-blend-mode: multiply; filter: blur(1.2px) saturate(1.15); }
 /* exit: the whole screen dissolves in spreading watercolour blots.
    --wc-mask is a sprite of dissolve frames generated in opening.js. */
 .opening.is-leaving.has-wc {
@@ -255,6 +257,8 @@ a { color: inherit; }
 @property --bleed { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 .hero-frame { display: block; padding: 0; height: 100vh; height: 100svh; min-height: 480px; background: #f4ecdc; }
 .hf-backdrop { position: absolute; inset: -40px; background: center / cover no-repeat; filter: blur(28px) saturate(1.1); opacity: 0; transform: scale(1.1); }
+.hf-backdrop.hf-sky-photo { inset: 0; filter: none; opacity: 1; transform: none; animation: sky-drift 40s ease-in-out infinite alternate; transform-origin: 50% 40%; }
+.hero-frame:has(.hf-sky-photo) { background: #cfe3f5; }
 .hf-sky { opacity: 0.55; mix-blend-mode: multiply; display: none; }
 .hf {
   position: absolute; top: 0; bottom: 0; left: 50%; translate: -50% 0;
@@ -286,8 +290,8 @@ body.is-open .hf-text::before { animation: h-in 2s var(--ease) 1.7s forwards; tr
 /* wider screens: the artwork sits in a soft watercolour wash of itself */
 @media (max-aspect-ratio: 3/5) { .hf { min-width: 100%; } }
 @media (min-aspect-ratio: 3/5) {
-  .hf-backdrop { opacity: 0.6; }
-  .hf { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .hf-backdrop:not(.hf-sky-photo) { opacity: 0.6; }
+  .hf { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 }
 
 /* entrance: the artwork bleeds in like wet paint, then the names write on */

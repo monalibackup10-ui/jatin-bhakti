@@ -26,7 +26,7 @@ export function initOpening({ music }) {
   const stage = (n, ms) => timers.push(setTimeout(() => el.classList.add(`stage-${n}`), calm ? 0 : ms));
   const begin = () => {
     stage(0, 0); // side frames slide in from the edges
-    stage(1, 80); // 0–2 s: hands glide in and clasp, sleeves fade in
+    stage(1, 80); // 0–2 s: the hands glide in from both sides until they almost touch
     stage(2, 1600); // while the hands settle: the gold ring draws, the JB is written in, the scene blooms, a shimmer
     stage(3, 4000); // tap prompt typed out, then the lotus divider
     // typewriter: the tap prompt is typed out letter by letter

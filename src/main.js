@@ -90,9 +90,8 @@ const opening = `
     <div class="op-hands">${handsMarkup({
       groom: esc(W.opening.hands.groom),
       bride: esc(W.opening.hands.bride),
-      groomSleeve: esc(W.opening.hands.groomSleeve || ''),
-      brideSleeve: esc(W.opening.hands.brideSleeve || ''),
-      alt: `${esc(names[1])}’s hand with a rudraksha bracelet and ${esc(names[0])}’s hand with bangles, reaching for each other`,
+      petals: esc(W.opening.hands.petals || ''),
+      alt: `Shiv’s hand with a rudraksha mala and Parvati’s hand with mehendi and jasmine bangles, reaching for each other`,
     })}</div>
     ${W.opening.sideFrames ? leafStripSVG() + sareeDrapeSVG() : ''}
   </div>
@@ -118,6 +117,7 @@ function heroFrame(H) {
   <div class="sky sky-static hf-sky" aria-hidden="true">${[2, 5, 8, 3].map((s, i) => `<div class="cl cl-h${i + 1}">${cloudSVG(s)}</div>`).join('')}</div>
   <div class="hf">
     <div class="hf-reveal"><img class="hf-img" src="${esc(H.image)}" width="${iw}" height="${ih}" alt="${esc(H.imageAlt || '')}" decoding="async" fetchpriority="high"></div>
+    ${H.overlay ? `<img class="hf-overlay" src="${esc(H.overlay.image)}" alt="${esc(H.overlay.alt || '')}" decoding="async" style="left:${esc(H.overlay.left)};width:${esc(H.overlay.width)};bottom:${esc(H.overlay.bottom || '0')}">` : ''}
     <div class="hf-text" style="--t:${esc(t.top || '15%')}; --l:${esc(t.left || '20%')}; --w:${esc(t.width || '52%')}">
       ${heroNames}
       ${ornamentSVG('hf-orn h-in')}

@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  SNEHAL & ROHAN — CENTRAL WEDDING CONFIGURATION
+ *  JATIN & BHAKTI — CENTRAL WEDDING CONFIGURATION
  * ============================================================
  *  Every piece of text, every date and every photo on the website
  *  comes from this one file. Edit it and rebuild (npm run build).
@@ -22,10 +22,10 @@
 
 export const wedding = {
   couple: {
-    bride: { firstName: 'Snehal' },
-    groom: { firstName: 'Rohan' },
-    // Order the names appear in ("Snehal & Rohan").
-    displayOrder: ['bride', 'groom'],
+    bride: { firstName: 'Bhakti' },
+    groom: { firstName: 'Jatin' },
+    // Order the names appear in ("Jatin & Bhakti").
+    displayOrder: ['groom', 'bride'],
     monogram: { first: 'J', second: 'B' },
   },
 
@@ -55,12 +55,11 @@ export const wedding = {
     // Full-screen background of the opening (blue sky with white clouds).
     background: './images/sky-clouds.webp',
     // The two hands that slide in and join (transparent images in public/images/).
+    // Transparent layers of the same size (736 × 640), cut from the reaching-hands artwork.
     hands: {
-      groom: './images/hand-groom.webp',
-      bride: './images/hand-bride.webp',
-      // sleeves that fade in over the wrists (leave '' for none)
-      groomSleeve: './images/sleeve-groom.webp',
-      brideSleeve: './images/sleeve-bride.webp',
+      groom: './images/hands-shiv.webp',
+      bride: './images/hands-parvati.webp',
+      petals: './images/hands-petals.webp', // jasmine petals between the hands ('' for none)
     },
     // Banana leaves on the left edge and the red saree border on the right edge.
     sideFrames: false,
@@ -73,12 +72,21 @@ export const wedding = {
     // revealed with a watercolour bleed, with the names and date written over it.
     // Put the file in public/images/ and reference it relatively.
     // Set image to null to use the built-in illustrated temple scene instead.
-    image: './images/invite-frame.jpg',
-    imageAlt: 'Illustration of the couple seated together, framed by banana leaves, temple bells and lotus flowers',
+    image: './images/palace-page.jpg',
+    imageAlt: 'Watercolour palace (Bhavya Bhavan) by a lotus pond',
     imageSize: [736, 1308], // width, height in pixels (keeps the layout exact)
     // The empty area of the artwork where the names and date are written,
     // as percentages of the image. Adjust if you change the artwork.
-    textArea: { top: '13%', left: '23%', width: '52%' },
+    textArea: { top: '4.5%', left: '12%', width: '76%' },
+    // Optional transparent image placed over the artwork (here Shiv and Parvati
+    // walking hand in hand towards the palace). Position in % of the artwork.
+    overlay: {
+      image: './images/couple-walking.webp',
+      alt: 'Shiv and Parvati walking hand in hand towards the palace',
+      left: '21.9%',
+      width: '61.7%',
+      bottom: '0',
+    },
   },
 
   /* 4 · OUR MOMENTS (swipeable photo gallery). Add as many as you like. */
@@ -234,9 +242,9 @@ export const wedding = {
   },
 
   site: {
-    title: 'Snehal & Rohan · 23–24 February 2027 · Sambhaji Nagar',
+    title: 'Jatin & Bhakti · 23–24 February 2027 · Sambhaji Nagar',
     description:
-      'Snehal & Rohan invite you to celebrate their wedding in Sambhaji Nagar on 23–24 February 2027. Two Cities. Two Families. One Forever.',
+      'Jatin & Bhakti invite you to celebrate their wedding in Sambhaji Nagar on 23–24 February 2027. Two Cities. Two Families. One Forever.',
   },
 };
 

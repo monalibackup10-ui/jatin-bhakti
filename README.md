@@ -1,4 +1,4 @@
-# Snehal & Rohan · Wedding Invitation Website
+# Jatin & Bhakti · Wedding Invitation Website
 
 **23–24 February 2027 · Sambhaji Nagar**
 
@@ -8,9 +8,9 @@ A mobile-first wedding invitation in sky blue, white, royal blue and antique gol
 
 | # | Section | What guests see |
 |---|---|---|
-| 1 | **Sky opening** | Drifting watercolour clouds, framed by banana leaves on the left and the bride's red saree with its gold lace border on the right. Background music starts on the first tap; a mute button stays in the top-right corner. |
-| 2 | **Joined hands** | His hand (rudraksha mala, sacred thread; blue to match the artwork, or a natural tone) and her hand (green and gold bangles, mehndi, red saree border) slide in and join. A gold ring draws itself, the floral S&R monogram appears, then **"Tap to open"**. |
-| 3 | **Invitation artwork** | The clouds part and your artwork (`public/images/invite-frame.jpg`) bleeds in like wet watercolour and comes into focus. Then the names write themselves on, followed by the date and Sambhaji Nagar. On wide screens the artwork sits on a soft blurred wash of itself. |
+| 1 | **Sky opening** | A blue sky with soft white clouds (`public/images/sky-clouds.webp`). Background music starts on the first tap; a mute button stays in the top-right corner. |
+| 2 | **Hands and monogram** | Shiv's hand (tripundra, rudraksha mala, trishul charm) glides in from the left and Parvati's (mehendi, jasmine bangles, red dupatta) from the right until they almost touch; jasmine petals drift between them. Meanwhile the gold J&B monogram plays: the ring draws itself, the JB is written in with a gold shimmer, the peacocks, elephant and domes bloom up. Then **"Tap to begin"** types itself out. A tap dissolves the screen in a watercolour wash. |
+| 3 | **Invitation artwork** | The palace painting (`public/images/palace-page.jpg`) bleeds in like wet watercolour, Shiv and Parvati walk in hand in hand towards it (`couple-walking.webp`), and the names Jatin & Bhakti write themselves on, followed by the date and Sambhaji Nagar. On wide screens the artwork sits on a soft blurred wash of itself. |
 | 4 | **Our Moments** | Swipeable polaroid gallery with captions and an `01 / 08` counter. |
 | 5 | **Bride / Groom** | "We joyfully invite you…", each side's name and parents, and a blessings line for grandparents. |
 | 6 | **A date to remember** | A blue-and-gold scratch card reveals the date, then a **flip-clock countdown** appears, counting to 24 Feb 2027 in India time. |
@@ -41,7 +41,7 @@ moments: {
 Other places that take an image:
 - `family.bride.photo` and `family.groom.photo`: round portraits in the Bride / Groom section.
 - `events[i].image`: replace an event's illustration with your own poster artwork.
-- `hero.image`: the full-screen artwork on the first page (currently `./images/invite-frame.jpg`). To change it, replace that file or point to another one, and update `hero.imageSize` to its width and height in pixels. `hero.textArea` (top / left / width, as percentages of the image) sets where the names are written: keep it over an empty part of the picture. Set `hero.image: null` to use the illustrated temple scene instead. A larger version of the artwork (around 1500×2660) will look sharper on high-resolution phones.
+- `hero.image`: the full-screen artwork on the first page (currently `./images/palace-page.jpg`). To change it, replace that file or point to another one, and update `hero.imageSize` to its width and height in pixels. `hero.textArea` (top / left / width, as percentages of the image) sets where the names are written: keep it over an empty part of the picture. `hero.overlay` places a transparent image over the artwork (the walking couple), positioned in % of the artwork. Set `hero.image: null` to use the illustrated temple scene instead. A larger version of the artwork (around 1500×2660) will look sharper on high-resolution phones.
 - `opening.groomHand`: `'blue'` (matches the artwork) or `'natural'`. `opening.sideFrames: false` removes the leaves and saree border.
 
 Recommended sizes: gallery photos are portrait (4:5), for example 1200×1500. Compress large phone photos first (for example with squoosh.app) so the site loads quickly.

@@ -166,34 +166,23 @@ a { color: inherit; }
 @keyframes breathe { 50% { opacity: 0.45; } }
 .op-stage { position: relative; z-index: 1; width: min(100%, 100vh * 0.5625, 100svh * 0.5625); height: 100%; display: grid; place-items: center; overflow: visible; container-type: inline-size; }
 .op-stage .op-center { max-width: 100%; padding-inline: 0; }
-.op-hands { position: absolute; left: -40cqw; right: -40cqw; top: 47%; z-index: 1; pointer-events: none;
-  /* room around the scene for the sleeves; the outer edges fade into the clouds */
+.op-hands { position: absolute; left: -40cqw; right: -40cqw; top: 51%; z-index: 1; pointer-events: none;
+  /* room around the scene; the outer edges fade into the clouds */
   margin-top: -40cqw; padding: 40cqw 40cqw 0;
   -webkit-mask-image: linear-gradient(90deg, transparent 2%, #000 20%, #000 80%, transparent 98%); mask-image: linear-gradient(90deg, transparent 2%, #000 20%, #000 80%, transparent 98%); }
-.hands-stage { position: relative; width: 100%; container-type: inline-size; }
-.hands-stage .hand { position: absolute; opacity: 0; transform-origin: 0 0; will-change: transform, opacity; backface-visibility: hidden; }
-.hands-stage .hand img { user-select: none; -webkit-user-drag: none; max-width: none; }
-.hands-stage .hand-img { display: block; width: 100%; height: auto; }
-.hands-stage .sleeve { position: absolute; height: auto; opacity: 0; }
-.hands-stage .hand-her { z-index: 1; }
-/* 0–2 s: they glide in, pause a breath apart, then her fingers settle onto his; the sleeves fade in */
-.stage-1 .hands-stage .hand-him { animation: him-in 2.2s linear forwards; }
-.stage-1 .hands-stage .hand-her { animation: her-in 2.2s linear forwards; }
-.stage-1 .hands-stage .sleeve { animation: sleeve-in 1.2s ease-out 0.35s forwards; }
-@keyframes sleeve-in { from { opacity: 0; } to { opacity: 1; } }
-/* one continuous glide: a long soft ease-out to a breath apart, then a gentle settle (no hard stop) */
-@keyframes him-in {
-  0% { transform: translate3d(-62cqw, 7cqw, 0); opacity: 0; animation-timing-function: cubic-bezier(0.22, 0.55, 0.35, 1); }
-  30% { opacity: 1; }
-  60% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; animation-timing-function: cubic-bezier(0.35, 0, 0.2, 1); }
-  100% { transform: translate3d(var(--fx), var(--fy), 0) rotate(var(--fr)); opacity: 1; }
-}
-@keyframes her-in {
-  0% { transform: translate3d(calc(var(--ax) + 42cqw), calc(var(--ay) - 40cqw), 0) rotate(var(--ar)); opacity: 0; animation-timing-function: cubic-bezier(0.22, 0.55, 0.35, 1); }
-  30% { opacity: 1; }
-  60% { transform: translate3d(var(--ax), var(--ay), 0) rotate(var(--ar)); opacity: 1; animation-timing-function: cubic-bezier(0.35, 0, 0.2, 1); }
-  100% { transform: translate3d(0, 0, 0); opacity: 1; }
-}
+@media (min-aspect-ratio: 3/4) { .op-hands { top: 56%; } }
+.hands-stage { position: relative; width: 100%; container-type: inline-size;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+.hands-stage .hand { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-drag: none; will-change: transform, opacity; backface-visibility: hidden; }
+/* 0–2 s: his hand glides in from the left, hers from the right, until they almost touch; then the petals drift */
+.stage-1 .hands-stage .hand-him { animation: him-in 2.1s cubic-bezier(0.22, 0.6, 0.3, 1) forwards; }
+.stage-1 .hands-stage .hand-her { animation: her-in 2.1s cubic-bezier(0.22, 0.6, 0.3, 1) 0.1s forwards; }
+.stage-1 .hands-stage .hand-petals { animation: petals-in 1.4s ease-out 1.5s forwards, petals-drift 7s ease-in-out 2.9s infinite alternate; }
+@keyframes him-in { 0% { transform: translate3d(-48%, 2%, 0) rotate(-3deg); opacity: 0; } 35% { opacity: 1; } 100% { transform: translate3d(0, 0, 0); opacity: 1; } }
+@keyframes her-in { 0% { transform: translate3d(48%, 3%, 0) rotate(3deg); opacity: 0; } 35% { opacity: 1; } 100% { transform: translate3d(0, 0, 0); opacity: 1; } }
+@keyframes petals-in { from { opacity: 0; transform: translate3d(0, -3%, 0); } to { opacity: 1; transform: none; } }
+@keyframes petals-drift { from { transform: none; } to { transform: translate3d(-1.5%, 2.5%, 0); } }
+
 
 
 .stage-3 .op-tap { opacity: 1; transform: none; transition-delay: 0s; }
@@ -277,13 +266,17 @@ a { color: inherit; }
   mask-image: radial-gradient(ellipse 70% 60% at 50% 78%, #000 calc(var(--bleed) - 14%), transparent var(--bleed));
 }
 .hf-img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.14); filter: blur(6px) saturate(0.6); transform-origin: 50% 80%; }
+/* figures placed over the artwork: they walk into view once the painting has bled in */
+.hf-overlay { position: absolute; z-index: 1; height: auto; opacity: 0; transform: translate3d(0, 6%, 0) scale(1.04); transform-origin: 50% 100%; filter: blur(4px); will-change: transform, opacity; }
+body.is-open .hf-overlay { animation: hf-walk 2.4s cubic-bezier(0.25, 0.6, 0.3, 1) 1.1s forwards; }
+@keyframes hf-walk { to { opacity: 1; transform: none; filter: none; } }
 
 /* text written into the empty sky of the artwork */
 .hf-text { position: absolute; z-index: 2; top: var(--t); left: var(--l); width: var(--w); text-align: center; display: grid; justify-items: center; }
 .hf-text::before { content: ''; position: absolute; z-index: -1; inset: -8% -14% -10%; background: radial-gradient(closest-side, rgba(252, 246, 232, 0.92), rgba(252, 246, 232, 0.7) 55%, rgba(252, 246, 232, 0)); opacity: 0; }
 body.is-open .hf-text::before { animation: h-in 2s var(--ease) 1.7s forwards; transform: none; }
 .hf-text .eyebrow { color: #8a5a2b; font-size: 2.1cqh; font-size: clamp(0.6rem, 1.55cqh, 0.95rem); letter-spacing: 0.32em; margin: 0 0 0.6cqh; }
-.hf-text .hero-names > span:not(.amp) { font-size: 7.4cqh; color: #7b1e2b; text-shadow: 0 0 18px rgba(255, 248, 230, 0.95), 0 0 2px rgba(255, 248, 230, 0.9); }
+.hf-text .hero-names > span:not(.amp) { font-size: 6.8cqh; color: #7b1e2b; text-shadow: 0 0 18px rgba(255, 248, 230, 0.95), 0 0 2px rgba(255, 248, 230, 0.9); }
 .hf-text .hero-names .amp { font-size: 4cqh; color: #b8862c; margin: -0.6cqh 0; }
 .hf-orn { width: 62%; margin: 0.6cqh 0 0.2cqh; --i: 4; }
 .hf-text .hero-date { font-size: 1.75cqh; letter-spacing: 0.14em; margin: 0.4cqh 0 0.5cqh; color: #5a2a1c; white-space: nowrap; }
@@ -478,9 +471,8 @@ body.is-open .bl-right { animation-name: sway-r; transform-origin: top right; }
   .hands-stage .hand { animation: none !important; opacity: 1; transform: none; }
   .mg4-ring, .mg4-letters, .mg4-scene { animation: none !important; opacity: 1; transform: none; filter: none; -webkit-mask-image: none; mask-image: none; }
   .mg4-shine { display: none; }
-  .hands-stage .sleeve, .mg-disc, .mg-gem, .mg-leaf, .mg-flower, .mg-l, .mg-city, .op-tap .op-lotus { animation: none !important; opacity: 1; transform: none; scale: 1; filter: none; }
+  .mg-disc, .mg-gem, .mg-leaf, .mg-flower, .mg-l, .mg-city, .op-tap .op-lotus { animation: none !important; opacity: 1; transform: none; scale: 1; filter: none; }
   .mg-draw { animation: none !important; stroke-dashoffset: 0; }
-  .hands-stage .hand-him { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); }
-  .hf-img { transform: none; filter: none; animation: none !important; }
+  .hf-img, .hf-overlay { transform: none; filter: none; opacity: 1; animation: none !important; }
   .hf-text .hero-names > span { clip-path: none !important; animation: none !important; }
 }

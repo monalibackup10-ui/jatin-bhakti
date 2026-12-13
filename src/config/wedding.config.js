@@ -78,14 +78,14 @@ export const wedding = {
     image: './images/temple-pond.webp', // also the still shown if the video cannot play
     imageAlt: 'Shiv and Parvati walking hand in hand by a temple pond at sunset, under blossoming branches, a temple tower beside them',
     // Optional animated version of the artwork (muted mp4, same size as the image).
-    // It plays once as the clouds clear and stays on its last frame.
+    // It plays once as the clouds clear, then eases into the sharper still image.
     video: './images/temple-pond.mp4',
     // Full-screen background behind the artwork. null = a soft blur of the artwork itself.
     background: null,
-    imageSize: [576, 816], // width, height in pixels (keeps the layout exact)
+    imageSize: [1152, 1632], // width, height in pixels (keeps the layout exact)
     // The empty area of the artwork where the names and date are written,
     // as percentages of the image. Adjust if you change the artwork.
-    textArea: { top: '27%', left: '9%', width: '82%' },
+    textArea: { top: '17%', left: '9%', width: '82%' },
     monogram: './images/jb-letters.webp', // small gold initials above the names (null for none)
     tagline: 'As they begin their forever',
     divider: './images/rose-divider.webp', // flower separator between the names and the date

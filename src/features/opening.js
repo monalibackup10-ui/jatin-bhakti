@@ -91,7 +91,11 @@ export function initOpening({ music }) {
     const vid = document.querySelector('.hf-video');
     if (vid) {
       if (calm) vid.remove();
-      else setTimeout(() => vid.play?.()?.catch(() => vid.remove()), 800);
+      else {
+        // when it ends, ease into the sharper still underneath
+        vid.addEventListener('ended', () => { vid.classList.add('is-done'); setTimeout(() => vid.remove(), 1200); }, { once: true });
+        setTimeout(() => vid.play?.()?.catch(() => vid.remove()), 800);
+      }
     }
     window.scrollTo(0, 0);
     setTimeout(() => el.remove(), calm ? 0 : WC_MS + 600); // + the 0.45 s melt before the clouds dissolve

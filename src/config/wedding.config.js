@@ -127,17 +127,17 @@ export const wedding = {
       photo: null, // optional portrait: './photos/bride.jpg'
       relation: 'Daughter of',
       parents: null, // e.g. 'Mr. & Mrs. …'
-      familyName: null, // used in the thank-you sign-off, e.g. 'The … Family'
+      familyName: 'The Bhupta (Adhiya) Family', // used in the thank-you sign-off
     },
     groom: {
       photo: null,
       relation: 'Son of',
       parents: null,
-      familyName: null,
+      familyName: 'The Sadrani Family',
     },
     // Grandparents or elders whose blessings you'd like to mention.
-    blessings: null,
-    closingLine: 'and our loving families',
+    blessings: 'The Sadrani Family & the Bhupta (Adhiya) Family',
+    closingLine: 'and all our loved ones',
   },
 
   /* 6 · A DATE TO REMEMBER: scratch card + flip countdown */

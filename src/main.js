@@ -211,7 +211,7 @@ const family = `
   </div>
   <div class="blessings reveal">
     <p class="eyebrow">With the blessings of</p>
-    <p>${field(W.family.blessings, P.blessings)}</p>
+    <p class="blessings-names">${field(W.family.blessings, P.blessings).replace(/ &amp; /g, '<br>&amp; ')}</p>
     <p class="muted">${esc(W.family.closingLine)}</p>
   </div>
 </section>`;
@@ -352,7 +352,7 @@ const thanks = `
   <h2 class="thanks-title">${esc(T.title)}</h2>
   <p class="thanks-line">${esc(T.line)}</p>
   <p class="eyebrow">${esc(T.signoff)}</p>
-  <p class="thanks-fam">${field(W.family.bride.familyName, P.brideFamily)} <span class="amp">&amp;</span> ${field(W.family.groom.familyName, P.groomFamily)}</p>
+  <p class="thanks-fam">${W.couple.displayOrder.map((k) => field(W.family[k].familyName, P[`${k}Family`], 'fam')).join('<span class="amp">&amp;</span>')}</p>
   <div class="thanks-mono">${monogramSVG()}</div>
   <p class="thanks-meta">${esc(names[0])} &amp; ${esc(names[1])} · ${esc(weddingDay)}</p>
 </footer>`;

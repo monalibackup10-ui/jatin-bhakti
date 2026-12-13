@@ -298,6 +298,12 @@ a { color: inherit; }
 }
 .hf-art { position: absolute; inset: 0; transform: scale(1.14); filter: blur(6px) saturate(0.6); transform-origin: 50% 80%; }
 .hf-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* an animated artwork (video) brings its own watercolour reveal: no bleed or blur on top,
+   white until it plays, then it rests on its final frame */
+.hf-video { position: absolute; inset: 0; background: #fff; }
+.hf-has-video .hf-reveal { -webkit-mask-image: none; mask-image: none; }
+.hf-has-video .hf-art { transform: none; filter: none; }
+body.is-open .hf-has-video .hf-art { animation: kenburns 24s ease-in-out 5.5s infinite alternate; }
 /* palms, lamps and bells swaying softly, each around its own hanging point */
 .hf-sway { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: var(--o); animation: sway var(--d) ease-in-out var(--dl) infinite alternate; will-change: transform; }
 @keyframes sway { from { transform: rotate(calc(var(--a) * -1)); } to { transform: rotate(var(--a)); } }

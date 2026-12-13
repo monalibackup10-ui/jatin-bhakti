@@ -125,7 +125,7 @@ function heroFrame(H) {
   const t = H.textArea || {};
   const plate = H.layout === 'plate';
   return `
-<section class="hero hero-frame${plate ? ' hf-plate' : ''}" id="home" aria-label="Invitation" style="--ar:${iw} / ${ih}; --arn:${(iw / ih).toFixed(4)}">
+<section class="hero hero-frame${plate ? ' hf-plate' : ''}${H.video ? ' hf-has-video' : ''}" id="home" aria-label="Invitation" style="--ar:${iw} / ${ih}; --arn:${(iw / ih).toFixed(4)}">
   ${H.background
     ? `<div class="hf-backdrop hf-sky-photo" aria-hidden="true" style="background-image:url('${esc(H.background)}')"></div>`
     : `<div class="hf-backdrop" aria-hidden="true" style="background-image:url('${esc(H.image)}')"></div>`}
@@ -133,6 +133,7 @@ function heroFrame(H) {
   <div class="hf">
     <div class="hf-reveal"><div class="hf-art">
       <img class="hf-img" src="${esc(H.image)}" width="${iw}" height="${ih}" alt="${esc(H.imageAlt || '')}" decoding="async" fetchpriority="high">
+      ${H.video ? `<video class="hf-img hf-video" src="${esc(H.video)}" muted playsinline preload="auto" aria-hidden="true"></video>` : ''}
       ${(H.sway || []).map((l) => `<img class="hf-sway" src="${esc(l.image)}" alt="" aria-hidden="true" decoding="async" style="--o:${esc(l.origin)}; --a:${Number(l.angle) || 1.5}deg; --d:${Number(l.duration) || 5}s; --dl:${Number(l.delay) || 0}s">`).join('')}
     </div></div>
     ${H.overlay ? `<img class="hf-overlay" src="${esc(H.overlay.image)}" alt="${esc(H.overlay.alt || '')}" decoding="async" style="left:${esc(H.overlay.left)};width:${esc(H.overlay.width)};bottom:${esc(H.overlay.bottom || '0')}">` : ''}

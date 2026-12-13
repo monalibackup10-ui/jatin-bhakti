@@ -75,15 +75,17 @@ export const wedding = {
     // layout 'plate': monogram, names on one line, tagline and flower divider
     // above the date (leave it out for the stacked script names).
     layout: 'plate',
-    image: './images/beach-temple.webp',
-    imageAlt: 'Shiv and Parvati walking hand in hand on a beach towards a temple, under palms and hanging brass lamps',
-    // Full-screen background behind the artwork (same clouds as the opening; the
-    // artwork's sky is transparent so they show through). null = a soft blur of the artwork.
-    background: './images/sky-blue.webp',
-    imageSize: [814, 1362], // width, height in pixels (keeps the layout exact)
+    image: './images/temple-pond.webp', // also the still shown if the video cannot play
+    imageAlt: 'Shiv and Parvati walking hand in hand by a temple pond at sunset, under blossoming branches, a temple tower beside them',
+    // Optional animated version of the artwork (muted mp4, same size as the image).
+    // It plays once as the clouds clear and stays on its last frame.
+    video: './images/temple-pond.mp4',
+    // Full-screen background behind the artwork. null = a soft blur of the artwork itself.
+    background: null,
+    imageSize: [576, 816], // width, height in pixels (keeps the layout exact)
     // The empty area of the artwork where the names and date are written,
     // as percentages of the image. Adjust if you change the artwork.
-    textArea: { top: '9.5%', left: '9%', width: '82%' },
+    textArea: { top: '27%', left: '9%', width: '82%' },
     monogram: './images/jb-letters.webp', // small gold initials above the names (null for none)
     tagline: 'As they begin their forever',
     divider: './images/rose-divider.webp', // flower separator between the names and the date
@@ -93,13 +95,7 @@ export const wedding = {
     // Parts of the artwork that sway softly in the breeze: transparent images the
     // same size as the artwork, each swinging around its own hanging point
     // (origin, in % of the artwork) by ± angle degrees. [] for a still picture.
-    sway: [
-      { image: './images/sway-palm-left.webp', origin: '0% 0%', angle: 1.3, duration: 5.6 },
-      { image: './images/sway-palm-right.webp', origin: '100% 0%', angle: 1.1, duration: 6.4, delay: -2 },
-      { image: './images/sway-lamp-top.webp', origin: '17.3% 0%', angle: 2.4, duration: 3.8, delay: -1 },
-      { image: './images/sway-lamp-low.webp', origin: '10.9% 14.3%', angle: 3, duration: 4.3, delay: -2.5 },
-      { image: './images/sway-bell.webp', origin: '95.5% 24.2%', angle: 3, duration: 3.4, delay: -0.6 },
-    ],
+    sway: [],
     overlay: null, // optional transparent image placed over the artwork: { image, alt, left, width, bottom }
     dream: false, // pastel dreamy wash over the page
   },

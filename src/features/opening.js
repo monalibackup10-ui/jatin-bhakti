@@ -86,6 +86,13 @@ export function initOpening({ music }) {
     html.classList.remove('is-locked');
     main?.removeAttribute('inert');
     document.body.classList.add('is-open');
+    // the first page's own animated artwork (if any) plays as the clouds clear;
+    // the final frame stays underneath as a still if the phone will not play it
+    const vid = document.querySelector('.hf-video');
+    if (vid) {
+      if (calm) vid.remove();
+      else setTimeout(() => vid.play?.()?.catch(() => vid.remove()), 800);
+    }
     window.scrollTo(0, 0);
     setTimeout(() => el.remove(), calm ? 0 : WC_MS + 600); // + the 0.45 s melt before the clouds dissolve
   };

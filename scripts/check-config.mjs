@@ -18,7 +18,7 @@ const ceremony = W.events.find((e) => e.id === 'wedding');
 check(ceremony, 'a "wedding" event is required');
 if (ceremony) check(W.countdown.date === ceremony.date, `countdown.date (${W.countdown.date}) must match the wedding ceremony date (${ceremony.date})`);
 
-const mapsOk = (u) => u === null || /^https:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)/.test(u);
+const mapsOk = (u) => u === null || /^https:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps|share\.google\/)/.test(u);
 for (const e of W.events) {
   check(iso.test(e.date), `${e.id}: date must be YYYY-MM-DD`);
   check(e.date >= W.celebration.startDate && e.date <= W.celebration.endDate, `${e.id}: date ${e.date} is outside the celebration range`);

@@ -34,7 +34,7 @@ export const wedding = {
   celebration: {
     startDate: '2027-02-02', // Mandap Muhurat, Fulo Ki Haldi and Ras Garba
     endDate: '2027-02-03', // the wedding day
-    destination: 'Sambhaji Nagar',
+    destination: 'Hinganghat',
     tagline: 'Two Cities. Two Families. One Forever.',
   },
 
@@ -171,7 +171,7 @@ export const wedding = {
       time: '09:30',
       video: './videos/fn-mandap.mp4',
       poster: './videos/fn-mandap.webp',
-      venue: { name: null, address: null, mapsUrl: null },
+      venue: { name: 'Jalaram Resort and Celebrations', address: 'Hinganghat, Wardha, Maharashtra', mapsUrl: 'https://share.google/xW2aTlbt9fZ0xWwaD' },
       dressCode: null,
     },
     {
@@ -181,7 +181,7 @@ export const wedding = {
       time: '15:00',
       video: './videos/fn-haldi.mp4',
       poster: './videos/fn-haldi.webp',
-      venue: { name: null, address: null, mapsUrl: null },
+      venue: { name: 'Jalaram Resort and Celebrations', address: 'Hinganghat, Wardha, Maharashtra', mapsUrl: 'https://share.google/xW2aTlbt9fZ0xWwaD' },
       dressCode: null,
     },
     {
@@ -192,7 +192,7 @@ export const wedding = {
       onwards: true,
       video: './videos/fn-garba.mp4',
       poster: './videos/fn-garba.webp',
-      venue: { name: null, address: null, mapsUrl: null },
+      venue: { name: 'Jalaram Resort and Celebrations', address: 'Hinganghat, Wardha, Maharashtra', mapsUrl: 'https://share.google/xW2aTlbt9fZ0xWwaD' },
       dressCode: null,
     },
     {
@@ -202,19 +202,19 @@ export const wedding = {
       time: '12:30',
       onwards: true,
       image: './images/temple-pond.webp',
-      venue: { name: null, address: null, mapsUrl: null },
+      venue: { name: 'Jalaram Resort and Celebrations', address: 'Hinganghat, Wardha, Maharashtra', mapsUrl: 'https://share.google/xW2aTlbt9fZ0xWwaD' },
       dressCode: null,
     },
   ],
 
-  /* 8 · VENUE: mapsUrl must be a real Google Maps link (no button link until then). */
+  /* 8 · VENUE: mapsUrl must be a real Google Maps link (or a share.google link) (no button link until then). */
   venue: {
     title: 'The Venue',
-    city: 'Sambhaji Nagar',
+    city: 'Hinganghat · Wardha',
     message: 'Join us as we celebrate our beautiful beginning.',
-    name: null,
-    address: null,
-    mapsUrl: null,
+    name: 'Jalaram Resort and Celebrations',
+    address: 'Hinganghat, Wardha, Maharashtra',
+    mapsUrl: 'https://share.google/xW2aTlbt9fZ0xWwaD',
     buttonText: 'Explore Venue',
   },
 
@@ -263,9 +263,9 @@ export const wedding = {
   },
 
   site: {
-    title: 'Jatin & Bhakti · 3 February 2027 · Sambhaji Nagar',
+    title: 'Jatin & Bhakti · 3 February 2027 · Hinganghat',
     description:
-      'Jatin & Bhakti invite you to celebrate their wedding in Sambhaji Nagar on 3 February 2027. Two Cities. Two Families. One Forever.',
+      'Jatin & Bhakti invite you to celebrate their wedding at Jalaram Resort and Celebrations, Hinganghat (Wardha) on 3 February 2027. Two Cities. Two Families. One Forever.',
   },
 };
 

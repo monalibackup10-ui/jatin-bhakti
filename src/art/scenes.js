@@ -294,35 +294,13 @@ export function mumbaiSVG() {
   );
 }
 
-export function sambhajinagarSVG() {
-  // A white-marble domed monument with minarets — a nod to Sambhaji Nagar.
-  const minaret = (x, h) => `<g><rect x="${x - 5}" y="${190 - h}" width="10" height="${h}" fill="#f6efe2" stroke="#b9a382" stroke-width=".9"/><path d="M${x - 8} ${190 - h} h16 v-4 h-16Z" fill="#e8dcc4"/><path d="M${x - 6} ${186 - h} C ${x - 6} ${176 - h}, ${x + 6} ${176 - h}, ${x + 6} ${186 - h}Z" fill="#f6efe2" stroke="#b9a382" stroke-width=".9"/><path d="M${x} ${176 - h} v-6" stroke="url(#g-gold)" stroke-width="1.4"/></g>`;
-  return svg(
-    'Watercolour of a white marble domed monument with four minarets beside a reflecting pool, celebrating Sambhaji Nagar',
-    `${sky('#f4e4d4', '#e7c9b8')}
-    <g filter="url(#wc-edge)">
-      <path d="M0 190 H 320 V 220 H 0Z" fill="#cfdcc0"/>
-      <path d="M130 190 H 190 L 200 220 H 120Z" fill="#b7cfd3"/>
-      <path d="M90 190 V 150 H 230 V 190Z" fill="#f6efe2" stroke="#b9a382" stroke-width="1"/>
-      <path d="M140 190 V 160 C 140 148, 180 148, 180 160 V 190Z" fill="#e2d4bb"/>
-      ${[108, 212].map((x) => `<path d="M${x - 8} 186 V 166 C ${x - 8} 158, ${x + 8} 158, ${x + 8} 166 V 186Z" fill="#e8dcc4"/>`).join('')}
-      <path d="M126 150 V 118 H 194 V 150Z" fill="#f6efe2" stroke="#b9a382" stroke-width="1"/>
-      <path d="M124 120 C 118 70, 140 54, 160 44 C 180 54, 202 70, 196 120Z" fill="#fbf7ef" stroke="#b9a382" stroke-width="1.2"/>
-      <path d="M134 112 C 132 80, 146 64, 160 56" stroke="#e8dcc4" stroke-width="2" fill="none"/>
-      <path d="M160 44 V 26" stroke="url(#g-gold)" stroke-width="2"/><circle cx="160" cy="34" r="3" fill="url(#g-gold)"/>
-      ${minaret(76, 92)}${minaret(244, 92)}${minaret(100, 70)}${minaret(220, 70)}
-      <g opacity=".35" transform="translate(0 380) scale(1 -1)"><path d="M140 190 C 136 160, 150 152, 160 146 C 170 152, 184 160, 180 190Z" fill="#fbf7ef"/></g>
-    </g>`,
-  );
-}
-
 export function mandapSVG() {
   return phereSVG({ label: 'Watercolour of a floral wedding mandap with the sacred fire and seven lamps' });
 }
 
 export const eventArt = { haldi: haldiSVG, sangeet: sangeetSVG, phere: phereSVG, wedding: weddingSVG };
-export const sceneArt = { pune: puneSVG, mumbai: mumbaiSVG, sambhajinagar: sambhajinagarSVG, mandap: mandapSVG };
+export const sceneArt = { pune: puneSVG, mumbai: mumbaiSVG, mandap: mandapSVG };
 
 export function preview() {
-  return [haldiSVG, sangeetSVG, phereSVG, weddingSVG, puneSVG, mumbaiSVG, sambhajinagarSVG].map((f) => f()).join('');
+  return [haldiSVG, sangeetSVG, phereSVG, weddingSVG, puneSVG, mumbaiSVG].map((f) => f()).join('');
 }

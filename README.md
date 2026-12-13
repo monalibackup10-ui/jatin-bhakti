@@ -1,6 +1,6 @@
 # Jatin & Bhakti · Wedding Invitation Website
 
-**3 February 2027 · Sambhaji Nagar** (functions from 2 February)
+**3 February 2027 · Jalaram Resort and Celebrations, Hinganghat (Wardha)** (functions from 2 February)
 
 A mobile-first wedding invitation in sky blue, white, royal blue and antique gold. It's built as a template: names, dates and the destination are set, and every photo and pending detail has a clearly labelled placeholder until you add it.
 

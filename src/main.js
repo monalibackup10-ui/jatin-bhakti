@@ -134,7 +134,10 @@ function heroFrame(H) {
     : `<div class="hf-backdrop" aria-hidden="true" style="background-image:url('${esc(H.image)}')"></div>`}
   <div class="sky sky-static hf-sky" aria-hidden="true">${[2, 5, 8, 3].map((s, i) => `<div class="cl cl-h${i + 1}">${cloudSVG(s)}</div>`).join('')}</div>
   <div class="hf">
-    <div class="hf-reveal"><img class="hf-img" src="${esc(H.image)}" width="${iw}" height="${ih}" alt="${esc(H.imageAlt || '')}" decoding="async" fetchpriority="high"></div>
+    <div class="hf-reveal"><div class="hf-art">
+      <img class="hf-img" src="${esc(H.image)}" width="${iw}" height="${ih}" alt="${esc(H.imageAlt || '')}" decoding="async" fetchpriority="high">
+      ${(H.sway || []).map((l) => `<img class="hf-sway" src="${esc(l.image)}" alt="" aria-hidden="true" decoding="async" style="--o:${esc(l.origin)}; --a:${Number(l.angle) || 1.5}deg; --d:${Number(l.duration) || 5}s; --dl:${Number(l.delay) || 0}s">`).join('')}
+    </div></div>
     ${H.overlay ? `<img class="hf-overlay" src="${esc(H.overlay.image)}" alt="${esc(H.overlay.alt || '')}" decoding="async" style="left:${esc(H.overlay.left)};width:${esc(H.overlay.width)};bottom:${esc(H.overlay.bottom || '0')}">` : ''}
     <div class="hf-text" style="--t:${esc(t.top || '15%')}; --l:${esc(t.left || '20%')}; --w:${esc(t.width || '52%')}">
       ${plate ? plateText(H) : `${heroNames}

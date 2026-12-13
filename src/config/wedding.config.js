@@ -90,6 +90,16 @@ export const wedding = {
     // Date written under the names on this page (null = the celebration dates below).
     dateText: '3rd February 2027',
     showPlace: false, // the place line under the date
+    // Parts of the artwork that sway softly in the breeze: transparent images the
+    // same size as the artwork, each swinging around its own hanging point
+    // (origin, in % of the artwork) by ± angle degrees. [] for a still picture.
+    sway: [
+      { image: './images/sway-palm-left.webp', origin: '0% 0%', angle: 1.3, duration: 5.6 },
+      { image: './images/sway-palm-right.webp', origin: '100% 0%', angle: 1.1, duration: 6.4, delay: -2 },
+      { image: './images/sway-lamp-top.webp', origin: '17.3% 0%', angle: 2.4, duration: 3.8, delay: -1 },
+      { image: './images/sway-lamp-low.webp', origin: '10.9% 14.3%', angle: 3, duration: 4.3, delay: -2.5 },
+      { image: './images/sway-bell.webp', origin: '95.5% 24.2%', angle: 3, duration: 3.4, delay: -0.6 },
+    ],
     overlay: null, // optional transparent image placed over the artwork: { image, alt, left, width, bottom }
     dream: false, // pastel dreamy wash over the page
   },

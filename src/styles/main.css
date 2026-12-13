@@ -356,6 +356,11 @@ body.is-open .hf-text::before { animation: h-in 2s var(--ease) 1.7s forwards; tr
 .hf-plate .hf-text .hero-names .amp { font-size: 4.2cqh; margin: 0 0.05em; color: #a8772a; }
 .hfp-tag { font-family: var(--f-serif); font-style: italic; font-size: 2.4cqh; color: #3f5a6e; margin: 1.3cqh 0 0.4cqh; letter-spacing: 0.02em; text-shadow: 0 0 10px rgba(255, 248, 230, 0.95); }
 .hfp-div { width: 92%; height: auto; margin: 0.2cqh 0 0.4cqh; }
+/* phones: the monogram sits a little lower, clear of the blossoms, and the rose divider is smaller */
+@media (max-width: 600px) {
+  .hfp-mono { margin-top: 4.6cqh; }
+  .hfp-div { width: 64%; margin-top: 0.6cqh; }
+}
 .hf-plate .hf-text .hero-date { font-size: 2.2cqh; margin-top: 0.2cqh; }
 body.is-open .hf-text .hfp-div { transform-origin: center; animation-name: orn-in; }
 

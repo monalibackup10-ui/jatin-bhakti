@@ -226,7 +226,8 @@ const countdown = `
       <p class="scratch-line">${esc(C.revealLine)}</p>
       <p class="scratch-place">${esc(W.celebration.destination)}</p>
     </div>
-    <canvas aria-hidden="true" data-foil-text="${esc(C.foilText)}"></canvas>
+    <canvas aria-hidden="true" data-foil-text="${esc(C.foilText)}" data-mono="${esc(W.couple.monogram.first)} ✦ ${esc(W.couple.monogram.second)}"></canvas>
+    <span class="scratch-sheen" aria-hidden="true"></span>
   </div>
   <button class="link-btn" id="scratch-reveal" type="button">Reveal without scratching</button>
   <div class="countdown-wrap" id="countdown-wrap" hidden>

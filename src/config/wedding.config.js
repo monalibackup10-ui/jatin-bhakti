@@ -91,6 +91,7 @@ export const wedding = {
     divider: './images/rose-divider.webp', // flower separator between the names and the date
     // Date written under the names on this page (null = the celebration dates below).
     dateText: '3rd February 2027',
+    showDate: false, // the date line under the divider (true to show dateText)
     showPlace: false, // the place line under the date
     // Parts of the artwork that sway softly in the breeze: transparent images the
     // same size as the artwork, each swinging around its own hanging point

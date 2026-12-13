@@ -105,15 +105,17 @@ export const wedding = {
   moments: {
     title: 'Our Moments',
     subtitle: 'The little moments. The lasting memories.',
+    // image: a file in public/photos/; focus: which part stays in the 4:5 frame
+    // (x% y%, optional); alt: a short description for screen readers.
     photos: [
-      { image: null, caption: 'Where it all began' },
-      { image: null, caption: 'A promise to keep' },
-      { image: null, caption: 'The day our adventure began' },
-      { image: null, caption: 'Love in full bloom' },
-      { image: null, caption: 'Laughter, always' },
-      { image: null, caption: 'Just the two of us' },
-      { image: null, caption: 'Our favourite place' },
-      { image: null, caption: 'Forever starts here' },
+      { image: './photos/moment-1.webp', focus: '50% 60%', caption: 'Where it all began', alt: 'Jatin and Bhakti forehead to forehead in a field of tall grass' },
+      { image: './photos/moment-2.webp', focus: '54% 50%', caption: 'Just the two of us', alt: 'Jatin and Bhakti close together in a green forest by a waterfall' },
+      { image: './photos/moment-3.webp', focus: '50% 70%', caption: 'Our favourite place', alt: 'Jatin and Bhakti sitting on a fallen log in front of a waterfall' },
+      { image: './photos/moment-4.webp', focus: '55% 50%', caption: 'Love in full bloom', alt: 'Jatin tucking a flower into Bhakti’s hair in a sunlit forest' },
+      { image: './photos/moment-5.webp', focus: '35% 25%', caption: 'A promise to keep', alt: 'Bhakti smiling over her shoulder at Jatin' },
+      { image: './photos/moment-6.webp', focus: '51% 50%', caption: 'Laughter, always', alt: 'Jatin and Bhakti laughing together on a grassy meadow' },
+      { image: './photos/moment-7.webp', focus: '64% 50%', caption: 'The day our adventure began', alt: 'Jatin and Bhakti in silhouette against warm lights at night' },
+      { image: './photos/moment-8.webp', focus: '55% 70%', caption: 'Forever starts here', alt: 'Jatin and Bhakti embracing on a hillside at sunset' },
     ],
   },
 

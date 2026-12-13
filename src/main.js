@@ -176,7 +176,7 @@ const moments = `
         .map(
           (m, i) => `
         <figure class="polaroid slide" style="--tilt:${[-2, 1.5, -1, 2][i % 4]}deg" aria-label="Photo ${i + 1} of ${W.moments.photos.length}">
-          <div class="pol-img">${photoOrPlaceholder(m.image, m.caption)}</div>
+          <div class="pol-img"${m.focus ? ` style="--focus:${esc(m.focus)}"` : ''}>${photoOrPlaceholder(m.image, m.alt || m.caption)}</div>
           <figcaption>${esc(m.caption)}</figcaption>
         </figure>`,
         )

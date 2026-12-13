@@ -11,7 +11,7 @@ A mobile-first wedding invitation in sky blue, white, royal blue and antique gol
 | 1 | **Sky opening** | A soft blue sky with small, realistic white clouds (`public/images/sky-blue.webp`, also behind the second page). Background music starts on the first tap; a mute button stays in the top-right corner. |
 | 2 | **Hands and monogram** | Shiv's hand (tripundra, rudraksha mala, trishul charm) glides in from the left and Parvati's (mehendi, jasmine bangles, red dupatta) from the right until his fingertip rests on hers, with a soft glow where they meet; jasmine petals drift between them. Meanwhile the gold J&B monogram plays: the ring draws itself, the JB is written in with a gold shimmer, the peacocks, elephant and domes bloom up. Then **"Tap to begin"** drifts in as bold gold letters that float gently. A tap sends out one soft white-and-blue splash, then melts the hands and monogram away into the clouds, which brighten and soften and then fade out in a soft watercolour wash, revealing the invitation page. |
 | 3 | **Invitation artwork** | An animated scene (`public/images/temple-pond.mp4`): as the clouds clear, a white watercolour wash wipes across to reveal a temple tower and pillared temple pond at sunset, with Shiv and Parvati walking hand in hand under blossoming branches. It then eases into a sharpened still of its final frame (`temple-pond.webp`, also shown if a phone will not play the video or prefers reduced motion). The small gold JB monogram, **JATIN & BHAKTI** in spaced gold capitals, the line "As they begin their forever" and a rose flower divider (`rose-divider.webp`) appear one after another (set `hero.showDate: true` to add the date in bold gold, `hero.dateText`). On wide screens the artwork sits on a soft blurred wash of itself. |
-| 4 | **Our Moments** | Swipeable polaroid gallery with captions and an `01 / 08` counter. |
+| 4 | **Our Moments** | Swipeable polaroid gallery of the eight pre-wedding photos (`public/photos/moment-1…8.webp`) with captions and an `01 / 08` counter. |
 | 5 | **Bride / Groom** | "We joyfully invite you…", each side's name and parents, and a blessings line for grandparents. |
 | 6 | **A date to remember** | A blue-and-gold scratch card reveals the date, then a **flip-clock countdown** appears, counting to 24 Feb 2027 in India time. |
 | 7 | **The Celebrations** | One illustrated poster per event (Haldi, Sangeet, Phere, Wedding Ceremony), each showing its date, time and venue, in a swipeable carousel. |
@@ -31,12 +31,13 @@ Everything is in **`src/config/wedding.config.js`**.
 ```js
 moments: {
   photos: [
-    { image: './photos/first-date.jpg', caption: 'Where it all began' },
+    { image: './photos/first-date.jpg', caption: 'Where it all began', alt: 'Short description', focus: '50% 40%' },
     { image: './photos/proposal.jpg',   caption: 'A promise to keep' },
     // add or remove as many as you like
   ],
 },
 ```
+Each photo is shown in a 4:5 frame. `focus` (x% y%) chooses which part of a wider or taller photo stays in view; `alt` describes it for screen readers (the caption is used if it is missing).
 
 Other places that take an image:
 - `family.bride.photo` and `family.groom.photo`: round portraits in the Bride / Groom section.

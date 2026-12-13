@@ -449,7 +449,7 @@ body.is-open .bl-right { animation-name: sway-r; transform-origin: top right; }
 
 /* ───────────── 6 · A date to remember ───────────── */
 .date-sec { background: linear-gradient(180deg, var(--sky-1), #ffffff 50%, var(--sky-1)); text-align: center; }
-.scratch { position: relative; width: min(520px, 100%); aspect-ratio: 16 / 9.5; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 26px 50px -28px rgba(123, 30, 43, 0.45), 0 10px 24px -16px rgba(184, 134, 44, 0.45), 0 0 0 1px rgba(184, 134, 44, 0.35); user-select: none; -webkit-user-select: none; touch-action: none; background: #fffaf0; }
+.scratch { position: relative; width: min(520px, 100%); aspect-ratio: 3 / 2; margin: 0 auto; border-radius: 10px; overflow: hidden; box-shadow: 0 26px 50px -26px rgba(16, 45, 100, 0.6), 0 10px 24px -16px rgba(184, 134, 44, 0.4), 0 0 0 1px rgba(184, 134, 44, 0.45); user-select: none; -webkit-user-select: none; touch-action: none; background: #fffaf0; }
 /* a slow band of light gliding over the card until it is scratched */
 .scratch-sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 246, 220, 0.3) 52%, transparent 65%); background-size: 250% 100%; background-position: 130% 0; animation: card-sheen 5.5s ease-in-out 1s infinite; mix-blend-mode: soft-light; transition: opacity 0.6s; }
 @keyframes card-sheen { 0% { background-position: 130% 0; } 55%, 100% { background-position: -30% 0; } }

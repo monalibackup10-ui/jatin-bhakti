@@ -1,6 +1,6 @@
 // Background music with play/pause control.
-// With no audio file configured, a gentle santoor-and-tanpura style melody
-// (Raag Yaman flavour) is synthesised in the browser: no downloads needed.
+// With no audio file configured, a soft romantic piano ballad over a warm string pad
+// is synthesised in the browser: no downloads needed.
 
 export function initMusic(cfg) {
   const btn = document.getElementById('music-btn');
@@ -110,72 +110,94 @@ function synthEngine(cfg) {
   dry.gain.value = 0.75;
   dry.connect(master);
 
-  const SA = 293.66; // D4
-  const hz = (semi) => SA * Math.pow(2, semi / 12);
+  const D4 = 293.66;
+  const hz = (semi) => D4 * Math.pow(2, semi / 12);
 
-  function pluck(freq, t, dur, vol, bright = 2400) {
-    const o1 = ctx.createOscillator();
-    const o2 = ctx.createOscillator();
+  // soft piano: a sine with a little triangle and a fading octave, quick attack, long decay
+  function piano(freq, t, dur, vol) {
     const g = ctx.createGain();
     const f = ctx.createBiquadFilter();
-    o1.type = 'triangle';
-    o2.type = 'sine';
-    o1.frequency.value = freq;
-    o2.frequency.value = freq * 2.01;
     f.type = 'lowpass';
-    f.frequency.setValueAtTime(bright, t);
-    f.frequency.exponentialRampToValueAtTime(400, t + dur);
+    f.frequency.setValueAtTime(3200, t);
+    f.frequency.exponentialRampToValueAtTime(900, t + dur);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.35);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    const g2 = ctx.createGain();
-    g2.gain.value = 0.25;
-    o1.connect(f);
-    o2.connect(g2).connect(f);
+    const parts = [['sine', 1, 1], ['triangle', 1.002, 0.3], ['sine', 2, 0.14]];
+    for (const [type, mul, amt] of parts) {
+      const o = ctx.createOscillator();
+      const og = ctx.createGain();
+      o.type = type;
+      o.frequency.value = freq * mul;
+      og.gain.value = amt;
+      o.connect(og).connect(f);
+      o.start(t);
+      o.stop(t + dur + 0.05);
+    }
     f.connect(g);
     g.connect(dry);
     g.connect(verb);
-    o1.start(t);
-    o2.start(t);
-    o1.stop(t + dur + 0.05);
-    o2.stop(t + dur + 0.05);
+  }
+  // warm string pad under each chord
+  function pad(semis, t, dur) {
+    const g = ctx.createGain();
+    const f = ctx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.value = 850;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.022, t + dur * 0.35);
+    g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.4);
+    for (const semi of semis) {
+      for (const det of [-4, 4]) {
+        const o = ctx.createOscillator();
+        o.type = 'sawtooth';
+        o.frequency.value = hz(semi - 12);
+        o.detune.value = det;
+        o.connect(f);
+        o.start(t);
+        o.stop(t + dur + 0.5);
+      }
+    }
+    f.connect(g);
+    g.connect(verb);
+    g.connect(dry);
   }
 
-  // Tanpura cycle: Pa, Sa', Sa', Sa (low).
-  const tanpura = [-5, 12, 12, 0].map((s) => s - 12);
-  // Melody phrases in Yaman: semitone offsets from Sa (null = rest), with beat lengths.
-  const phrases = [
-    [[-1, 1], [2, 1], [4, 2], [6, 1], [4, 1], [2, 2], [0, 4]],
-    [[4, 1], [6, 1], [7, 2], [9, 1], [7, 1], [6, 1], [4, 1], [2, 4]],
-    [[7, 1], [9, 1], [11, 1], [12, 3], [11, 1], [9, 1], [7, 4]],
-    [[6, 1], [4, 1], [2, 1], [4, 1], [2, 1], [0, 1], [-1, 2], [0, 4]],
+  // A gentle love-song progression in D major: D, A, Bm, G (semitones from D4).
+  const chords = [[0, 4, 7], [-5, -1, 2], [-3, 2, 6], [-7, -3, 2]];
+  // arpeggio over eight eighth-notes: bass, then the chord rising and falling
+  const arp = (c) => [c[0] - 12, c[0], c[1], c[2], c[0] + 12, c[2], c[1], c[0]];
+  // eight bars of melody, [semitone, eighths]; each bar adds up to 8
+  const melody = [
+    [[16, 3], [14, 1], [12, 4]],
+    [[11, 2], [12, 2], [14, 4]],
+    [[14, 2], [16, 2], [11, 4]],
+    [[12, 3], [11, 1], [7, 4]],
+    [[7, 2], [9, 2], [12, 4]],
+    [[11, 3], [9, 1], [7, 4]],
+    [[9, 2], [11, 2], [14, 4]],
+    [[12, 2], [11, 2], [12, 4]],
   ];
-  const beat = 0.42;
-  let nextT = 0;
-  let tanIdx = 0;
-  let tanT = 0;
-  let phraseIdx = 0;
-  let noteIdx = 0;
+  const eighth = 0.36;
+  const bar = eighth * 8;
+  let nextT = 0; // start of the next bar to schedule
+  let barIdx = 0;
   let timer = null;
 
   function schedule() {
-    const ahead = ctx.currentTime + 0.6;
-    while (tanT < ahead) {
-      pluck(hz(tanpura[tanIdx % 4]), tanT, 3.2, 0.05, 1200);
-      tanT += beat * 2;
-      tanIdx++;
-    }
+    const ahead = ctx.currentTime + 1.2;
     while (nextT < ahead) {
-      const ph = phrases[phraseIdx % phrases.length];
-      const [semi, beats] = ph[noteIdx];
-      if (semi !== null) pluck(hz(semi), nextT, Math.min(2.4, beats * beat * 2.2), 0.12);
-      nextT += beats * beat;
-      noteIdx++;
-      if (noteIdx >= ph.length) {
-        noteIdx = 0;
-        phraseIdx++;
-        nextT += beat * 2;
+      const c = chords[barIdx % 4];
+      pad(c, nextT, bar);
+      arp(c).forEach((semi, i) => piano(hz(semi - 12), nextT + i * eighth, 2.6, i === 0 ? 0.07 : 0.045));
+      let t = nextT;
+      for (const [semi, n] of melody[barIdx % melody.length]) {
+        piano(hz(semi), t, Math.min(3.2, n * eighth + 1.4), 0.11);
+        t += n * eighth;
       }
+      nextT += bar;
+      barIdx++;
     }
   }
 
@@ -184,7 +206,6 @@ function synthEngine(cfg) {
       await ctx.resume();
       const now = ctx.currentTime;
       if (nextT < now) nextT = now + 0.1;
-      if (tanT < now) tanT = now + 0.05;
       master.gain.cancelScheduledValues(now);
       master.gain.setTargetAtTime(cfg.volume ?? 0.5, now, 0.6);
       clearInterval(timer);

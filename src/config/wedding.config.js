@@ -143,12 +143,12 @@ export const wedding = {
   /* 6 · A DATE TO REMEMBER: scratch card + flip countdown */
   countdown: {
     title: 'A date to remember',
-    hint: 'Tap the envelope to open it.',
+    hint: 'Scratch the card to reveal our special day.',
     // 'envelope': a sealed watercolour envelope that opens when tapped and a letter with the date
-    // pops up (pictures: public/images/env-*.webp). 'scratch': a pearl card you scratch instead.
-    style: 'envelope',
+    // pops up (pictures: public/images/env-*.webp). 'scratch': a royal-blue card with gold flourishes you scratch.
+    style: 'scratch',
     openText: 'Open me', // written on the envelope
-    foilText: 'A little secret awaits', // written on the scratch card
+    foilText: 'Scratch Here', // written on the scratch card
     revealTitle: 'Wedding Date',
     revealLine: 'Our forever begins',
     timerTitle: 'Countdown to Forever',

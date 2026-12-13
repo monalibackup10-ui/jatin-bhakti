@@ -11,8 +11,6 @@ export function initScratch({ onReveal } = {}) {
   let moves = 0;
   let dpr = 1;
 
-  // Blush-and-peach pearl card: gold double border, an arched window like the photo
-  // cards, blossom branches in the corners, gold flecks, maroon script and gold capitals.
   function paintFoil() {
     const rect = card.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -25,122 +23,121 @@ export function initScratch({ onReveal } = {}) {
     ctx.globalCompositeOperation = 'source-over';
     ctx.setLineDash([]);
 
-    // pearl base: blush → peach → rose-lilac, with a soft glow in the middle
-    const g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, '#f6d3d6');
-    g.addColorStop(0.45, '#fbe4d2');
-    g.addColorStop(1, '#efd3e6');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-    const glow = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w * 0.6);
-    glow.addColorStop(0, 'rgba(255,252,245,0.85)');
-    glow.addColorStop(1, 'rgba(255,252,245,0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, w, h);
-    // iridescent sheen bands
-    const sheen = ctx.createLinearGradient(0, h, w, 0);
-    sheen.addColorStop(0.2, 'rgba(255,255,255,0)');
-    sheen.addColorStop(0.32, 'rgba(255,255,255,0.35)');
-    sheen.addColorStop(0.4, 'rgba(214,226,255,0.18)');
-    sheen.addColorStop(0.5, 'rgba(255,255,255,0)');
-    sheen.addColorStop(0.7, 'rgba(255,236,214,0.25)');
-    sheen.addColorStop(0.8, 'rgba(255,255,255,0)');
-    ctx.fillStyle = sheen;
-    ctx.fillRect(0, 0, w, h);
-    // paper grain and gold flecks
-    for (let i = 0; i < (w * h) / 60; i++) {
-      ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.25})`;
-      ctx.fillRect(Math.random() * w, Math.random() * h, 1.2, 1.2);
-    }
-    for (let i = 0; i < (w * h) / 900; i++) {
-      ctx.fillStyle = `rgba(${200 + Math.random() * 40},${155 + Math.random() * 40},${70 + Math.random() * 30},${0.35 + Math.random() * 0.5})`;
-      ctx.beginPath(); ctx.arc(Math.random() * w, Math.random() * h, 0.5 + Math.random() * 1.1, 0, Math.PI * 2); ctx.fill();
-    }
-
+    // Royal blue card with gold corner flourishes, a gold lotus and "Scratch Here" in cream.
     const gold = ctx.createLinearGradient(0, 0, w, h);
-    gold.addColorStop(0, '#a8792a'); gold.addColorStop(0.35, '#f0d48a'); gold.addColorStop(0.6, '#b8862c'); gold.addColorStop(1, '#e8c56d');
-    const rr = (x, y, ww, hh, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, ww, hh, r) : ctx.rect(x, y, ww, hh); };
-    // gold double border
-    ctx.strokeStyle = gold;
-    ctx.lineWidth = 1.8; rr(10, 10, w - 20, h - 20, 12); ctx.stroke();
-    ctx.lineWidth = 0.8; rr(16, 16, w - 32, h - 32, 9); ctx.stroke();
+    gold.addColorStop(0, '#c99a45'); gold.addColorStop(0.3, '#f4dc98'); gold.addColorStop(0.55, '#d4a752'); gold.addColorStop(0.8, '#f1d48a'); gold.addColorStop(1, '#c39236');
+    ctx.fillStyle = '#163a73';
+    ctx.fillRect(0, 0, w, h);
+    // thin cream rule near the edge
+    const e = Math.max(8, 14 * u);
+    ctx.strokeStyle = 'rgba(246, 228, 180, 0.85)'; ctx.lineWidth = 1;
+    ctx.strokeRect(e, e, w - 2 * e, h - 2 * e);
+    // inner panel: a soft glow in the middle
+    const m = Math.max(16, 30 * u);
+    const pw = w - 2 * m, ph = h - 2 * m;
+    const glow = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.max(pw, ph) * 0.62);
+    glow.addColorStop(0, '#4a8ad6'); glow.addColorStop(0.55, '#2c66b3'); glow.addColorStop(1, '#1b4589');
+    ctx.fillStyle = glow;
+    ctx.fillRect(m, m, pw, ph);
+    // faint grain
+    for (let i = 0; i < (w * h) / 90; i++) {
+      ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.07})`;
+      ctx.fillRect(m + Math.random() * pw, m + Math.random() * ph, 1, 1);
+    }
 
-    // arched window in the middle
-    const aw = Math.min(w * 0.56, h * 0.95);
-    const ax = (w - aw) / 2;
-    const top = h * 0.11;
-    const bottom = h * 0.89;
-    const arch = (inset) => {
-      const x0 = ax + inset, x1 = ax + aw - inset, r = (x1 - x0) / 2;
+    // one corner flourish, drawn for the top-left corner and mirrored into the others
+    const S = Math.min(pw, ph) * 0.44; // flourish size
+    const drop = (x, y, len, ang, wid = 0.36) => {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(len * 0.35, -len * wid, len * 0.8, -len * wid * 0.5, len, 0);
+      ctx.bezierCurveTo(len * 0.8, len * wid * 0.5, len * 0.35, len * wid, 0, 0);
+      ctx.fill(); ctx.restore();
+    };
+    const spiral = (cx, cy, R, start, turns, dir) => {
       ctx.beginPath();
-      ctx.moveTo(x0, bottom - inset);
-      ctx.lineTo(x0, top + r * 0.62 + inset);
-      ctx.ellipse(x0 + r, top + r * 0.62 + inset, r, r * 0.62, 0, Math.PI, 0);
-      ctx.lineTo(x1, bottom - inset);
-      ctx.closePath();
-    };
-    arch(0);
-    ctx.fillStyle = 'rgba(255,250,240,0.72)';
-    ctx.fill();
-    ctx.lineWidth = 1.6; ctx.strokeStyle = gold; ctx.stroke();
-    arch(5 * u); ctx.lineWidth = 0.7; ctx.stroke();
-
-    // blossom branches
-    const flower = (x, y, r, col) => {
-      ctx.fillStyle = col;
-      for (let k = 0; k < 5; k++) {
-        const t = (k / 5) * Math.PI * 2 - Math.PI / 2;
-        ctx.beginPath(); ctx.ellipse(x + Math.cos(t) * r * 0.62, y + Math.sin(t) * r * 0.62, r * 0.55, r * 0.42, t, 0, Math.PI * 2); ctx.fill();
+      const n = 60;
+      for (let i = 0; i <= n; i++) {
+        const t = (i / n) * turns * Math.PI * 2;
+        const r = R * (1 - (i / n) * 0.82);
+        const a = start + dir * t;
+        const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
       }
-      ctx.fillStyle = '#f7d77e'; ctx.beginPath(); ctx.arc(x, y, r * 0.24, 0, Math.PI * 2); ctx.fill();
+      ctx.stroke();
     };
-    const leaf = (x, y, r, rot) => {
-      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-      ctx.fillStyle = 'rgba(122,160,98,0.9)'; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.38, 0, 0, Math.PI * 2); ctx.fill();
+    const dots = (pts) => pts.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); });
+    const flourishHalf = () => {
+      // edge rule with a finial
+      ctx.lineWidth = Math.max(1, 1.4 * u);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(S * 0.92, 0); ctx.stroke();
+      drop(S * 0.92, 0, S * 0.1, 0, 0.3); drop(S * 0.84, 0, S * 0.07, -0.9, 0.3);
+      // main sweeping curl ending in a spiral
+      ctx.lineWidth = Math.max(1.6, 2.6 * u);
+      ctx.beginPath(); ctx.moveTo(S * 0.06, S * 0.06);
+      ctx.bezierCurveTo(S * 0.3, S * 0.02, S * 0.55, S * 0.12, S * 0.64, S * 0.3);
+      ctx.stroke();
+      spiral(S * 0.58, S * 0.38, S * 0.1, -0.6, 0.85, 1);
+      // a smaller inner curl
+      ctx.lineWidth = Math.max(1.2, 1.8 * u);
+      ctx.beginPath(); ctx.moveTo(S * 0.12, S * 0.1);
+      ctx.bezierCurveTo(S * 0.28, S * 0.14, S * 0.36, S * 0.22, S * 0.36, S * 0.34);
+      ctx.stroke();
+      spiral(S * 0.31, S * 0.37, S * 0.06, -0.3, 0.9, 1);
+      // leaves along the curls
+      drop(S * 0.26, S * 0.06, S * 0.13, -0.5); drop(S * 0.42, S * 0.1, S * 0.13, -0.25);
+      drop(S * 0.52, S * 0.17, S * 0.11, 0.25); drop(S * 0.7, S * 0.24, S * 0.12, -0.15);
+      drop(S * 0.72, S * 0.44, S * 0.1, 0.55); drop(S * 0.2, S * 0.17, S * 0.09, 0.85);
+      // pearl dots
+      dots([[S * 0.36, S * 0.03, 1.6 * u + 0.6], [S * 0.46, S * 0.04, 1.4 * u + 0.6], [S * 0.55, S * 0.07, 1.3 * u + 0.5], [S * 0.62, S * 0.12, 1.2 * u + 0.5],
+            [S * 0.44, S * 0.26, 1.3 * u + 0.5], [S * 0.48, S * 0.32, 1.2 * u + 0.5], [S * 0.5, S * 0.39, 1.1 * u + 0.5]]);
+    };
+    const corner = (ox, oy, sx, sy) => {
+      ctx.save(); ctx.translate(ox, oy); ctx.scale(sx, sy);
+      ctx.strokeStyle = gold; ctx.fillStyle = gold; ctx.lineCap = 'round';
+      flourishHalf();
+      ctx.save(); ctx.transform(0, 1, 1, 0, 0, 0); flourishHalf(); ctx.restore(); // mirrored across the diagonal
+      drop(S * 0.03, S * 0.03, S * 0.16, Math.PI / 4, 0.42);
       ctx.restore();
     };
-    const branch = (sx, sy, flip, scale) => {
-      ctx.save(); ctx.translate(sx, sy); ctx.scale(flip * scale * u, scale * u);
-      ctx.strokeStyle = '#8a5a44'; ctx.lineCap = 'round';
-      ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(40, 8, 80, 4, 128, 30); ctx.stroke();
-      ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(60, 7); ctx.bezierCurveTo(70, 26, 76, 40, 72, 58); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(100, 16); ctx.bezierCurveTo(112, 2, 126, -2, 140, 4); ctx.stroke();
-      [[18, 6, 9], [44, 10, 11], [70, 58, 9], [88, 12, 12], [116, 26, 10], [140, 6, 8], [62, 30, 8], [132, 38, 7]].forEach(([x, y, r], i) =>
-        flower(x, y, r, i % 3 === 0 ? '#f3a9bd' : i % 3 === 1 ? '#f8c6d2' : '#eb93ab'));
-      [[30, 16, 8, 0.6], [78, 40, 7, -0.8], [104, 34, 8, 0.9], [126, 14, 7, -0.4]].forEach(([x, y, r, t]) => leaf(x, y, r, t));
-      [[150, 30], [52, 46], [96, -2]].forEach(([x, y]) => { ctx.fillStyle = '#e9849f'; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill(); });
-      ctx.restore();
-    };
-    branch(14, 18, 1, 1);
-    branch(w - 14, 18, -1, 1);
-    branch(14, h - 30, 1, 0.55);
-    branch(w - 14, h - 30, -1, 0.55);
+    const ci = m + Math.max(6, 10 * u);
+    corner(ci, ci, 1, 1); corner(w - ci, ci, -1, 1); corner(ci, h - ci, 1, -1); corner(w - ci, h - ci, -1, -1);
 
-    // words inside the arch
+    // gold lotus above the words
+    const cx = w / 2;
+    const lx = cx, ly = h * 0.44, L = Math.min(w, h) * 0.22;
+    const petal = (ang, len, wid) => {
+      ctx.save(); ctx.translate(lx, ly); ctx.rotate(ang);
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(wid, -len * 0.3, wid * 0.8, -len * 0.8, 0, -len);
+      ctx.bezierCurveTo(-wid * 0.8, -len * 0.8, -wid, -len * 0.3, 0, 0);
+      ctx.fillStyle = gold; ctx.fill();
+      ctx.lineWidth = Math.max(1, 1.5 * u); ctx.strokeStyle = '#2a5ea8'; ctx.stroke();
+      // inner vein cut-out
+      ctx.beginPath(); ctx.moveTo(0, -len * 0.18);
+      ctx.bezierCurveTo(wid * 0.42, -len * 0.38, wid * 0.36, -len * 0.7, 0, -len * 0.82);
+      ctx.bezierCurveTo(-wid * 0.36, -len * 0.7, -wid * 0.42, -len * 0.38, 0, -len * 0.18);
+      ctx.fillStyle = '#2c66b3'; ctx.fill();
+      ctx.restore();
+    };
+    petal(-1.25, L * 0.7, L * 0.2); petal(1.25, L * 0.7, L * 0.2);
+    petal(-0.62, L * 0.86, L * 0.24); petal(0.62, L * 0.86, L * 0.24);
+    petal(0, L, L * 0.28);
+    ctx.fillStyle = gold;
+    ctx.beginPath(); ctx.ellipse(lx, ly + 1, L * 0.5, L * 0.07, 0, 0, Math.PI * 2); ctx.fill();
+
+    // the words
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const cx = w / 2;
-    ctx.fillStyle = gold;
-    ctx.font = `600 ${Math.max(11, 15 * u)}px Cinzel, serif`;
-    ctx.fillText(canvas.dataset.mono || '', cx, h * 0.3);
-    ctx.fillStyle = '#7b1e2b';
-    ctx.font = `${Math.max(24, 44 * u)}px "Great Vibes", cursive`;
-    const words = (canvas.dataset.foilText || 'A little secret awaits').split(' ');
-    const mid = Math.ceil(words.length / 2);
-    ctx.fillText(words.slice(0, mid).join(' '), cx, h * 0.45);
-    ctx.fillText(words.slice(mid).join(' '), cx, h * 0.45 + Math.max(24, 40 * u));
-    // gold divider with a diamond
-    const dy = h * 0.71;
-    const dl = aw * 0.32;
-    const line = ctx.createLinearGradient(cx - dl, 0, cx + dl, 0);
-    line.addColorStop(0, 'rgba(184,134,44,0)'); line.addColorStop(0.35, '#b8862c'); line.addColorStop(0.65, '#b8862c'); line.addColorStop(1, 'rgba(184,134,44,0)');
-    ctx.strokeStyle = line; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(cx - dl, dy); ctx.lineTo(cx - 8, dy); ctx.moveTo(cx + 8, dy); ctx.lineTo(cx + dl, dy); ctx.stroke();
-    ctx.fillStyle = gold; ctx.save(); ctx.translate(cx, dy); ctx.rotate(Math.PI / 4); ctx.fillRect(-3.2, -3.2, 6.4, 6.4); ctx.restore();
-    ctx.fillStyle = '#a8792a';
-    ctx.font = `600 ${Math.max(9, 12 * u)}px Cinzel, serif`;
-    if ('letterSpacing' in ctx) ctx.letterSpacing = `${3 * u}px`;
-    ctx.fillText('SCRATCH TO REVEAL', cx, h * 0.8);
+    ctx.shadowColor = 'rgba(10, 30, 70, 0.45)'; ctx.shadowBlur = 8 * u; ctx.shadowOffsetY = 1;
+    ctx.fillStyle = '#fbf1d6';
+    ctx.font = `500 ${Math.max(30, 54 * u)}px "Cormorant Garamond", serif`;
+    ctx.fillText(canvas.dataset.foilText || 'Scratch Here', cx, h * 0.6);
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#f0d48a';
+    ctx.font = `600 ${Math.max(8, 10 * u)}px Cinzel, serif`;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = `${2.6 * u}px`;
+    ctx.fillText('TO REVEAL THE DATE', cx, h * 0.71);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   }
 

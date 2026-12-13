@@ -194,17 +194,69 @@ export function treeSVG() {
 }
 
 /** Small gold floral ornament used above section titles. */
+// pointed leaf with a midrib, from (x,y) pointing at deg
+const oLeaf = (x, y, len, deg, fill, w = 0.32, vein = 'rgba(255,255,255,.35)') =>
+  `<g transform="translate(${r2(x)} ${r2(y)}) rotate(${r2(deg)})"><path d="M0 0 C ${r2(len * 0.3)} ${r2(-len * w)}, ${r2(len * 0.72)} ${r2(-len * w * 0.9)}, ${len} 0 C ${r2(len * 0.72)} ${r2(len * w * 0.9)}, ${r2(len * 0.3)} ${r2(len * w)}, 0 0Z" fill="${fill}"/><path d="M${r2(len * 0.08)} 0 L${r2(len * 0.9)} 0" stroke="${vein}" stroke-width=".7"/></g>`;
+const oStem = (d, c = '#6f7f78') => `<path d="${d}" stroke="${c}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+function oBlossom(x, y, s, fill = '#f3c9bd', edge = '#e3a594') {
+  let p = '';
+  for (let i = 0; i < 5; i++) {
+    const a = (i * 72 - 90) * Math.PI / 180, px = x + Math.cos(a) * s * 0.5, py = y + Math.sin(a) * s * 0.5;
+    p += `<ellipse cx="${r2(px)}" cy="${r2(py)}" rx="${r2(s * 0.46)}" ry="${r2(s * 0.38)}" transform="rotate(${i * 72} ${r2(px)} ${r2(py)})"/>`;
+  }
+  return `<g><g fill="${fill}" stroke="${edge}" stroke-width=".5">${p}</g><circle cx="${r2(x)}" cy="${r2(y)}" r="${r2(s * 0.2)}" fill="#e7b85c"/></g>`;
+}
+function oRose(cx, cy, R) {
+  let s = '';
+  const ring = (n, dist, rad, off, fill, stroke, sy = 0.86) => {
+    for (let i = 0; i < n; i++) {
+      const t = ((i * 360) / n + off) * Math.PI / 180;
+      const px = cx + Math.cos(t) * R * dist, py = cy + Math.sin(t) * R * dist * sy;
+      s += `<circle cx="${r2(px)}" cy="${r2(py)}" r="${r2(R * rad)}" fill="${fill}" stroke="${stroke}" stroke-width=".7"/>`;
+    }
+  };
+  ring(8, 0.6, 0.44, 10, 'url(#orn-rose-o)', '#1c2a4d');
+  ring(6, 0.36, 0.38, 35, 'url(#orn-rose-m)', '#22335d');
+  ring(5, 0.17, 0.3, 0, 'url(#orn-rose-i)', '#25375f');
+  s += `<circle cx="${cx}" cy="${r2(cy - R * 0.02)}" r="${r2(R * 0.2)}" fill="#22325a"/>`;
+  // curled petal edges in the heart of the rose
+  const arc = (dx1, dy1, dx2, dy2, h, c, w) => `<path d="M${r2(cx + R * dx1)} ${r2(cy + R * dy1)} Q ${r2(cx + R * (dx1 + dx2) / 2)} ${r2(cy + R * (Math.min(dy1, dy2) - h))} ${r2(cx + R * dx2)} ${r2(cy + R * dy2)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  s += arc(-0.2, 0.06, 0.2, 0.04, 0.26, '#8ea4cf', 1.1) + arc(-0.1, 0.1, 0.12, 0.08, 0.16, '#7d95c4', 1) + arc(-0.3, 0.2, 0.32, 0.18, 0.12, 'rgba(160,182,222,.55)', 0.9);
+  // rims of the outer petals catching the light
+  s += arc(-0.78, -0.12, 0.05, -0.8, 0.12, 'rgba(176,196,232,.55)', 1) + arc(0.12, -0.8, 0.8, -0.1, 0.1, 'rgba(176,196,232,.45)', 1);
+  return s;
+}
+/** Section separator: a watercolour spray with a navy rose, blush blossoms and leaves. */
 export function ornamentSVG(className = 'ornament') {
-  return `<svg class="${className}" viewBox="0 0 160 60" aria-hidden="true" focusable="false">
-    <g filter="url(#wc-edge)">
-      <path d="M80 44 C 60 44, 44 36, 18 40 M80 44 C 100 44, 116 36, 142 40" stroke="url(#g-gold)" stroke-width="1.6" fill="none"/>
-      <path d="M18 40 c -6 -1, -10 -6, -6 -10 M142 40 c 6 -1, 10 -6, 6 -10" stroke="url(#g-gold)" stroke-width="1.4" fill="none"/>
-      ${leaf(52, 40, 14, -160, '#a7c08f')}${leaf(108, 40, 14, -20, '#a7c08f')}${leaf(62, 34, 12, -130)}${leaf(98, 34, 12, -50)}
-      ${flower(64, 38, 11, '#fbe1e7')}${flower(96, 38, 11, '#fbe1e7')}
-      ${flower(80, 30, 15, '#f2a7b8')}
-      <path d="M80 6 l 4 8 -4 6 -4 -6Z" fill="url(#g-gold)"/>
-    </g>
-  </svg>`;
+  const cx = 160, cy = 44;
+  const half = (m) => { // one side; m = 1 right, -1 left
+    const X = (x) => cx + m * x, A = (a) => (m === 1 ? a : 180 - a);
+    let g = oStem(`M${X(8)} ${cy + 1} C ${X(50)} ${cy - 3}, ${X(96)} ${cy + 3}, ${X(150)} ${cy - 1}`);
+    // [distance from centre, offset from stem, length, angle (0 = outward), colour, width]
+    const L = [
+      [142, -1, 18, -10, '#4a5772'], [140, 1, 16, 16, '#5b6883'], [130, -2, 20, -32, '#66728d'], [128, 2, 19, 34, '#56637e'],
+      [114, -3, 22, -44, '#7fa79a'], [112, 3, 21, 46, '#e8bca9', .34], [100, -3, 24, -58, '#e3b19d', .34], [98, 3, 22, 56, '#5f8f84'],
+      [84, -4, 26, -66, '#4e5b77'], [82, 4, 25, 64, '#6e9a8e'], [66, -4, 28, -74, '#e6b6a3', .34], [64, 4, 27, 70, '#4a5772'],
+      [50, -3, 28, -82, '#5f8f84'], [48, 4, 28, 80, '#ebc2b0', .34], [34, -3, 28, -94, '#e2ab96', .34], [32, 3, 26, 96, '#3f4b66'],
+    ];
+    for (const [d, o, len, a, c, w] of L) g += oLeaf(X(d), cy + o, len, A(a * 0.62), c, w || 0.3);
+    g += oBlossom(X(76), cy - 9, 10) + oBlossom(X(90), cy + 8, 9.5, '#f6d6cb') + oBlossom(X(62), cy + 10, 8, '#f6d6cb') + oBlossom(X(104), cy - 7, 7.5) + oBlossom(X(118), cy + 6, 6, '#f6d6cb');
+    g += `<circle cx="${X(126)}" cy="${cy - 9}" r="2.3" fill="#eebfae"/><circle cx="${X(132)}" cy="${cy + 8}" r="1.9" fill="#eebfae"/><circle cx="${X(96)}" cy="${cy - 18}" r="1.8" fill="#eebfae"/>`;
+    return g;
+  };
+  return `<svg class="${className}" viewBox="0 0 320 88" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="orn-rose-o" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#5a74a8"/><stop offset=".6" stop-color="#34497a"/><stop offset="1" stop-color="#1f2f55"/></radialGradient>
+    <radialGradient id="orn-rose-m" cx="50%" cy="25%" r="75%"><stop offset="0" stop-color="#7189bb"/><stop offset="1" stop-color="#2b3e6b"/></radialGradient>
+    <radialGradient id="orn-rose-i" cx="50%" cy="20%" r="80%"><stop offset="0" stop-color="#6880b3"/><stop offset="1" stop-color="#26385f"/></radialGradient>
+    <filter id="orn-wc" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale=".9"/></filter>
+  </defs>
+  <g filter="url(#orn-wc)">
+  <g opacity=".93">${half(1)}${half(-1)}</g>
+  ${oLeaf(cx - 8, cy - 16, 22, -116, '#e9bba8', .34)}${oLeaf(cx + 8, cy - 16, 22, -64, '#e9bba8', .34)}${oLeaf(cx - 2, cy - 20, 18, -96, '#5f8f84')}${oLeaf(cx - 6, cy + 18, 22, 114, '#3f4b66')}${oLeaf(cx + 6, cy + 18, 22, 66, '#4b5873')}${oLeaf(cx, cy + 20, 18, 92, '#56637e')}
+  ${oRose(cx, cy, 25)}
+  </g>
+</svg>`;
 }
 
 /** Fluffy watercolour cloud. */

@@ -65,7 +65,7 @@ countdown: { date: '2027-02-03', time: '12:30' },   // exact ceremony time
 The **Explore Venue** button stays disabled ("Map link coming soon") until `venue.mapsUrl` is set to a real Google Maps link.
 
 ### Music
-By default, a gentle santoor-and-tanpura style melody is generated in the browser. To use your own song, put an MP3 in `public/music/` and set `music: { src: './music/song.mp3' }`. Browsers only allow sound after a guest's first tap, so music begins on that first touch. The mute button turns it off and on.
+The site plays *Vela Milan Ni* (`public/music/vela-milan-ni.mp3`, set in `music.src`). With `src: null`, a gentle santoor-and-tanpura style melody is generated in the browser instead. To use your own song, put an MP3 in `public/music/` and set `music: { src: './music/song.mp3' }`. Browsers only allow sound after a guest's first tap, so music begins on that first touch. The mute button turns it off and on.
 
 ### Wishes
 By default, each guest's wishes are saved only in their own browser. To collect everyone's wishes in one place, set `wishes.endpoint` to a form backend that accepts a JSON POST of `{ name, message, createdAt }` and returns a JSON list on GET, for example a Google Apps Script web app or Formspree.

@@ -19,13 +19,14 @@ export function initMusic(cfg) {
 
   async function start() {
     if (muted || playing) return;
+    playing = true; // show it as on at once: a song file can take a moment to start
+    setUI();
     try {
       await getEngine().play();
-      playing = true;
     } catch {
       playing = false; // blocked until the next tap
+      setUI();
     }
-    setUI();
   }
   function stop() {
     engine?.pause();
@@ -48,8 +49,9 @@ export function initMusic(cfg) {
   // Browsers only allow sound after a guest interacts: start on the first touch/click/key.
   const firstGesture = (e) => {
     if (btn && btn.contains(e.target)) return;
-    start();
-    if (playing) ['pointerdown', 'keydown', 'touchend'].forEach((t) => window.removeEventListener(t, firstGesture, true));
+    start().then(() => {
+      if (playing) ['pointerdown', 'keydown', 'touchend'].forEach((t) => window.removeEventListener(t, firstGesture, true));
+    });
   };
   ['pointerdown', 'keydown', 'touchend'].forEach((t) => window.addEventListener(t, firstGesture, true));
 

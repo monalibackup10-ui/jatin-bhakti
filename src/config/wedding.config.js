@@ -247,7 +247,7 @@ export const wedding = {
   /* MUSIC: src null = a gentle melody generated in the browser.
      Your own track: put it in public/music/ and set src: './music/song.mp3'. */
   music: {
-    src: null,
+    src: './music/vela-milan-ni.mp3', // Vela Milan Ni (Jigardan Gadhavi, Yati Upadhyay)
     volume: 0.5,
   },
 

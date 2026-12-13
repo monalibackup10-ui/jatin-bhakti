@@ -18,13 +18,13 @@ import { monogramLayers } from './art/monogram-layers.js';
 import { monogramGold } from './art/monogram-gold.js';
 import { leafStripSVG, sareeDrapeSVG } from './art/drapes.js';
 import { heroSceneSVG, blossomSVG, treeSVG, ornamentSVG, cloudSVG } from './art/hero.js';
-import { eventArt } from './art/scenes.js';
 
 import { initOpening } from './features/opening.js';
 import { initPetals } from './features/petals.js';
 import { initReveal } from './features/reveal.js';
 import { initCarousel } from './features/carousel.js';
 import { initScratch } from './features/scratch.js';
+import { initFunctionCards } from './features/functions.js';
 import { initFlipCountdown } from './features/countdown.js';
 import { initWishes } from './features/wishes.js';
 import { initMusic } from './features/music.js';
@@ -33,6 +33,7 @@ const W = wedding;
 const P = W.placeholders;
 const names = W.couple.displayOrder.map((k) => W.couple[k].firstName);
 const range = formatRange(W.celebration.startDate, W.celebration.endDate);
+const weddingDay = formatDate(W.countdown.date); // the wedding day itself
 
 /** A confirmed value, or a clearly labelled "to be announced" placeholder. */
 const field = (value, placeholder, cls = '') =>
@@ -141,7 +142,7 @@ function heroFrame(H) {
     <div class="hf-text" style="--t:${esc(t.top || '15%')}; --l:${esc(t.left || '20%')}; --w:${esc(t.width || '52%')}">
       ${plate ? plateText(H) : `${heroNames}
       ${ornamentSVG('hf-orn h-in')}`}
-      ${H.showDate === false ? '' : `<p class="hero-date h-in" style="--i:5">${esc((H.dateText || range).toUpperCase())}</p>`}
+      ${H.showDate === false ? '' : `<p class="hero-date h-in" style="--i:5">${esc((H.dateText || weddingDay).toUpperCase())}</p>`}
       ${H.showPlace === false ? '' : `<p class="hero-place h-in" style="--i:6">${esc(W.celebration.destination.toUpperCase())}</p>`}
     </div>
   </div>
@@ -158,7 +159,7 @@ const heroScene = () => `
   ${blossomSVG({ className: 'blossom bl-right', seed: 11 })}
   <div class="hero-text">
     ${heroNames}
-    <p class="hero-date h-in" style="--i:4">${esc(range.toUpperCase())}</p>
+    <p class="hero-date h-in" style="--i:4">${esc(weddingDay.toUpperCase())}</p>
     <p class="hero-place h-in" style="--i:5">${esc(W.celebration.destination.toUpperCase())}</p>
   </div>
   <div class="hero-art h-in" style="--i:3">${heroSceneSVG()}</div>
@@ -264,22 +265,30 @@ const countdown = `
 </section>`;
 
 /* ───────────── 7 · THE CELEBRATIONS ───────────── */
+// A portrait function card: the event's animated invitation clip, or (without one) the same
+// layout drawn over a picture. Venue and directions sit under it.
 const eventCard = (e, i) => {
   const p = dateParts(e.date);
-  const art = e.image ? `<img src="${esc(e.image)}" alt="${esc(e.name)}" loading="lazy" draggable="false">` : eventArt[e.id] ? eventArt[e.id]() : '';
+  const time = e.time ? `${formatTime(e.time)}${e.onwards ? ' onwards' : ''}` : null;
+  const media = e.video
+    ? `<video class="fn-video" src="${esc(e.video)}"${e.poster ? ` poster="${esc(e.poster)}"` : ''} muted playsinline preload="none" aria-hidden="true"></video>
+      <button class="fn-replay" type="button" aria-label="Play the ${esc(e.name)} invitation again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>`
+    : `${e.image ? `<img class="fn-bg" src="${esc(e.image)}" alt="" loading="lazy" draggable="false">` : ''}
+      <div class="fn-text" aria-hidden="true">
+        <p class="fn-name">${esc(e.name)}</p>
+        <span class="fn-rule"></span>
+        <p class="fn-day">${esc(p.weekday)}</p>
+        <p class="fn-date">${esc(formatDate(e.date))}</p>
+        ${time ? `<p class="fn-time">${esc(time)}</p>` : ''}
+      </div>`;
   return `
-  <article class="poster slide theme-${esc(e.id)}" aria-label="${esc(e.name)}, ${i + 1} of ${W.events.length}">
-    <div class="poster-art">${art}</div>
-    <div class="poster-body">
-      <p class="poster-day">${esc(p.weekday)}</p>
-      <h3 class="poster-name">${esc(e.name)}</h3>
-      <p class="poster-date">${esc(formatDate(e.date).toUpperCase())}</p>
-      <dl class="poster-meta">
-        <div><dt>Time</dt><dd>${field(formatTime(e.time), P.time)}</dd></div>
-        <div><dt>Venue</dt><dd>${field(e.venue.name, P.venue)}${e.venue.address ? `<br><small>${esc(e.venue.address)}</small>` : ''}</dd></div>
-        ${e.dressCode ? `<div><dt>Dress</dt><dd>${esc(e.dressCode)}</dd></div>` : ''}
-      </dl>
-      <p class="poster-blurb">${esc(e.blurb)}</p>
+  <article class="fn-card slide" aria-label="${esc(e.name)}, ${i + 1} of ${W.events.length}">
+    <div class="fn-frame${e.video ? '' : ' fn-drawn'}">${media}</div>
+    <div class="fn-info">
+      <h3 class="sr-only">${esc(e.name)}</h3>
+      <p class="sr-only">${esc(p.weekday)}, ${esc(formatDate(e.date))}${time ? `, ${esc(time)}` : ''}</p>
+      <p class="fn-venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${field(e.venue.name, P.venue)}</p>
+      ${e.dressCode ? `<p class="fn-dress">${esc(e.dressCode)}</p>` : ''}
       ${isSafeUrl(e.venue.mapsUrl) ? `<a class="poster-map" href="${esc(e.venue.mapsUrl)}" target="_blank" rel="noopener noreferrer">Directions →</a>` : ''}
     </div>
   </article>`;
@@ -347,7 +356,7 @@ const thanks = `
   <p class="eyebrow">${esc(T.signoff)}</p>
   <p class="thanks-fam">${field(W.family.bride.familyName, P.brideFamily)} <span class="amp">&amp;</span> ${field(W.family.groom.familyName, P.groomFamily)}</p>
   <div class="thanks-mono">${monogramSVG()}</div>
-  <p class="thanks-meta">${esc(names[0])} &amp; ${esc(names[1])} · ${esc(range)}</p>
+  <p class="thanks-meta">${esc(names[0])} &amp; ${esc(names[1])} · ${esc(weddingDay)}</p>
 </footer>`;
 
 const musicBtn = `
@@ -370,6 +379,7 @@ initOpening({ music });
 initPetals();
 initReveal();
 document.querySelectorAll('[data-carousel]').forEach((el) => initCarousel(el));
+initFunctionCards(document.getElementById('celebrations'));
 initScratch({ onReveal: () => initFlipCountdown(W) });
 initWishes(W.wishes);
 

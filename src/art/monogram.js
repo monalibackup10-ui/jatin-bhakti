@@ -1,7 +1,7 @@
 // Custom floral S&R crest: interlocking antique-gold calligraphy,
 // floral vines, beaded rings and a small date inscription.
 import { wedding } from '../config/wedding.config.js';
-import { formatRange } from '../lib/dates.js';
+import { formatDate } from '../lib/dates.js';
 
 let uid = 0;
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -81,7 +81,7 @@ function sprig(x, y, dir) {
 export function monogramSVG({ date = true, className = 'monogram', title } = {}) {
   const id = `mg${++uid}`;
   const { first, second } = wedding.couple.monogram;
-  const dateText = formatRange(wedding.celebration.startDate, wedding.celebration.endDate).toUpperCase();
+  const dateText = formatDate(wedding.countdown.date).toUpperCase(); // the wedding day
   const label = title || `${wedding.couple.bride.firstName} & ${wedding.couple.groom.firstName} monogram`;
   const C = 150;
 

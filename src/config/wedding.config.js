@@ -32,8 +32,8 @@ export const wedding = {
   timezone: 'Asia/Kolkata',
 
   celebration: {
-    startDate: '2027-02-03', // the wedding day
-    endDate: '2027-02-03', // same as startDate for a one-day celebration
+    startDate: '2027-02-02', // Mandap Muhurat, Fulo Ki Haldi and Ras Garba
+    endDate: '2027-02-03', // the wedding day
     destination: 'Sambhaji Nagar',
     tagline: 'Two Cities. Two Families. One Forever.',
   },
@@ -153,54 +153,57 @@ export const wedding = {
     revealLine: 'Our forever begins',
     timerTitle: 'Countdown to Forever',
     date: '2027-02-03',
-    // Ceremony start time, e.g. "11:30". While null, counts to the start of 3 Feb.
-    time: null,
+    time: '12:30', // the wedding ceremony, 12:30 PM onwards
   },
 
-  /* 7 · THE CELEBRATIONS: one illustrated card per event.
-     Each card can show your own artwork instead: set `image`. */
+  /* 7 · THE CELEBRATIONS: one portrait function card per event, in order.
+     `video`: the animated invitation clip for the event (muted; it plays when the card
+     comes into view and then stays on its last frame), `poster`: a still of its last frame.
+     Without a video the card is drawn on the page over `image`. `onwards: true` adds "onwards"
+     after the time. The "wedding" event is the ceremony the countdown counts to. */
   celebrationsTitle: 'The Celebrations',
   celebrationsSub: 'Come for the rituals. Stay for the memories.',
   events: [
     {
+      id: 'mandap',
+      name: 'Mandap Muhurat',
+      date: '2027-02-02',
+      time: '09:30',
+      video: './videos/fn-mandap.mp4',
+      poster: './videos/fn-mandap.webp',
+      venue: { name: null, address: null, mapsUrl: null },
+      dressCode: null,
+    },
+    {
       id: 'haldi',
-      name: 'Haldi',
-      date: '2027-02-03',
-      time: null,
+      name: 'Fulo Ki Haldi',
+      date: '2027-02-02',
+      time: '15:00',
+      video: './videos/fn-haldi.mp4',
+      poster: './videos/fn-haldi.webp',
       venue: { name: null, address: null, mapsUrl: null },
-      blurb: 'Turmeric, marigolds and sunshine. A golden blessing before the vows.',
       dressCode: null,
-      image: null,
     },
     {
-      id: 'sangeet',
-      name: 'Sangeet',
-      date: '2027-02-03',
-      time: null,
+      id: 'garba',
+      name: 'Ras Garba',
+      date: '2027-02-02',
+      time: '20:00',
+      onwards: true,
+      video: './videos/fn-garba.mp4',
+      poster: './videos/fn-garba.webp',
       venue: { name: null, address: null, mapsUrl: null },
-      blurb: 'An evening of music, lights and dance as two families become one.',
       dressCode: null,
-      image: null,
-    },
-    {
-      id: 'phere',
-      name: 'Phere',
-      date: '2027-02-03',
-      time: null,
-      venue: { name: null, address: null, mapsUrl: null },
-      blurb: 'Seven sacred circles around the holy fire. Seven promises for a lifetime.',
-      dressCode: null,
-      image: null,
     },
     {
       id: 'wedding',
-      name: 'Wedding Ceremony',
+      name: 'Wedding',
       date: '2027-02-03',
-      time: null,
+      time: '12:30',
+      onwards: true,
+      image: './images/temple-pond.webp',
       venue: { name: null, address: null, mapsUrl: null },
-      blurb: 'As the antarpat is lowered and the temple bells ring, a forever begins.',
       dressCode: null,
-      image: null,
     },
   ],
 

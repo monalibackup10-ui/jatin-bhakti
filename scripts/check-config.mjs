@@ -39,7 +39,7 @@ if (!W.family.blessings) warn.push('blessings (grandparents) pending');
 const noPhotos = W.moments.photos.filter((p) => !p.image).length;
 if (noPhotos) warn.push(`${noPhotos} of ${W.moments.photos.length} "Our Moments" photos not added yet`);
 const imgOk = (u) => u === null || (typeof u === 'string' && !/^\//.test(u));
-for (const [k, u] of [['hero.image', W.hero.image], ...W.moments.photos.map((p, i) => [`moments.photos[${i}].image`, p.image]), ...W.events.map((e) => [`${e.id}.image`, e.image])])
+for (const [k, u] of [['hero.image', W.hero.image], ...W.moments.photos.map((p, i) => [`moments.photos[${i}].image`, p.image]), ...W.events.flatMap((e) => ['image', 'video', 'poster'].map((k) => [`${e.id}.${k}`, e[k] ?? null]))])
   check(imgOk(u), `${k}: use a relative path like './photos/name.jpg' (not starting with '/')`);
 
 const target = zonedToUtc(W.countdown.date, W.countdown.time, W.timezone);

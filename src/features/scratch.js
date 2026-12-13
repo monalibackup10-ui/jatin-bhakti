@@ -12,6 +12,37 @@ export function initScratch({ onReveal } = {}) {
 
   // Blush-and-peach pearl card: gold double border, an arched window like the photo
   // cards, blossom branches in the corners, gold flecks, maroon script and gold capitals.
+  // a picture as the scratch surface (the sealed envelope), with the words on its lower flap
+  const foilSrc = canvas.dataset.foilImg;
+  let foilImg = null;
+  if (foilSrc) {
+    foilImg = new Image();
+    foilImg.decoding = 'async';
+    foilImg.onload = () => { if (!revealed && moves === 0 && !drawing) paintFoil(); };
+    foilImg.src = foilSrc;
+  }
+  function paintPicture(w, h) {
+    ctx.fillStyle = '#f4e6c8';
+    ctx.fillRect(0, 0, w, h);
+    if (foilImg?.complete && foilImg.naturalWidth) ctx.drawImage(foilImg, 0, 0, w, h);
+    const u = w / 520;
+    const cx = w / 2;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(255, 248, 230, 0.95)';
+    ctx.shadowBlur = 10 * u;
+    ctx.fillStyle = '#7b1e2b';
+    ctx.font = `${Math.max(22, 36 * u)}px "Great Vibes", cursive`;
+    ctx.fillText(canvas.dataset.foilText || 'A little secret awaits', cx, h * 0.825);
+    ctx.fillStyle = '#8a5a2b';
+    ctx.font = `600 ${Math.max(8.5, 11 * u)}px Cinzel, serif`;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = `${3 * u}px`;
+    ctx.fillText('✦  SCRATCH TO REVEAL  ✦', cx, h * 0.925);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.shadowBlur = 0;
+    ctx.shadowColor = 'transparent';
+  }
+
   function paintFoil() {
     const rect = card.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -23,6 +54,7 @@ export function initScratch({ onReveal } = {}) {
     const u = w / 520; // scale unit
     ctx.globalCompositeOperation = 'source-over';
     ctx.setLineDash([]);
+    if (foilSrc) { paintPicture(w, h); return; }
 
     // pearl base: blush → peach → rose-lilac, with a soft glow in the middle
     const g = ctx.createLinearGradient(0, 0, w, h);

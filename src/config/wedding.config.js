@@ -145,6 +145,9 @@ export const wedding = {
     title: 'A date to remember',
     hint: 'Scratch the keepsake to reveal our special day.',
     foilText: 'A little secret awaits',
+    // Optional picture used as the scratch surface (here a sealed envelope), and its size in pixels.
+    foilImage: './images/envelope.webp',
+    foilSize: [768, 602],
     revealTitle: 'Wedding Date',
     revealLine: 'Our forever begins',
     timerTitle: 'Countdown to Forever',

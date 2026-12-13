@@ -219,14 +219,14 @@ const C = W.countdown;
 const countdown = `
 <section class="sec date-sec" id="date">
   ${heading('A little secret awaits', C.title, C.hint)}
-  <div class="scratch reveal" id="scratch-card">
+  <div class="scratch reveal${C.foilImage ? ' scratch-img' : ''}" id="scratch-card"${C.foilImage && C.foilSize ? ` style="aspect-ratio:${C.foilSize[0]} / ${C.foilSize[1]}"` : ''}>
     <div class="scratch-under" aria-live="polite">
       <p class="eyebrow">${esc(C.revealTitle)}</p>
       <p class="scratch-date">${esc(formatDate(C.date))}</p>
       <p class="scratch-line">${esc(C.revealLine)}</p>
       <p class="scratch-place">${esc(W.celebration.destination)}</p>
     </div>
-    <canvas aria-hidden="true" data-foil-text="${esc(C.foilText)}" data-mono="${esc(W.couple.monogram.first)} ✦ ${esc(W.couple.monogram.second)}"></canvas>
+    <canvas aria-hidden="true" data-foil-text="${esc(C.foilText)}"${C.foilImage ? ` data-foil-img="${esc(C.foilImage)}"` : ''} data-mono="${esc(W.couple.monogram.first)} ✦ ${esc(W.couple.monogram.second)}"></canvas>
     <span class="scratch-sheen" aria-hidden="true"></span>
   </div>
   <button class="link-btn" id="scratch-reveal" type="button">Reveal without scratching</button>

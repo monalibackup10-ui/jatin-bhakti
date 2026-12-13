@@ -32,7 +32,7 @@ export const wedding = {
   timezone: 'Asia/Kolkata',
 
   celebration: {
-    startDate: '2027-02-02', // Mandap Muhurat, Fulo Ki Haldi and Ras Garba
+    startDate: '2027-02-02', // Mandap Muhurat, Phoolon Ki Haldi and Ras Garba
     endDate: '2027-02-03', // the wedding day
     destination: 'Hinganghat',
     tagline: 'Two Cities. Two Families. One Forever.',
@@ -174,7 +174,7 @@ export const wedding = {
     },
     {
       id: 'haldi',
-      name: 'Fulo Ki Haldi',
+      name: 'Phoolon Ki Haldi',
       date: '2027-02-02',
       time: '15:00',
       video: './videos/fn-haldi.mp4',

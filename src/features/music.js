@@ -11,7 +11,7 @@ export function initMusic(cfg) {
   const setUI = () => {
     if (!btn) return;
     btn.setAttribute('aria-pressed', String(playing));
-    btn.setAttribute('aria-label', playing ? 'Mute music' : 'Play music');
+    btn.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
     btn.classList.toggle('is-muted', muted);
     btn.classList.toggle('is-playing', playing);
   };

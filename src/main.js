@@ -358,9 +358,9 @@ const thanks = `
 </footer>`;
 
 const musicBtn = `
-<button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="Mute music">
-  <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
-  <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="w" d="M16 9l5 6M21 9l-5 6"/></svg>
+<button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="Play music">
+  <span class="ic-off" aria-hidden="true">♪ Play music</span>
+  <span class="ic-on" aria-hidden="true">❚❚ Pause music</span>
 </button>`;
 
 /* ───────────── MOUNT ───────────── */

@@ -246,18 +246,17 @@ a { color: inherit; }
 .petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
 
 /* ───────────── Music button ───────────── */
+/* music: a maroon pill in the bottom-right corner */
 .music-btn {
-  position: fixed; z-index: 120; top: max(0.9rem, env(safe-area-inset-top)); right: max(0.9rem, env(safe-area-inset-right));
-  width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
-  background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 6px 18px -8px rgba(21, 59, 110, 0.5), inset 0 0 0 1px rgba(201, 164, 92, 0.7); color: var(--navy);
+  position: fixed; z-index: 120; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  padding: 12px 18px; border: 0; border-radius: 30px; cursor: pointer;
+  background: #8b1e3f; color: #fff; font: 500 15px/1 var(--f-display); letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); -webkit-tap-highlight-color: transparent;
 }
-.music-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; grid-area: 1 / 1; }
-.music-btn svg path:first-child { fill: currentColor; }
+.music-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .music-btn .ic-on { display: none; }
-.music-btn.is-playing .ic-on { display: block; }
+.music-btn.is-playing .ic-on { display: inline; }
 .music-btn.is-playing .ic-off { display: none; }
-.music-btn.is-playing::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(201, 164, 92, 0.7); animation: ping 2.2s ease-out infinite; }
 @keyframes ping { to { transform: scale(1.35); opacity: 0; } }
 
 /* ───────────── 3 · Hero ───────────── */

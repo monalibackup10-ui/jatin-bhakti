@@ -1,6 +1,6 @@
 # Jatin & Bhakti · Wedding Invitation Website
 
-**23–24 February 2027 · Sambhaji Nagar**
+**3 February 2027 · Sambhaji Nagar**
 
 A mobile-first wedding invitation in sky blue, white, royal blue and antique gold. It's built as a template: names, dates and the destination are set, and every photo and pending detail has a clearly labelled placeholder until you add it.
 
@@ -13,7 +13,7 @@ A mobile-first wedding invitation in sky blue, white, royal blue and antique gol
 | 3 | **Invitation artwork** | An animated scene (`public/images/temple-pond.mp4`): as the clouds clear, a white watercolour wash wipes across to reveal a temple tower and pillared temple pond at sunset, with Shiv and Parvati walking hand in hand under blossoming branches. It then eases into a sharpened still of its final frame (`temple-pond.webp`, also shown if a phone will not play the video or prefers reduced motion). The small gold JB monogram, **JATIN & BHAKTI** in spaced gold capitals, the line "As they begin their forever" and a rose flower divider (`rose-divider.webp`) appear one after another (set `hero.showDate: true` to add the date in bold gold, `hero.dateText`). On wide screens the artwork sits on a soft blurred wash of itself. |
 | 4 | **Our Moments** | Swipeable gallery of keepsake cards (cream card, gold double border, arched gold photo frame, maroon script caption) with the eight pre-wedding photos (`public/photos/moment-1…8.webp`) with captions and an `01 / 08` counter. |
 | 5 | **Bride / Groom** | "We joyfully invite you…", each side's name and parents, and a blessings line for grandparents. |
-| 6 | **A date to remember** | A watercolour envelope sealed with a red wax heart and dried flowers is the scratch card; scratching it reveals the date, then a **flip-clock countdown** appears, counting to 24 Feb 2027 in India time. |
+| 6 | **A date to remember** | A watercolour envelope sealed with a red wax heart, with *Open me* written on it. Tap it: the seal pops, the flap swings open and a letter with the wedding date rises out, then a **flip-clock countdown** appears, counting to 3 Feb 2027 in India time. (Set `countdown.style: 'scratch'` for a pearl scratch card instead.) |
 | 7 | **The Celebrations** | One illustrated poster per event (Haldi, Sangeet, Phere, Wedding Ceremony), each showing its date, time and venue, in a swipeable carousel. |
 | 8 | **Venue** | Venue name, address and an "Explore Venue" Google Maps button. |
 | 9 | **Two Families, One Beautiful Beginning** | A gold family tree with two intertwined trunks. |
@@ -56,10 +56,10 @@ family: {
   groom: { parents: 'Mr. & Mrs. …', familyName: 'The … Family' },
   blessings: 'Smt. & Shri …',
 },
-events: [{ id: 'haldi', date: '2027-02-23', time: '10:00',
+events: [{ id: 'haldi', date: '2027-02-03', time: '10:00',
            venue: { name: '…', address: '…', mapsUrl: 'https://maps.app.goo.gl/…' } }, …],
 venue: { name: '…', address: '…', mapsUrl: 'https://maps.app.goo.gl/…' },
-countdown: { date: '2027-02-24', time: '11:30' },   // exact ceremony time (optional)
+countdown: { date: '2027-02-03', time: '11:30' },   // exact ceremony time (optional)
 ```
 
 The **Explore Venue** button stays disabled ("Map link coming soon") until `venue.mapsUrl` is set to a real Google Maps link.

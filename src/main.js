@@ -5,6 +5,7 @@ import '@fontsource/cinzel/400.css';
 import '@fontsource/cinzel/500.css';
 import '@fontsource/cinzel/700.css';
 import '@fontsource/great-vibes/400.css';
+import '@fontsource/im-fell-english/400-italic.css';
 import './styles/main.css';
 
 import { wedding } from './config/wedding.config.js';
@@ -216,20 +217,39 @@ const family = `
 
 /* ───────────── 6 · A DATE TO REMEMBER ───────────── */
 const C = W.countdown;
-const countdown = `
-<section class="sec date-sec" id="date">
-  ${heading('A little secret awaits', C.title, C.hint)}
-  <div class="scratch reveal${C.foilImage ? ' scratch-img' : ''}" id="scratch-card"${C.foilImage && C.foilSize ? ` style="aspect-ratio:${C.foilSize[0]} / ${C.foilSize[1]}"` : ''}>
-    <div class="scratch-under" aria-live="polite">
+const letter = (cls) => `
+    <div class="${cls}" aria-live="polite">
       <p class="eyebrow">${esc(C.revealTitle)}</p>
       <p class="scratch-date">${esc(formatDate(C.date))}</p>
       <p class="scratch-line">${esc(C.revealLine)}</p>
       <p class="scratch-place">${esc(W.celebration.destination)}</p>
+    </div>`;
+// A sealed envelope: tap it, the wax seal pops, the flap opens and the letter with the date rises out.
+const envelopeCard = () => `
+  <div class="scratch envelope reveal" id="scratch-card" role="button" tabindex="0" aria-label="${esc(C.openText || 'Open me')}: open the envelope to see the wedding date">
+    <img class="env-inside" src="./images/env-inside.webp" alt="" draggable="false" />
+    ${letter('scratch-under env-letter')}
+    <img class="env-pocket" src="./images/env-pocket.webp" alt="" draggable="false" />
+    <div class="env-flap-wrap" aria-hidden="true">
+      <div class="env-flap">
+        <img class="env-flap-front" src="./images/env-flap.webp" alt="" draggable="false" />
+        <img class="env-flap-back" src="./images/env-flap-in.webp" alt="" draggable="false" />
+      </div>
     </div>
-    <canvas aria-hidden="true" data-foil-text="${esc(C.foilText)}"${C.foilImage ? ` data-foil-img="${esc(C.foilImage)}"` : ''} data-mono="${esc(W.couple.monogram.first)} ✦ ${esc(W.couple.monogram.second)}"></canvas>
+    <img class="env-seal" src="./images/env-seal.webp" alt="" draggable="false" />
+    <p class="env-open" aria-hidden="true">${esc(C.openText || 'Open me')}</p>
+  </div>`;
+const scratchCard = () => `
+  <div class="scratch reveal" id="scratch-card">
+    ${letter('scratch-under')}
+    <canvas aria-hidden="true" data-foil-text="${esc(C.foilText)}" data-mono="${esc(W.couple.monogram.first)} ✦ ${esc(W.couple.monogram.second)}"></canvas>
     <span class="scratch-sheen" aria-hidden="true"></span>
   </div>
-  <button class="link-btn" id="scratch-reveal" type="button">Reveal without scratching</button>
+  <button class="link-btn" id="scratch-reveal" type="button">Reveal without scratching</button>`;
+const countdown = `
+<section class="sec date-sec" id="date">
+  ${heading('A little secret awaits', C.title, C.hint)}
+  ${C.style === 'envelope' ? envelopeCard() : scratchCard()}
   <div class="countdown-wrap" id="countdown-wrap" hidden>
     ${ornamentSVG()}
     <h3 class="sec-title small">${esc(C.timerTitle)}</h3>

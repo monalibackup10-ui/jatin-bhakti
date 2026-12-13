@@ -1,6 +1,7 @@
-// Interactive pearl scratch card (pointer, touch and pen).
+// The date keepsake: a sealed envelope that opens when tapped, or a pearl scratch card.
 export function initScratch({ onReveal } = {}) {
   const card = document.getElementById('scratch-card');
+  if (card?.classList.contains('envelope')) return initEnvelope(card, onReveal);
   const canvas = card?.querySelector('canvas');
   if (!card || !canvas) return;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -12,37 +13,6 @@ export function initScratch({ onReveal } = {}) {
 
   // Blush-and-peach pearl card: gold double border, an arched window like the photo
   // cards, blossom branches in the corners, gold flecks, maroon script and gold capitals.
-  // a picture as the scratch surface (the sealed envelope), with the words on its lower flap
-  const foilSrc = canvas.dataset.foilImg;
-  let foilImg = null;
-  if (foilSrc) {
-    foilImg = new Image();
-    foilImg.decoding = 'async';
-    foilImg.onload = () => { if (!revealed && moves === 0 && !drawing) paintFoil(); };
-    foilImg.src = foilSrc;
-  }
-  function paintPicture(w, h) {
-    ctx.fillStyle = '#f4e6c8';
-    ctx.fillRect(0, 0, w, h);
-    if (foilImg?.complete && foilImg.naturalWidth) ctx.drawImage(foilImg, 0, 0, w, h);
-    const u = w / 520;
-    const cx = w / 2;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.shadowColor = 'rgba(255, 248, 230, 0.95)';
-    ctx.shadowBlur = 10 * u;
-    ctx.fillStyle = '#7b1e2b';
-    ctx.font = `${Math.max(22, 36 * u)}px "Great Vibes", cursive`;
-    ctx.fillText(canvas.dataset.foilText || 'A little secret awaits', cx, h * 0.825);
-    ctx.fillStyle = '#8a5a2b';
-    ctx.font = `600 ${Math.max(8.5, 11 * u)}px Cinzel, serif`;
-    if ('letterSpacing' in ctx) ctx.letterSpacing = `${3 * u}px`;
-    ctx.fillText('✦  SCRATCH TO REVEAL  ✦', cx, h * 0.925);
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    ctx.shadowBlur = 0;
-    ctx.shadowColor = 'transparent';
-  }
-
   function paintFoil() {
     const rect = card.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -54,7 +24,6 @@ export function initScratch({ onReveal } = {}) {
     const u = w / 520; // scale unit
     ctx.globalCompositeOperation = 'source-over';
     ctx.setLineDash([]);
-    if (foilSrc) { paintPicture(w, h); return; }
 
     // pearl base: blush → peach → rose-lilac, with a soft glow in the middle
     const g = ctx.createLinearGradient(0, 0, w, h);
@@ -255,4 +224,32 @@ export function initScratch({ onReveal } = {}) {
   ro.observe(card);
   // Repaint once fonts are ready so the foil text uses the right typeface.
   document.fonts?.ready.then(() => !revealed && moves === 0 && !drawing && paintFoil());
+}
+
+// Tap (or Enter/Space) the envelope: the wax seal pops, the flap swings open,
+// the letter rises out and comes forward while the envelope sinks away.
+function initEnvelope(card, onReveal) {
+  let opened = false;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const open = () => {
+    if (opened) return;
+    opened = true;
+    card.classList.add('is-opening');
+    card.removeAttribute('role');
+    card.removeAttribute('tabindex');
+    const burst = calm ? 300 : 3100;
+    setTimeout(() => {
+      card.classList.add('is-revealed');
+      const b = card.getBoundingClientRect();
+      window.dispatchEvent(new CustomEvent('petal-burst', { detail: { x: b.left + b.width / 2, y: b.top + b.height / 2 } }));
+      setTimeout(() => onReveal?.(), 500);
+    }, burst);
+  };
+  card.addEventListener('click', open);
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      open();
+    }
+  });
 }

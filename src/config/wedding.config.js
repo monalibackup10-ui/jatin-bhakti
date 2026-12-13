@@ -32,8 +32,8 @@ export const wedding = {
   timezone: 'Asia/Kolkata',
 
   celebration: {
-    startDate: '2027-02-23', // Haldi & Sangeet: celebrations begin
-    endDate: '2027-02-24', // Phere & Wedding Ceremony: the wedding day
+    startDate: '2027-02-03', // the wedding day
+    endDate: '2027-02-03', // same as startDate for a one-day celebration
     destination: 'Sambhaji Nagar',
     tagline: 'Two Cities. Two Families. One Forever.',
   },
@@ -143,16 +143,17 @@ export const wedding = {
   /* 6 · A DATE TO REMEMBER: scratch card + flip countdown */
   countdown: {
     title: 'A date to remember',
-    hint: 'Scratch the keepsake to reveal our special day.',
-    foilText: 'A little secret awaits',
-    // Optional picture used as the scratch surface (here a sealed envelope), and its size in pixels.
-    foilImage: './images/envelope.webp',
-    foilSize: [768, 602],
+    hint: 'Tap the envelope to open it.',
+    // 'envelope': a sealed watercolour envelope that opens when tapped and a letter with the date
+    // pops up (pictures: public/images/env-*.webp). 'scratch': a pearl card you scratch instead.
+    style: 'envelope',
+    openText: 'Open me', // written on the envelope
+    foilText: 'A little secret awaits', // written on the scratch card
     revealTitle: 'Wedding Date',
     revealLine: 'Our forever begins',
     timerTitle: 'Countdown to Forever',
-    date: '2027-02-24',
-    // Ceremony start time, e.g. "11:30". While null, counts to the start of 24 Feb.
+    date: '2027-02-03',
+    // Ceremony start time, e.g. "11:30". While null, counts to the start of 3 Feb.
     time: null,
   },
 
@@ -164,7 +165,7 @@ export const wedding = {
     {
       id: 'haldi',
       name: 'Haldi',
-      date: '2027-02-23',
+      date: '2027-02-03',
       time: null,
       venue: { name: null, address: null, mapsUrl: null },
       blurb: 'Turmeric, marigolds and sunshine. A golden blessing before the vows.',
@@ -174,7 +175,7 @@ export const wedding = {
     {
       id: 'sangeet',
       name: 'Sangeet',
-      date: '2027-02-23',
+      date: '2027-02-03',
       time: null,
       venue: { name: null, address: null, mapsUrl: null },
       blurb: 'An evening of music, lights and dance as two families become one.',
@@ -184,7 +185,7 @@ export const wedding = {
     {
       id: 'phere',
       name: 'Phere',
-      date: '2027-02-24',
+      date: '2027-02-03',
       time: null,
       venue: { name: null, address: null, mapsUrl: null },
       blurb: 'Seven sacred circles around the holy fire. Seven promises for a lifetime.',
@@ -194,7 +195,7 @@ export const wedding = {
     {
       id: 'wedding',
       name: 'Wedding Ceremony',
-      date: '2027-02-24',
+      date: '2027-02-03',
       time: null,
       venue: { name: null, address: null, mapsUrl: null },
       blurb: 'As the antarpat is lowered and the temple bells ring, a forever begins.',
@@ -259,9 +260,9 @@ export const wedding = {
   },
 
   site: {
-    title: 'Jatin & Bhakti · 23–24 February 2027 · Sambhaji Nagar',
+    title: 'Jatin & Bhakti · 3 February 2027 · Sambhaji Nagar',
     description:
-      'Jatin & Bhakti invite you to celebrate their wedding in Sambhaji Nagar on 23–24 February 2027. Two Cities. Two Families. One Forever.',
+      'Jatin & Bhakti invite you to celebrate their wedding in Sambhaji Nagar on 3 February 2027. Two Cities. Two Families. One Forever.',
   },
 };
 

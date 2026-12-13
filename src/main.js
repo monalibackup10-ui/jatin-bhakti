@@ -266,7 +266,7 @@ const countdown = `
 
 /* ───────────── 7 · THE CELEBRATIONS ───────────── */
 // A portrait function card: the event's animated invitation clip, or (without one) the same
-// layout drawn over a picture. Venue and directions sit under it.
+// layout drawn over a picture. (The venue is shown once, in the Venue section.)
 const eventCard = (e, i) => {
   const p = dateParts(e.date);
   const time = e.time ? `${formatTime(e.time)}${e.onwards ? ' onwards' : ''}` : null;
@@ -287,9 +287,7 @@ const eventCard = (e, i) => {
     <div class="fn-info">
       <h3 class="sr-only">${esc(e.name)}</h3>
       <p class="sr-only">${esc(p.weekday)}, ${esc(formatDate(e.date))}${time ? `, ${esc(time)}` : ''}</p>
-      <p class="fn-venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${field(e.venue.name, P.venue)}</p>
       ${e.dressCode ? `<p class="fn-dress">${esc(e.dressCode)}</p>` : ''}
-      ${isSafeUrl(e.venue.mapsUrl) ? `<a class="poster-map" href="${esc(e.venue.mapsUrl)}" target="_blank" rel="noopener noreferrer">Directions →</a>` : ''}
     </div>
   </article>`;
 };

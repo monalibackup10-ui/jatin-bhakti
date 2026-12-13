@@ -85,9 +85,6 @@ const opening = `
           <path d="M60 19 C 52 16, 47 10, 46 6 C 52 7, 58 12, 60 19Z M60 19 C 68 16, 73 10, 74 6 C 68 7, 62 12, 60 19Z" fill="url(#g-gold)" opacity=".85"/>
           <path d="M60 20 C 50 20, 43 16, 40 12 C 48 12, 55 15, 60 20Z M60 20 C 70 20, 77 16, 80 12 C 72 12, 65 15, 60 20Z" fill="url(#g-gold)" opacity=".65"/>
         </svg>
-        <span class="op-hint" aria-hidden="true"><i class="op-hint-ring"></i><i class="op-hint-ring"></i>
-          <svg viewBox="0 0 24 24"><path d="M10 18.24V7.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v6h.76c.19 0 .37.04.54.11l4.54 2.26c.53.22.91.76.91 1.38 0 .06-.01.13-.02.2l-.75 5.27c-.11.73-.69 1.28-1.44 1.28h-6.79c-.41 0-.79-.17-1.06-.44L4.75 18.62l.79-.8c.2-.2.48-.33.79-.33.09 0 .16.02.24.03Z"/></svg>
-        </span>
       </button>
     </div>
     <div class="op-hands">${handsMarkup({

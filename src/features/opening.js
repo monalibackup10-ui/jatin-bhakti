@@ -1,5 +1,5 @@
 // Opening: cloud sky → the two hands slide in and join → the gold monogram
-// draws itself → "Tap to begin" drifts in, with a tapping-finger hint. A tap makes one soft splash and dissolves the screen like wet
+// draws itself → "Tap to begin" drifts in. A tap makes one soft splash and dissolves the screen like wet
 // watercolour and reveals the first page.
 import { reducedMotion } from '../lib/util.js';
 import { buildWatercolorMask } from './watercolor.js';

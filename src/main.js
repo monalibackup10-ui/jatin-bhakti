@@ -24,7 +24,6 @@ import { initPetals } from './features/petals.js';
 import { initReveal } from './features/reveal.js';
 import { initCarousel } from './features/carousel.js';
 import { initScratch } from './features/scratch.js';
-import { initFunctionCards } from './features/functions.js';
 import { initFlipCountdown } from './features/countdown.js';
 import { initWishes } from './features/wishes.js';
 import { initMusic } from './features/music.js';
@@ -276,9 +275,8 @@ const countdown = `
 const eventCard = (e, i) => {
   const p = dateParts(e.date);
   const time = e.time ? `${formatTime(e.time)}${e.onwards ? ' onwards' : ''}` : null;
-  const media = e.video
-    ? `<video class="fn-video" src="${esc(e.video)}"${e.poster ? ` poster="${esc(e.poster)}"` : ''} muted playsinline preload="none" aria-hidden="true"></video>
-      <button class="fn-replay" type="button" aria-label="Play the ${esc(e.name)} invitation again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>`
+  const media = e.card
+    ? `<img class="fn-art" src="${esc(e.card)}" alt="" loading="lazy" decoding="async" draggable="false">`
     : `${e.image ? `<img class="fn-bg" src="${esc(e.image)}" alt="" loading="lazy" draggable="false">` : ''}
       <div class="fn-text" aria-hidden="true">
         <p class="fn-name">${esc(e.name)}</p>
@@ -289,7 +287,7 @@ const eventCard = (e, i) => {
       </div>`;
   return `
   <article class="fn-card slide" aria-label="${esc(e.name)}, ${i + 1} of ${W.events.length}">
-    <div class="fn-frame${e.video ? '' : ' fn-drawn'}">${media}</div>
+    <div class="fn-frame${e.card ? '' : ' fn-drawn'}">${media}</div>
     <div class="fn-info">
       <h3 class="sr-only">${esc(e.name)}</h3>
       <p class="sr-only">${esc(p.weekday)}, ${esc(formatDate(e.date))}${time ? `, ${esc(time)}` : ''}</p>
@@ -383,7 +381,6 @@ initOpening({ music });
 initPetals();
 initReveal();
 document.querySelectorAll('[data-carousel]').forEach((el) => initCarousel(el));
-initFunctionCards(document.getElementById('celebrations'));
 initScratch({ onReveal: () => initFlipCountdown(W) });
 initWishes(W.wishes);
 

@@ -14,7 +14,7 @@ A mobile-first wedding invitation in sky blue, white, royal blue and antique gol
 | 4 | **Our Moments** | Swipeable gallery of keepsake cards (cream card, gold double border, arched gold photo frame, maroon script caption) with six pre-wedding photos (`public/photos/moment-*.webp`, shown in the order listed in the config) with captions and an `01 / 06` counter. |
 | 5 | **Bride / Groom** | "We joyfully invite you…", each side's name and parents, and a blessings line for grandparents. |
 | 6 | **A date to remember** | A royal-blue scratch card with gold corner flourishes, a gold lotus and *Scratch Here* in cream. Scratching it reveals the wedding date on a cream card, then a **flip-clock countdown** appears, counting to 12:30 PM on 3 Feb 2027 in India time. (Set `countdown.style: 'envelope'` for the sealed envelope that opens on a tap instead.) |
-| 7 | **The Celebrations** | A swipeable carousel of portrait function cards with the animated invitation clips for Mandap Muhurat (2 Feb, 9:30 AM), Phoolon Ki Haldi (2 Feb, 3 PM), Ras Garba (2 Feb, 8 PM onwards) and the Wedding (3 Feb, 12:30 PM onwards). Each clip plays when its card comes into view and holds its last frame (tap to replay). An event without a clip gets the same layout drawn over a picture. |
+| 7 | **The Celebrations** | A swipeable carousel of portrait function cards showing the finished invitation cards (still pictures, `public/images/fn-*.webp`, set by each event's `card`) for Mandap Muhurat (2 Feb, 9:30 AM), Phoolon Ki Haldi (2 Feb, 3 PM), Ras Garba (2 Feb, 8 PM onwards) and the Wedding (3 Feb, 12:30 PM onwards). An event without a card picture gets the same layout drawn over a picture. |
 | 8 | **Venue** | Venue name, address and an "Explore Venue" Google Maps button. |
 | 9 | **Two Families, One Beautiful Beginning** | A gold family tree with two intertwined trunks. |
 | 10 | **Wishes** | Guests write a blessing; wishes appear as cards in a swipeable carousel. |
@@ -56,7 +56,7 @@ family: {
   groom: { parents: 'Mr. & Mrs. …', familyName: 'The … Family' },
   blessings: 'Smt. & Shri …',
 },
-events: [{ id: 'haldi', date: '2027-02-02', time: '15:00', video: './videos/fn-haldi.mp4',
+events: [{ id: 'haldi', date: '2027-02-02', time: '15:00', card: './images/fn-haldi.webp',
            venue: { name: '…', address: '…', mapsUrl: 'https://maps.app.goo.gl/…' } }, …],
 venue: { name: '…', address: '…', mapsUrl: 'https://maps.app.goo.gl/…' },
 countdown: { date: '2027-02-03', time: '12:30' },   // exact ceremony time

@@ -173,8 +173,7 @@ export const wedding = {
       name: 'Mandap Muhurat',
       date: '2027-02-02',
       time: '09:30',
-      video: './videos/fn-mandap.mp4',
-      poster: './videos/fn-mandap.webp',
+      card: './images/fn-mandap.webp', // the finished invitation card (name, date and time are part of the picture)
       venue: { name: 'Jalaram Resort and Celebrations', address: 'Hinganghat, Wardha, Maharashtra', mapsUrl: 'https://share.google/xW2aTlbt9fZ0xWwaD' },
       dressCode: null,
     },
@@ -183,8 +182,7 @@ export const wedding = {
       name: 'Phoolon Ki Haldi',
       date: '2027-02-02',
       time: '15:00',
-      video: './videos/fn-haldi.mp4',
-      poster: './videos/fn-haldi.webp',
+      card: './images/fn-haldi.webp', // the finished invitation card (name, date and time are part of the picture)
       venue: { name: 'Jalaram Resort and Celebrations', address: 'Hinganghat, Wardha, Maharashtra', mapsUrl: 'https://share.google/xW2aTlbt9fZ0xWwaD' },
       dressCode: null,
     },
@@ -194,8 +192,7 @@ export const wedding = {
       date: '2027-02-02',
       time: '20:00',
       onwards: true,
-      video: './videos/fn-garba.mp4',
-      poster: './videos/fn-garba.webp',
+      card: './images/fn-garba.webp', // the finished invitation card (name, date and time are part of the picture)
       venue: { name: 'Jalaram Resort and Celebrations', address: 'Hinganghat, Wardha, Maharashtra', mapsUrl: 'https://share.google/xW2aTlbt9fZ0xWwaD' },
       dressCode: null,
     },
@@ -205,8 +202,7 @@ export const wedding = {
       date: '2027-02-03',
       time: '12:30',
       onwards: true,
-      video: './videos/fn-wedding.mp4',
-      poster: './videos/fn-wedding.webp',
+      card: './images/fn-wedding.webp', // the finished invitation card (name, date and time are part of the picture)
       venue: { name: 'Jalaram Resort and Celebrations', address: 'Hinganghat, Wardha, Maharashtra', mapsUrl: 'https://share.google/xW2aTlbt9fZ0xWwaD' },
       dressCode: null,
     },

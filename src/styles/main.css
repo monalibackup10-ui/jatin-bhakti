@@ -542,11 +542,8 @@ body.is-open .bl-right { animation-name: sway-r; transform-origin: top right; }
 .celebrations .car-nav { margin-top: -1.2rem; }
 .fn-card { width: min(72vw, 300px); display: flex; flex-direction: column; transform: scale(0.93); opacity: 0.8; }
 .fn-card.is-active { transform: none; opacity: 1; }
-.fn-frame { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #fbefe0; cursor: pointer; box-shadow: 0 0 0 1px rgba(241, 220, 160, 0.9), 0 0 0 5px rgba(255, 250, 238, 0.92), 0 0 0 6px rgba(201, 164, 92, 0.75), 0 30px 50px -24px rgba(10, 30, 70, 0.8); }
-.fn-video, .fn-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-.fn-replay { position: absolute; right: 10px; bottom: 10px; width: 38px; height: 38px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; background: rgba(255, 250, 238, 0.88); color: #7b1e2b; box-shadow: 0 4px 12px -4px rgba(60, 30, 10, 0.5), inset 0 0 0 1px rgba(184, 134, 44, 0.6); opacity: 0; transform: scale(0.8); transition: opacity 0.4s, transform 0.4s var(--ease); pointer-events: none; }
-.fn-card.is-done .fn-replay { opacity: 1; transform: none; pointer-events: auto; }
-.fn-replay svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fn-frame { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #fbefe0; box-shadow: 0 0 0 1px rgba(241, 220, 160, 0.9), 0 0 0 5px rgba(255, 250, 238, 0.92), 0 0 0 6px rgba(201, 164, 92, 0.75), 0 30px 50px -24px rgba(10, 30, 70, 0.8); }
+.fn-art, .fn-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .fn-drawn .fn-bg { object-position: 62% 50%; transform-origin: 62% 70%; animation: fn-drift 16s ease-in-out infinite alternate; }
 @keyframes fn-drift { from { transform: scale(1); } to { transform: scale(1.08); } }
 .fn-drawn::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(253, 238, 236, 0) 14%, rgba(253, 238, 236, 0.78) 24%, rgba(253, 238, 236, 0.7) 52%, rgba(253, 238, 236, 0) 64%); }

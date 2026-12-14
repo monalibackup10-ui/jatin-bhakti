@@ -3,6 +3,7 @@
 // watercolour and reveals the first page.
 import { reducedMotion } from '../lib/util.js';
 import { buildWatercolorMask } from './watercolor.js';
+import { initMonogramVideo } from '../art/monogram-video.js';
 
 const WC_FRAMES = 60; // ~25 frames a second: a smooth wash
 const WC_MS = 2400;
@@ -23,12 +24,15 @@ export function initOpening({ music }) {
 
   const calm = reducedMotion();
   const timers = [];
+  const monoVideo = initMonogramVideo(el, { calm });
   const stage = (n, ms) => timers.push(setTimeout(() => el.classList.add(`stage-${n}`), calm ? 0 : ms));
   const begin = () => {
     stage(0, 0); // side frames slide in from the edges
     stage(1, 80); // 0–2 s: the hands glide in from both sides until they almost touch
     stage(2, 1600); // while the hands settle: the gold ring draws, the JB is written in, the scene blooms, a shimmer
-    stage(3, 4000); // tap prompt: gold letters drift in, then the lotus divider
+    if (monoVideo) timers.push(setTimeout(() => monoVideo.play(), calm ? 0 : 1600)); // the watercolour monogram paints itself in
+    const tapAt = monoVideo ? 5600 : 4000; // with the watercolour clip: once its JB is painted in
+    stage(3, tapAt); // tap prompt: gold letters drift in, then the lotus divider
     // the tap prompt: one span per letter, each drifting into place (CSS), then a gentle float
     const type = el.querySelector('.op-type');
     if (!type) return;
@@ -38,7 +42,7 @@ export function initOpening({ music }) {
       .join('');
     const done = () => type.closest('.op-tap')?.classList.add('is-typed');
     if (calm) { done(); return; }
-    timers.push(setTimeout(done, 4000 + text.length * 60 + 900));
+    timers.push(setTimeout(done, tapAt + text.length * 60 + 900));
   };
   // start only once the hands and monogram are decoded, so nothing pops in half-drawn
   // (never wait longer than 1.5 s)

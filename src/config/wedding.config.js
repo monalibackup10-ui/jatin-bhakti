@@ -44,8 +44,14 @@ export const wedding = {
     // Monogram shown after the handshake:
     // 'layers' the gold J&B monogram below: the gold ring draws itself, the JB is written in
     //          with a gold shimmer, then the peacocks, elephant, domes and leaves bloom in;
-    // 'gold'   a drawn gold circle with a laurel, couple.monogram initials and a watercolour skyline.
-    monogramStyle: 'layers',
+    // 'gold'   a drawn gold circle with a laurel, couple.monogram initials and a watercolour skyline;
+    // 'video'  the watercolour J&B clip below, played once on the sky (its white paper made see-through).
+    monogramStyle: 'video',
+    // Watercolour J&B monogram clip (white background) and its last frame as a still.
+    monogramVideo: {
+      src: './images/jb-watercolour.mp4',
+      still: './images/jb-watercolour.webp',
+    },
     // Transparent layers of the same size, cut from the gold J&B monogram animation.
     monogramArt: {
       ring: './images/jb-gold-ring.webp',

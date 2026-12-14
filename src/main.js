@@ -16,6 +16,7 @@ import { monogramSVG } from './art/monogram.js';
 import { handsMarkup } from './art/hands.js';
 import { monogramLayers } from './art/monogram-layers.js';
 import { monogramGold } from './art/monogram-gold.js';
+import { monogramVideo } from './art/monogram-video.js';
 import { leafStripSVG, sareeDrapeSVG } from './art/drapes.js';
 import { heroSceneSVG, blossomSVG, treeSVG, ornamentSVG, cloudSVG } from './art/hero.js';
 
@@ -68,7 +69,13 @@ const opening = `
   <div class="sky sky-photo" aria-hidden="true" style="background-image:url('${esc(W.opening.background)}')"></div>
   <div class="op-stage">
     <div class="op-center">
-      ${W.opening.monogramStyle === 'layers'
+      ${W.opening.monogramStyle === 'video'
+        ? monogramVideo({
+          src: esc(W.opening.monogramVideo.src),
+          still: esc(W.opening.monogramVideo.still || ''),
+          title: `${esc(W.couple.monogram.first)} & ${esc(W.couple.monogram.second)} monogram`,
+        })
+        : W.opening.monogramStyle === 'layers'
         ? monogramLayers({
           art: Object.fromEntries(Object.entries(W.opening.monogramArt).map(([k, v]) => [k, esc(v)])),
           title: `${esc(W.couple.monogram.first)} & ${esc(W.couple.monogram.second)} monogram`,

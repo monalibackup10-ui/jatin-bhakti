@@ -131,13 +131,13 @@ export const wedding = {
       photo: null, // optional portrait: './photos/bride.jpg'
       relation: 'Daughter of',
       parents: 'Purushottam and Late\u00a0Charulata Adhiya', // \u00a0 keeps "Late Charulata" on one line
-      familyName: 'The Bhupta (Adhiya) Family', // used in the thank-you sign-off
+      familyName: 'Bhupta (Adhiya) Family', // used in the thank-you sign-off
     },
     groom: {
       photo: null,
       relation: 'Son of',
       parents: 'Dineshbhai and Rachana Sadrani',
-      familyName: 'The Sadrani Family',
+      familyName: 'Sadrani Family',
     },
     // Grandparents or elders whose blessings you'd like to mention.
     blessings: 'The Sadrani Family & the Bhupta (Adhiya) Family',

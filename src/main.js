@@ -12,7 +12,6 @@ import { wedding } from './config/wedding.config.js';
 import { formatRange, formatDate, formatTime, dateParts } from './lib/dates.js';
 import { esc, isSafeUrl } from './lib/util.js';
 import { sharedDefs } from './art/defs.js';
-import { monogramSVG } from './art/monogram.js';
 import { handsMarkup } from './art/hands.js';
 import { monogramLayers } from './art/monogram-layers.js';
 import { monogramGold } from './art/monogram-gold.js';
@@ -360,7 +359,7 @@ const thanks = `
   <p class="thanks-line">${esc(T.line)}</p>
   <p class="eyebrow">${esc(T.signoff)}</p>
   <p class="thanks-fam">${W.couple.displayOrder.map((k) => field(W.family[k].familyName, P[`${k}Family`], 'fam')).join('<span class="amp">&amp;</span>')}</p>
-  <div class="thanks-mono">${monogramSVG()}</div>
+  ${T.monogram ? `<div class="thanks-mono"><img src="${esc(T.monogram)}" alt="${esc(W.couple.monogram.first)} &amp; ${esc(W.couple.monogram.second)} monogram" decoding="async" draggable="false"></div>` : ''}
   <p class="thanks-meta">${esc(names[0])} &amp; ${esc(names[1])} · ${esc(weddingDay)}</p>
 </footer>`;
 

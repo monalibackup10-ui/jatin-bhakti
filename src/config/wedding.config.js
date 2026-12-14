@@ -246,6 +246,7 @@ export const wedding = {
     title: 'For being a part of our story.',
     line: 'We cannot wait to celebrate this beautiful beginning with you.',
     signoff: 'With love',
+    monogram: './images/jb-watercolour-letters.webp', // JB initials in the round seal at the bottom
   },
 
   /* MUSIC: src null = a gentle melody generated in the browser.

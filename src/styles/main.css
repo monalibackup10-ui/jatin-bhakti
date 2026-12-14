@@ -624,7 +624,8 @@ body.is-open .bl-right { animation-name: sway-r; transform-origin: top right; }
 .thanks-fam { font-family: var(--f-caps); letter-spacing: 0.12em; font-size: clamp(0.95rem, 3.6vw, 1.15rem); margin: 0 0 1.8rem; }
 .thanks-fam .fam { display: block; }
 .thanks-fam .amp { display: block; font-family: var(--f-script); font-size: 1.6em; line-height: 1.1; color: var(--gold-l); margin: 0.1em 0; }
-.thanks-mono { width: 124px; margin: 0 auto 0.8rem; padding: 3px; border-radius: 50%; background: #fffaf0; box-shadow: 0 0 0 1px rgba(241, 220, 160, 0.6), 0 14px 30px -12px rgba(0, 0, 0, 0.6); }
+.thanks-mono { width: 124px; aspect-ratio: 1; margin: 0 auto 0.8rem; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #fffdf6 0%, #fbf1dc 100%); box-shadow: inset 0 0 0 3px #fffaf0, inset 0 0 0 4.5px rgba(201, 162, 75, 0.75), 0 0 0 1px rgba(241, 220, 160, 0.6), 0 14px 30px -12px rgba(0, 0, 0, 0.6); }
+.thanks-mono img { width: 74%; height: auto; margin-top: -2%; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 1px 1px rgba(120, 80, 20, 0.3)); }
 .thanks-meta { font-family: var(--f-caps); font-size: 0.66rem; letter-spacing: 0.24em; color: rgba(255, 255, 255, 0.7); margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {

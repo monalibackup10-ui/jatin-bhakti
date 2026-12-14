@@ -18,7 +18,7 @@ A mobile-first wedding invitation in sky blue, white, royal blue and antique gol
 | 8 | **Venue** | Venue name, address and an "Explore Venue" Google Maps button. |
 | 9 | **Two Families, One Beautiful Beginning** | A gold family tree with two intertwined trunks. |
 | 10 | **Wishes** | Guests write a blessing; wishes appear as cards in a swipeable carousel. |
-| — | **Thank you** | "For being a part of our story", signed by both families. |
+| — | **Thank you** | "For being a part of our story", signed by both families, with the red-and-blue JB initials in a round seal (`thanks.monogram`). |
 
 ## Adding your photos and details: one file
 
@@ -103,7 +103,6 @@ src/config/wedding.config.js   ← all text, dates, photos (edit here)
 src/art/hands.js               joined hands (opening)
 src/art/hero.js                temple scene, blossoms, family tree, ornaments, clouds
 src/art/couple.js              illustrated Maharashtrian bride & groom
-src/art/monogram.js            floral S&R crest
 src/art/monogram-video.js      opening watercolour monogram clip (white paper made transparent)
 src/art/scenes.js              Haldi / Sangeet / Phere / Wedding illustrations
 src/features/                  opening, music, carousel, function-card clips, envelope / scratch card, flip clock, wishes, petals

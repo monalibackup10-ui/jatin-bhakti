@@ -140,7 +140,7 @@ export const wedding = {
       familyName: 'Sadrani Family',
     },
     // Grandparents or elders whose blessings you'd like to mention.
-    blessings: 'The Sadrani Family & the Bhupta (Adhiya) Family',
+    blessings: 'Sadrani Family & Bhupta (Adhiya) Family',
     closingLine: 'and all our loved ones',
   },
 

@@ -92,7 +92,7 @@ export const wedding = {
     // The empty area of the artwork where the names and date are written,
     // as percentages of the image. Adjust if you change the artwork.
     textArea: { top: '17%', left: '9%', width: '82%' },
-    monogram: './images/jb-letters.webp', // small gold initials above the names (null for none)
+    monogram: './images/jb-watercolour-letters.webp', // small JB initials above the names, from the watercolour monogram (null for none)
     tagline: 'As they begin their forever',
     divider: './images/rose-divider.webp', // flower separator between the names and the date
     // Date written under the names on this page (null = the celebration dates below).

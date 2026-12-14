@@ -7,8 +7,6 @@ export function initMusic(cfg) {
   let muted = false; // music is meant to be on; guests can mute it
   let playing = false;
   let engine = null;
-  let delayTimer = 0; // the first automatic start waits cfg.startDelay seconds
-  let delayUsed = false;
 
   const setUI = () => {
     if (!btn) return;
@@ -20,8 +18,6 @@ export function initMusic(cfg) {
   const getEngine = () => (engine ||= cfg.src ? fileEngine(cfg) : synthEngine(cfg));
 
   async function start() {
-    clearTimeout(delayTimer);
-    delayTimer = 0;
     if (muted || playing) return;
     playing = true; // show it as on at once: a song file can take a moment to start
     setUI();
@@ -32,21 +28,7 @@ export function initMusic(cfg) {
       setUI();
     }
   }
-  // The automatic start after the guest's first tap. With cfg.startDelay the audio is
-  // unlocked now (phones only allow sound that starts during a tap) and plays later.
-  function autoStart() {
-    const delay = Number(cfg.startDelay) || 0;
-    if (delayTimer) return Promise.resolve(); // already waiting
-    if (delayUsed || delay <= 0) return start();
-    delayUsed = true;
-    if (muted || playing || delayTimer) return Promise.resolve();
-    Promise.resolve(getEngine().unlock?.()).catch(() => {});
-    delayTimer = setTimeout(() => { delayTimer = 0; start(); }, delay * 1000);
-    return Promise.resolve();
-  }
   function stop() {
-    clearTimeout(delayTimer);
-    delayTimer = 0;
     engine?.pause();
     playing = false;
     setUI();
@@ -67,8 +49,8 @@ export function initMusic(cfg) {
   // Browsers only allow sound after a guest interacts: start on the first touch/click/key.
   const firstGesture = (e) => {
     if (btn && btn.contains(e.target)) return;
-    autoStart().then(() => {
-      if (playing || delayTimer) ['pointerdown', 'keydown', 'touchend'].forEach((t) => window.removeEventListener(t, firstGesture, true));
+    start().then(() => {
+      if (playing) ['pointerdown', 'keydown', 'touchend'].forEach((t) => window.removeEventListener(t, firstGesture, true));
     });
   };
   ['pointerdown', 'keydown', 'touchend'].forEach((t) => window.addEventListener(t, firstGesture, true));
@@ -85,7 +67,7 @@ export function initMusic(cfg) {
   });
   setUI();
   return {
-    start: autoStart,
+    start,
     get playing() {
       return playing;
     },
@@ -96,22 +78,20 @@ export function initMusic(cfg) {
 }
 
 function fileEngine(cfg) {
-  const a = new Audio(cfg.src);
-  a.loop = true;
+  // cfg.startAt: seconds into the song where it begins (and where it loops back to)
+  const from = Math.max(0, Number(cfg.startAt) || 0);
+  const a = new Audio(from ? `${cfg.src}#t=${from}` : cfg.src);
+  a.loop = !from;
   a.volume = cfg.volume ?? 0.5;
   a.preload = 'auto';
-  let wanted = false;
+  let started = false;
+  if (from) a.addEventListener('ended', () => { a.currentTime = from; a.play().catch(() => {}); });
   return {
-    play: () => { wanted = true; a.muted = false; return a.play(); },
-    pause: () => { wanted = false; a.pause(); },
-    // play silently for a moment during the guest's tap so a later play() is allowed
-    unlock: () => {
-      a.muted = true;
-      return a.play().then(() => {
-        if (!wanted) { a.pause(); a.currentTime = 0; }
-        a.muted = false;
-      }, () => { a.muted = false; });
+    play: () => {
+      if (!started && from) { started = true; try { if (a.currentTime < from) a.currentTime = from; } catch { /* the #t= start covers it */ } }
+      return a.play();
     },
+    pause: () => a.pause(),
   };
 }
 
@@ -232,7 +212,6 @@ function synthEngine(cfg) {
   }
 
   return {
-    unlock: () => ctx.resume(),
     async play() {
       await ctx.resume();
       const now = ctx.currentTime;

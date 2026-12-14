@@ -250,7 +250,7 @@ export const wedding = {
   music: {
     src: './music/vela-milan-ni.mp3', // Vela Milan Ni (Jigardan Gadhavi, Yati Upadhyay)
     volume: 0.5,
-    startDelay: 10, // seconds after the guest's first tap before the music begins (0 = at once)
+    startAt: 10, // seconds into the song where it begins, and where it loops back to (0 = from the start)
   },
 
   placeholders: {

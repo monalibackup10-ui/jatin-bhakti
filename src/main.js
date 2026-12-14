@@ -228,7 +228,6 @@ const letter = (cls) => `
       <p class="eyebrow">${esc(C.revealTitle)}</p>
       <p class="scratch-date">${esc(formatDate(C.date))}</p>
       <p class="scratch-line">${esc(C.revealLine)}</p>
-      <p class="scratch-place">${esc(W.celebration.destination)}</p>
     </div>`;
 // A sealed envelope: tap it, the wax seal pops, the flap opens and the letter with the date rises out.
 const envelopeCard = () => `

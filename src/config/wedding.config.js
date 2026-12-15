@@ -294,8 +294,9 @@ export const wedding = {
 
   site: {
     // Browser tab and link previews (WhatsApp, Facebook…): title, description and the share image.
-    title: `${N1} & ${N2} · Wedding Invitation`,
-    description: `${N1} and ${N2} invite you to their wedding, 3 February 2027, Hinganghat.`,
+    // Both versions share the same preview text, groom first.
+    title: `${GROOM} & ${BRIDE} | Wedding Invitation`,
+    description: `${GROOM} and ${BRIDE} invite you to their wedding, 3 February 2027, Hinganghat.`,
     // Where this version is shared from; link previews need the full address of the image.
     url: GROOM_FIRST
       ? 'https://shutterbuggalleries.in/jatin-bhakti-wedding-invite/'

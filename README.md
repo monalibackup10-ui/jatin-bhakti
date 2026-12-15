@@ -116,7 +116,7 @@ Both versions are also served from the photography site (Hostinger deploys the `
 To update them, run `npm run build:all`, copy `dist/` (without `groom-first/`) into `bhakti-jatin-wedding-invite/` and `dist/groom-first/` into `jatin-bhakti-wedding-invite/` in that repo, then push.
 
 ### Link previews (WhatsApp, Facebook…)
-The page title, description and share image come from `site` in the config. `site.url` is the address each version is shared from (the shutterbuggalleries.in links above); previews need the full address of the image, so it is built from that. The share image is `public/images/og-image.jpg` (1200×630), a capture of the invite's opening screen.
+The page title, description and share image come from `site` in the config. Both versions use the same preview text, groom first ("Jatin & Bhakti | Wedding Invitation"). `site.url` is the address each version is shared from (the shutterbuggalleries.in links above); previews need the full address of the image, so it is built from that. The share image is `public/images/og-image.jpg` (1200×630), a capture of the invite's opening screen.
 
 ## Project structure
 ```

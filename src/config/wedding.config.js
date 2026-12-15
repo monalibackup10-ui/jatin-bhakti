@@ -24,8 +24,8 @@ export const wedding = {
   couple: {
     bride: { firstName: 'Bhakti' },
     groom: { firstName: 'Jatin' },
-    // Order the names appear in ("Jatin & Bhakti").
-    displayOrder: ['groom', 'bride'],
+    // Order the names appear in ("Bhakti & Jatin"): the bride first.
+    displayOrder: ['bride', 'groom'],
     monogram: { first: 'J', second: 'B' },
   },
 
@@ -115,11 +115,11 @@ export const wedding = {
     // (x% y%, optional); alt: a short description for screen readers.
     photos: [
       { image: './photos/moment-4.webp', focus: '55% 50%', caption: 'A flower for her hair', alt: 'Jatin tucking a flower into Bhakti’s hair in a sunlit forest' },
-      { image: './photos/moment-6.webp', focus: '51% 50%', caption: 'Laughing our way to forever', alt: 'Jatin and Bhakti laughing together on a grassy meadow' },
-      { image: './photos/moment-2.webp', focus: '54% 50%', caption: 'Lost in each other', alt: 'Jatin and Bhakti close together in a green forest by a waterfall' },
-      { image: './photos/moment-3.webp', focus: '50% 70%', caption: 'By the waterfall, just us two', alt: 'Jatin and Bhakti sitting on a fallen log in front of a waterfall' },
+      { image: './photos/moment-6.webp', focus: '51% 50%', caption: 'Laughing our way to forever', alt: 'Bhakti and Jatin laughing together on a grassy meadow' },
+      { image: './photos/moment-2.webp', focus: '54% 50%', caption: 'Lost in each other', alt: 'Bhakti and Jatin close together in a green forest by a waterfall' },
+      { image: './photos/moment-3.webp', focus: '50% 70%', caption: 'By the waterfall, just us two', alt: 'Bhakti and Jatin sitting on a fallen log in front of a waterfall' },
       { image: './photos/moment-5.webp', focus: '35% 25%', caption: 'That smile, that look', alt: 'Bhakti smiling over her shoulder at Jatin' },
-      { image: './photos/moment-7.webp', focus: '64% 50%', caption: 'Under the evening lights', alt: 'Jatin and Bhakti in silhouette against warm lights at night' },
+      { image: './photos/moment-7.webp', focus: '64% 50%', caption: 'Under the evening lights', alt: 'Bhakti and Jatin in silhouette against warm lights at night' },
     ],
   },
 
@@ -140,7 +140,7 @@ export const wedding = {
       familyName: 'Sadrani Family',
     },
     // Grandparents or elders whose blessings you'd like to mention.
-    blessings: 'Sadrani Family & Bhupta (Adhiya) Family',
+    blessings: 'Bhupta (Adhiya) Family & Sadrani Family',
     closingLine: 'and all our loved ones',
   },
 
@@ -266,9 +266,9 @@ export const wedding = {
   },
 
   site: {
-    title: 'Jatin & Bhakti · 3 February 2027 · Hinganghat',
+    title: 'Bhakti & Jatin · 3 February 2027 · Hinganghat',
     description:
-      'Jatin & Bhakti invite you to celebrate their wedding at Jalaram Resort and Celebrations, Hinganghat (Wardha) on 3 February 2027. Two Cities. Two Families. One Forever.',
+      'Bhakti & Jatin invite you to celebrate their wedding at Jalaram Resort and Celebrations, Hinganghat (Wardha) on 3 February 2027. Two Cities. Two Families. One Forever.',
   },
 };
 

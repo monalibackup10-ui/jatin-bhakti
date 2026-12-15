@@ -20,12 +20,27 @@
  * ============================================================
  */
 
+// NAME ORDER: the site is built bride first ("Bhakti & Jatin"). Building with
+// VITE_ORDER=groom-first (npm run build:groom) puts the groom first everywhere
+// instead: names, families, the blessings line, the page title.
+const ORDER =
+  (import.meta.env && import.meta.env.VITE_ORDER) ||
+  (typeof process !== 'undefined' && process.env && process.env.VITE_ORDER) ||
+  'bride-first';
+const GROOM_FIRST = ORDER === 'groom-first';
+const BRIDE = 'Bhakti';
+const GROOM = 'Jatin';
+const BRIDE_FAMILY = 'Bhupta (Adhiya) Family';
+const GROOM_FAMILY = 'Sadrani Family';
+const [N1, N2] = GROOM_FIRST ? [GROOM, BRIDE] : [BRIDE, GROOM];
+const [F1, F2] = GROOM_FIRST ? [GROOM_FAMILY, BRIDE_FAMILY] : [BRIDE_FAMILY, GROOM_FAMILY];
+
 export const wedding = {
   couple: {
-    bride: { firstName: 'Bhakti' },
-    groom: { firstName: 'Jatin' },
-    // Order the names appear in ("Bhakti & Jatin"): the bride first.
-    displayOrder: ['bride', 'groom'],
+    bride: { firstName: BRIDE },
+    groom: { firstName: GROOM },
+    // Order the names appear in (see NAME ORDER above).
+    displayOrder: GROOM_FIRST ? ['groom', 'bride'] : ['bride', 'groom'],
     monogram: { first: 'J', second: 'B' },
   },
 
@@ -115,11 +130,11 @@ export const wedding = {
     // (x% y%, optional); alt: a short description for screen readers.
     photos: [
       { image: './photos/moment-4.webp', focus: '55% 50%', caption: 'A flower for her hair', alt: 'Jatin tucking a flower into Bhakti’s hair in a sunlit forest' },
-      { image: './photos/moment-6.webp', focus: '51% 50%', caption: 'Laughing our way to forever', alt: 'Bhakti and Jatin laughing together on a grassy meadow' },
-      { image: './photos/moment-2.webp', focus: '54% 50%', caption: 'Lost in each other', alt: 'Bhakti and Jatin close together in a green forest by a waterfall' },
-      { image: './photos/moment-3.webp', focus: '50% 70%', caption: 'By the waterfall, just us two', alt: 'Bhakti and Jatin sitting on a fallen log in front of a waterfall' },
+      { image: './photos/moment-6.webp', focus: '51% 50%', caption: 'Laughing our way to forever', alt: `${N1} and ${N2} laughing together on a grassy meadow` },
+      { image: './photos/moment-2.webp', focus: '54% 50%', caption: 'Lost in each other', alt: `${N1} and ${N2} close together in a green forest by a waterfall` },
+      { image: './photos/moment-3.webp', focus: '50% 70%', caption: 'By the waterfall, just us two', alt: `${N1} and ${N2} sitting on a fallen log in front of a waterfall` },
       { image: './photos/moment-5.webp', focus: '35% 25%', caption: 'That smile, that look', alt: 'Bhakti smiling over her shoulder at Jatin' },
-      { image: './photos/moment-7.webp', focus: '64% 50%', caption: 'Under the evening lights', alt: 'Bhakti and Jatin in silhouette against warm lights at night' },
+      { image: './photos/moment-7.webp', focus: '64% 50%', caption: 'Under the evening lights', alt: `${N1} and ${N2} in silhouette against warm lights at night` },
     ],
   },
 
@@ -131,16 +146,16 @@ export const wedding = {
       photo: null, // optional portrait: './photos/bride.jpg'
       relation: 'Daughter of',
       parents: 'Purushottam and Late\u00a0Charulata Adhiya', // \u00a0 keeps "Late Charulata" on one line
-      familyName: 'Bhupta (Adhiya) Family', // used in the thank-you sign-off
+      familyName: BRIDE_FAMILY, // used in the thank-you sign-off
     },
     groom: {
       photo: null,
       relation: 'Son of',
       parents: 'Dineshbhai and Rachana Sadrani',
-      familyName: 'Sadrani Family',
+      familyName: GROOM_FAMILY,
     },
     // Grandparents or elders whose blessings you'd like to mention.
-    blessings: 'Bhupta (Adhiya) Family & Sadrani Family',
+    blessings: `${F1} & ${F2}`,
     closingLine: 'and all our loved ones',
   },
 
@@ -266,9 +281,9 @@ export const wedding = {
   },
 
   site: {
-    title: 'Bhakti & Jatin · 3 February 2027 · Hinganghat',
+    title: `${N1} & ${N2} · 3 February 2027 · Hinganghat`,
     description:
-      'Bhakti & Jatin invite you to celebrate their wedding at Jalaram Resort and Celebrations, Hinganghat (Wardha) on 3 February 2027. Two Cities. Two Families. One Forever.',
+      `${N1} & ${N2} invite you to celebrate their wedding at Jalaram Resort and Celebrations, Hinganghat (Wardha) on 3 February 2027. Two Cities. Two Families. One Forever.`,
   },
 };
 

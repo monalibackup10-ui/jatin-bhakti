@@ -1,17 +1,21 @@
-import { defineConfig } from 'vite';
-import { wedding } from './src/config/wedding.config.js';
+import { defineConfig, loadEnv } from 'vite';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-export default defineConfig({
-  // Relative asset paths: works on Netlify, Vercel, GitHub Pages sub-paths or any static host.
-  base: './',
-  plugins: [
-    {
-      name: 'wedding-meta',
-      transformIndexHtml: (html) =>
-        html.replaceAll('%WEDDING_TITLE%', esc(wedding.site.title)).replaceAll('%WEDDING_DESCRIPTION%', esc(wedding.site.description)),
-    },
-  ],
-  build: { target: 'es2019', assetsInlineLimit: 4096 },
+export default defineConfig(async ({ mode }) => {
+  // the name order (VITE_ORDER, e.g. from .env.groom-first) must be known before the config is read
+  process.env.VITE_ORDER ||= loadEnv(mode, process.cwd(), 'VITE_').VITE_ORDER || '';
+  const { wedding } = await import('./src/config/wedding.config.js');
+  return {
+    // Relative asset paths: works on Netlify, Vercel, GitHub Pages sub-paths or any static host.
+    base: './',
+    plugins: [
+      {
+        name: 'wedding-meta',
+        transformIndexHtml: (html) =>
+          html.replaceAll('%WEDDING_TITLE%', esc(wedding.site.title)).replaceAll('%WEDDING_DESCRIPTION%', esc(wedding.site.description)),
+      },
+    ],
+    build: { target: 'es2019', assetsInlineLimit: 4096 },
+  };
 });

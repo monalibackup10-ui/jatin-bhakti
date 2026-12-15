@@ -93,9 +93,19 @@ This creates the static site in **`dist/`**. Asset paths are relative, so it wor
 - **Netlify:** drag `dist/` onto https://app.netlify.com/drop, or connect the repo (build `npm run build`, publish `dist`).
 - **Vercel / Cloudflare Pages:** import the repo; framework preset "Vite", output `dist`.
 - **Hostinger / cPanel:** upload the *contents* of `dist/` into `public_html`.
-- **GitHub Pages:** `npx gh-pages -d dist`.
+- **GitHub Pages:** pushing to `main` deploys automatically (`.github/workflows/pages.yml`).
 
 Rebuild and redeploy after each change to the config or the photos.
+
+### Two versions: bride first and groom first
+The site is built **bride first** ("Bhakti & Jatin", Bhupta (Adhiya) Family first). A **groom first** copy ("Jatin & Bhakti", Sadrani Family first, the groom's side first in the invite) comes from the same files:
+
+```bash
+npm run build:groom   # groom-first copy only, into dist/groom-first/
+npm run build:all     # both: dist/ (bride first) and dist/groom-first/
+```
+
+The order is set by `VITE_ORDER` (`.env.groom-first` sets it to `groom-first` for `--mode groom-first`); the config builds the names, family names, blessings line and page title from it. GitHub Pages runs `build:all`, so both are live: the bride-first site at the root and the groom-first one under `/groom-first/`.
 
 ## Project structure
 ```

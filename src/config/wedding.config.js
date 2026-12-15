@@ -293,9 +293,14 @@ export const wedding = {
   },
 
   site: {
-    title: `${N1} & ${N2} · 3 February 2027 · Hinganghat`,
-    description:
-      `${N1} & ${N2} invite you to celebrate their wedding at Jalaram Resort and Celebrations, Hinganghat (Wardha) on 3 February 2027. Two Cities. Two Families. One Forever.`,
+    // Browser tab and link previews (WhatsApp, Facebook…): title, description and the share image.
+    title: `${N1} & ${N2} · Wedding Invitation`,
+    description: `${N1} and ${N2} invite you to their wedding, 3 February 2027, Hinganghat.`,
+    // Where this version is shared from; link previews need the full address of the image.
+    url: GROOM_FIRST
+      ? 'https://shutterbuggalleries.in/jatin-bhakti-wedding-invite/'
+      : 'https://shutterbuggalleries.in/bhakti-jatin-wedding-invite/',
+    shareImage: 'images/og-image.jpg', // 1200×630, the opening screen of the invite
   },
 };
 

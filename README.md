@@ -107,6 +107,17 @@ npm run build:all     # both: dist/ (bride first) and dist/groom-first/
 
 The order is set by `VITE_ORDER` (`.env.groom-first` sets it to `groom-first` for `--mode groom-first`); the config builds the names, family names, blessings line, page title and the list of celebration cards from it. GitHub Pages runs `build:all`, so both are live: the bride-first site at the root and the groom-first one under `/groom-first/`.
 
+### Live on shutterbuggalleries.in
+Both versions are also served from the photography site (Hostinger deploys the `shutterbuggalleries.in` repo on every push):
+
+- bride first: https://shutterbuggalleries.in/bhakti-jatin-wedding-invite/
+- groom first: https://shutterbuggalleries.in/jatin-bhakti-wedding-invite/
+
+To update them, run `npm run build:all`, copy `dist/` (without `groom-first/`) into `bhakti-jatin-wedding-invite/` and `dist/groom-first/` into `jatin-bhakti-wedding-invite/` in that repo, then push.
+
+### Link previews (WhatsApp, Facebook…)
+The page title, description and share image come from `site` in the config. `site.url` is the address each version is shared from (the shutterbuggalleries.in links above); previews need the full address of the image, so it is built from that. The share image is `public/images/og-image.jpg` (1200×630), a capture of the invite's opening screen.
+
 ## Project structure
 ```
 src/config/wedding.config.js   ← all text, dates, photos (edit here)

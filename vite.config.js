@@ -13,7 +13,11 @@ export default defineConfig(async ({ mode }) => {
       {
         name: 'wedding-meta',
         transformIndexHtml: (html) =>
-          html.replaceAll('%WEDDING_TITLE%', esc(wedding.site.title)).replaceAll('%WEDDING_DESCRIPTION%', esc(wedding.site.description)),
+          html
+            .replaceAll('%WEDDING_TITLE%', esc(wedding.site.title))
+            .replaceAll('%WEDDING_DESCRIPTION%', esc(wedding.site.description))
+            .replaceAll('%WEDDING_URL%', esc(wedding.site.url))
+            .replaceAll('%WEDDING_IMAGE%', esc(new URL(wedding.site.shareImage, wedding.site.url).href)),
       },
     ],
     build: { target: 'es2019', assetsInlineLimit: 4096 },

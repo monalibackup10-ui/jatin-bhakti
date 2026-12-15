@@ -14,7 +14,7 @@ A mobile-first wedding invitation in sky blue, white, royal blue and antique gol
 | 4 | **Our Moments** | Swipeable gallery of keepsake cards (cream card, gold double border, arched gold photo frame, maroon script caption) with six pre-wedding photos (`public/photos/moment-*.webp`, shown in the order listed in the config) with captions and an `01 / 06` counter. |
 | 5 | **Bride / Groom** | "We joyfully invite you…", each side's name and parents, and a blessings line for grandparents. |
 | 6 | **A date to remember** | A royal-blue scratch card with gold corner flourishes, a gold lotus and *Scratch Here* in cream. Scratching it reveals the wedding date on a cream card, then a **flip-clock countdown** appears, counting to 12:30 PM on 3 Feb 2027 in India time. (Set `countdown.style: 'envelope'` for the sealed envelope that opens on a tap instead.) |
-| 7 | **The Celebrations** | A swipeable carousel of portrait function cards showing the finished invitation cards (still pictures, `public/images/fn-*.webp`, set by each event's `card`) for Mandap Muhurat (2 Feb, 9:30 AM), Phoolon Ki Haldi (2 Feb, 3 PM), Ras Garba (2 Feb, 8 PM onwards) and the Wedding (3 Feb, 12:30 PM onwards). An event without a card picture gets the same layout drawn over a picture. |
+| 7 | **The Celebrations** | A swipeable carousel of portrait function cards showing the finished invitation cards (still pictures, `public/images/fn-*.webp`, set by each event's `card`) for Mandap Muhurat (2 Feb, 9:30 AM), Phoolon Ki Haldi (2 Feb, 3 PM), Ras Garba (2 Feb, 8 PM onwards) and the Wedding (3 Feb, 12:30 PM onwards). The groom-first version shows the Baarat (3 Feb, 9 AM onwards) third instead of Mandap Muhurat (an event's `only: 'bride-first'` / `'groom-first'` keeps it to one version). An event without a card picture gets the same layout drawn over a picture. |
 | 8 | **Venue** | Venue name, address and an "Explore Venue" Google Maps button. |
 | 9 | **Two Families, One Beautiful Beginning** | A gold family tree with two intertwined trunks. |
 | 10 | **Wishes** | Guests write a blessing; wishes appear as cards in a swipeable carousel. |
@@ -105,7 +105,7 @@ npm run build:groom   # groom-first copy only, into dist/groom-first/
 npm run build:all     # both: dist/ (bride first) and dist/groom-first/
 ```
 
-The order is set by `VITE_ORDER` (`.env.groom-first` sets it to `groom-first` for `--mode groom-first`); the config builds the names, family names, blessings line and page title from it. GitHub Pages runs `build:all`, so both are live: the bride-first site at the root and the groom-first one under `/groom-first/`.
+The order is set by `VITE_ORDER` (`.env.groom-first` sets it to `groom-first` for `--mode groom-first`); the config builds the names, family names, blessings line, page title and the list of celebration cards from it. GitHub Pages runs `build:all`, so both are live: the bride-first site at the root and the groom-first one under `/groom-first/`.
 
 ## Project structure
 ```

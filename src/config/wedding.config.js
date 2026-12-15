@@ -47,7 +47,7 @@ export const wedding = {
   timezone: 'Asia/Kolkata',
 
   celebration: {
-    startDate: '2027-02-02', // Mandap Muhurat, Phoolon Ki Haldi and Ras Garba
+    startDate: '2027-02-02', // Mandap Muhurat (bride-first version), Phoolon Ki Haldi and Ras Garba
     endDate: '2027-02-03', // the wedding day
     destination: 'Hinganghat',
     tagline: 'Two Cities. Two Families. One Forever.',
@@ -185,6 +185,7 @@ export const wedding = {
   events: [
     {
       id: 'mandap',
+      only: 'bride-first', // shown in the bride-first version only
       name: 'Mandap Muhurat',
       date: '2027-02-02',
       time: '09:30',
@@ -212,6 +213,17 @@ export const wedding = {
       dressCode: null,
     },
     {
+      id: 'baarat',
+      only: 'groom-first', // shown in the groom-first version only
+      name: 'Baarat',
+      date: '2027-02-03',
+      time: '09:00',
+      onwards: true,
+      card: './images/fn-baarat.webp',
+      venue: { name: 'Jalaram Resort and Celebrations', address: 'Hinganghat, Wardha, Maharashtra', mapsUrl: 'https://share.google/xW2aTlbt9fZ0xWwaD' },
+      dressCode: null,
+    },
+    {
       id: 'wedding',
       name: 'Wedding',
       date: '2027-02-03',
@@ -221,7 +233,7 @@ export const wedding = {
       venue: { name: 'Jalaram Resort and Celebrations', address: 'Hinganghat, Wardha, Maharashtra', mapsUrl: 'https://share.google/xW2aTlbt9fZ0xWwaD' },
       dressCode: null,
     },
-  ],
+  ].filter((e) => !e.only || e.only === ORDER), // `only`: 'bride-first' or 'groom-first' for an event in one version
 
   /* 8 · VENUE: mapsUrl must be a real Google Maps link (or a share.google link) (no button link until then). */
   venue: {

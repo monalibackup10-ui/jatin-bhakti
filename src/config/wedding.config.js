@@ -296,7 +296,7 @@ export const wedding = {
     // Browser tab and link previews (WhatsApp, Facebook…): title, description and the share image.
     // Names follow the version's order: "Bhakti & Jatin" (bride first) or "Jatin & Bhakti" (groom first).
     title: `${N1} & ${N2} | Wedding Invitation`,
-    description: `${N1} and ${N2} invite you to their wedding, 3 February 2027, Hinganghat.`,
+    description: `${N1} and ${N2} invite you to their wedding.`,
     // Where this version is shared from; link previews need the full address of the image.
     url: GROOM_FIRST
       ? 'https://shutterbuggalleries.in/jatin-bhakti-wedding-invite/'

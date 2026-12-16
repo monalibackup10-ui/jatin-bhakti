@@ -130,7 +130,7 @@ export const wedding = {
     // (x% y%, optional); alt: a short description for screen readers.
     photos: [
       { image: './photos/moment-4.webp', focus: '55% 50%', caption: 'A flower for her hair', alt: 'Jatin tucking a flower into Bhakti’s hair in a sunlit forest' },
-      { image: './photos/moment-6.webp', focus: '51% 50%', caption: 'Laughing our way to forever', alt: `${N1} and ${N2} laughing together on a grassy meadow` },
+      { image: './photos/moment-8.webp', focus: '50% 60%', caption: 'Laughing our way to forever', alt: `${N1} and ${N2} holding hands on a green hillside` },
       { image: './photos/moment-2.webp', focus: '54% 50%', caption: 'Lost in each other', alt: `${N1} and ${N2} close together in a green forest by a waterfall` },
       { image: './photos/moment-3.webp', focus: '50% 70%', caption: 'By the waterfall, just us two', alt: `${N1} and ${N2} sitting on a fallen log in front of a waterfall` },
       { image: './photos/moment-5.webp', focus: '35% 25%', caption: 'That smile, that look', alt: 'Bhakti smiling over her shoulder at Jatin' },

@@ -134,7 +134,7 @@ export const wedding = {
       { image: './photos/moment-2.webp', focus: '54% 50%', caption: 'Lost in each other', alt: `${N1} and ${N2} close together in a green forest by a waterfall` },
       { image: './photos/moment-3.webp', focus: '50% 70%', caption: 'By the waterfall, just us two', alt: `${N1} and ${N2} sitting on a fallen log in front of a waterfall` },
       { image: './photos/moment-5.webp', focus: '35% 25%', caption: 'That smile, that look', alt: 'Bhakti smiling over her shoulder at Jatin' },
-      { image: './photos/moment-7.webp', focus: '64% 50%', caption: 'Under the evening lights', alt: `${N1} and ${N2} in silhouette against warm lights at night` },
+      { image: './photos/moment-9.webp', focus: '50% 45%', caption: 'Wrapped in laughter', alt: `${N1} and ${N2} laughing as he hugs her from behind on a grassy field` },
     ],
   },
 

@@ -67,6 +67,13 @@ export function initMusic(cfg) {
     }
   });
   setUI();
+
+  // Try to start straight away. Phones (and most browsers) block sound until the guest
+  // touches the page, so this usually fails quietly and the first tap starts it instead;
+  // a few desktop browsers allow it. Only for a song file: a blocked synth would not
+  // report that it was blocked.
+  if (cfg.src) start();
+
   return {
     start,
     get playing() {

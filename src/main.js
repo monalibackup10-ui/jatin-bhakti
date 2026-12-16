@@ -360,13 +360,20 @@ const thanks = `
   <p class="thanks-meta">${esc(names[0])} &amp; ${esc(names[1])} · ${esc(weddingDay)}</p>
 </footer>`;
 
+// small round music toggle in the bottom-right corner (works before the opening tap too)
+const musicBtn = `
+<button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="Play music">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.5 0 1 .1 1.5.4V5.6l11-2.1v12a2.5 2.5 0 1 1-2.5-2.5c.5 0 1 .1 1.5.4V7.7l-9 1.7v9.1z" fill="currentColor"/><path class="mb-slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+</button>`;
+
 /* ───────────── MOUNT ───────────── */
 document.body.insertAdjacentHTML('afterbegin', sharedDefs);
 document.getElementById('app').innerHTML = `
   ${opening}
   <canvas class="petals" id="petals" aria-hidden="true"></canvas>
   <main id="main">${hero}${moments}${family}${countdown}${celebrations}${venue}${beginning}${wishes}</main>
-  ${thanks}`;
+  ${thanks}
+  ${musicBtn}`;
 
 const music = initMusic(W.music);
 initOpening({ music });

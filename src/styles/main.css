@@ -256,17 +256,21 @@ a { color: inherit; }
 .petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
 
 /* ───────────── Music button ───────────── */
-/* music: a maroon pill in the bottom-right corner */
+/* music: a small maroon circle with a note in the bottom-right corner; crossed out while off, a soft pulse while on */
 .music-btn {
-  position: fixed; z-index: 120; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
-  padding: 12px 18px; border: 0; border-radius: 30px; cursor: pointer;
-  background: #8b1e3f; color: #fff; font: 500 15px/1 var(--f-display); letter-spacing: 0.02em;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); -webkit-tap-highlight-color: transparent;
+  position: fixed; z-index: 120; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
+  width: 40px; height: 40px; padding: 0; border: 1.5px solid rgba(255, 255, 255, 0.85); border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; background: #8b1e3f; color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25); -webkit-tap-highlight-color: transparent;
 }
+.music-btn svg { width: 20px; height: 20px; overflow: visible; }
 .music-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.music-btn .ic-on { display: none; }
-.music-btn.is-playing .ic-on { display: inline; }
-.music-btn.is-playing .ic-off { display: none; }
+.music-btn.is-playing .mb-slash { display: none; }
+.music-btn.is-playing::after {
+  content: ''; position: absolute; inset: -1.5px; border-radius: 50%; border: 2px solid #8b1e3f;
+  animation: ping 1.8s ease-out infinite; pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .music-btn.is-playing::after { animation: none; opacity: 0; } }
 @keyframes ping { to { transform: scale(1.35); opacity: 0; } }
 
 /* ───────────── 3 · Hero ───────────── */

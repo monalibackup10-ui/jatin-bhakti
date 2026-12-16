@@ -1,4 +1,4 @@
-// Background music. A play/pause button (#music-btn) is optional: the invite currently has none.
+// Background music with a small play/pause button (#music-btn) in the corner.
 // With no audio file configured, a soft romantic piano ballad over a warm string pad
 // is synthesised in the browser: no downloads needed.
 

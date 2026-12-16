@@ -151,7 +151,7 @@ export const wedding = {
     groom: {
       photo: null,
       relation: 'Son of',
-      parents: 'Dineshbhai and Rachana Sadrani',
+      parents: 'Dineshbhai and Rachanaben Sadrani',
       familyName: GROOM_FAMILY,
     },
     // Grandparents or elders whose blessings you'd like to mention.

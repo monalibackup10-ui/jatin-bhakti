@@ -30,7 +30,7 @@ const ORDER =
 const GROOM_FIRST = ORDER === 'groom-first';
 const BRIDE = 'Bhakti';
 const GROOM = 'Jatin';
-const BRIDE_FAMILY = 'Bhupta (Adhiya) Family';
+const BRIDE_FAMILY = 'Bhupta-Adhiya Family';
 const GROOM_FAMILY = 'Sadrani Family';
 const [N1, N2] = GROOM_FIRST ? [GROOM, BRIDE] : [BRIDE, GROOM];
 const [F1, F2] = GROOM_FIRST ? [GROOM_FAMILY, BRIDE_FAMILY] : [BRIDE_FAMILY, GROOM_FAMILY];

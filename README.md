@@ -98,7 +98,7 @@ This creates the static site in **`dist/`**. Asset paths are relative, so it wor
 Rebuild and redeploy after each change to the config or the photos.
 
 ### Two versions: bride first and groom first
-The site is built **bride first** ("Bhakti & Jatin", Bhupta-Adhiya Family first). A **groom first** copy ("Jatin & Bhakti", Sadrani Family first, the groom's side first in the invite) comes from the same files:
+The site is built **bride first** ("Bhakti & Jatin", Bhupta & Adhiya Family first). A **groom first** copy ("Jatin & Bhakti", Sadrani Family first, the groom's side first in the invite) comes from the same files:
 
 ```bash
 npm run build:groom   # groom-first copy only, into dist/groom-first/

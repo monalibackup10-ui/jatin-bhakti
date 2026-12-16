@@ -216,7 +216,7 @@ const family = `
   </div>
   <div class="blessings reveal">
     <p class="eyebrow">With the blessings of</p>
-    <p class="blessings-names">${field(W.family.blessings, P.blessings).replace(/ &amp; /g, '<br>&amp; ')}</p>
+    <p class="blessings-names">${field(W.family.blessings, P.blessings).replace(/\n/g, '<br>')}</p>
     <p class="muted">${esc(W.family.closingLine)}</p>
   </div>
 </section>`;

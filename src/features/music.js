@@ -1,4 +1,4 @@
-// Background music with play/pause control.
+// Background music. A play/pause button (#music-btn) is optional: the invite currently has none.
 // With no audio file configured, a soft romantic piano ballad over a warm string pad
 // is synthesised in the browser: no downloads needed.
 
@@ -9,6 +9,7 @@ export function initMusic(cfg) {
   let engine = null;
 
   const setUI = () => {
+    document.documentElement.dataset.music = playing ? 'on' : 'off'; // state for tests/styles, with or without a button
     if (!btn) return;
     btn.setAttribute('aria-pressed', String(playing));
     btn.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');

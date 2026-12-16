@@ -360,20 +360,13 @@ const thanks = `
   <p class="thanks-meta">${esc(names[0])} &amp; ${esc(names[1])} · ${esc(weddingDay)}</p>
 </footer>`;
 
-const musicBtn = `
-<button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="Play music">
-  <span class="ic-off" aria-hidden="true">♪ Play music</span>
-  <span class="ic-on" aria-hidden="true">❚❚ Pause music</span>
-</button>`;
-
 /* ───────────── MOUNT ───────────── */
 document.body.insertAdjacentHTML('afterbegin', sharedDefs);
 document.getElementById('app').innerHTML = `
   ${opening}
   <canvas class="petals" id="petals" aria-hidden="true"></canvas>
   <main id="main">${hero}${moments}${family}${countdown}${celebrations}${venue}${beginning}${wishes}</main>
-  ${thanks}
-  ${musicBtn}`;
+  ${thanks}`;
 
 const music = initMusic(W.music);
 initOpening({ music });
